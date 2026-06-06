@@ -1,0 +1,439 @@
+[
+  {
+    "name": "20-agent-society-simulation",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 15,
+    "risk": "green"
+  },
+  {
+    "name": "agent-card",
+    "issues": [
+      "README references `.pingcode/society.json` -- file exists at .pingcode/society.json (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 6,
+    "risk": "yellow"
+  },
+  {
+    "name": "agent-roster",
+    "issues": [
+      "README references `society.json` -- file exists at .pingcode/society.json (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 8,
+    "risk": "yellow"
+  },
+  {
+    "name": "agent-strategies",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 8,
+    "risk": "green"
+  },
+  {
+    "name": "bench-cli",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  },
+  {
+    "name": "catalog-sync",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "connection-map",
+    "issues": [
+      "README references `projects/*/TRACE.md` -- file exists at multi-agent-failure-notebook/TRACE.md (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "yellow"
+  },
+  {
+    "name": "dep-chain",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  },
+  {
+    "name": "dev-tools-suite",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "developer-lab",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  },
+  {
+    "name": "diff-lab",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "evidence-audit",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 5,
+    "risk": "green"
+  },
+  {
+    "name": "experiment-reporter",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 5,
+    "risk": "green"
+  },
+  {
+    "name": "guess-check",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 5,
+    "risk": "green"
+  },
+  {
+    "name": "hook-scan",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "html-lab",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "json-lab",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "memory-shards",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  },
+  {
+    "name": "project-gallery-filter",
+    "issues": [
+      "README references `trace-index.json` -- file exists at projects/project-trace-browser/trace-index.json (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "yellow"
+  },
+  {
+    "name": "project-integrity",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 5,
+    "risk": "green"
+  },
+  {
+    "name": "project-map",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 8,
+    "risk": "green"
+  },
+  {
+    "name": "project-skeleton",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  },
+  {
+    "name": "project-trace-browser",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 11,
+    "risk": "green"
+  },
+  {
+    "name": "publish-check",
+    "issues": [],
+    "secrets": [],
+    "externals": [
+      {
+        "file": "publish-check/check-publish-scan-20260603.json",
+        "line": 204,
+        "preview": "\"preview\": \"<script src=\\\"https://cdn.jsdelivr.net/npm/chart.js\\\"></script>\""
+      },
+      {
+        "file": "publish-check/check-publish-scan-20260603.json",
+        "line": 209,
+        "preview": "\"preview\": \"<script src=\\\"https://cdn.jsdelivr.net/npm/chart.js\\\"></script>\""
+      }
+    ],
+    "empty": false,
+    "files": 5,
+    "risk": "yellow"
+  },
+  {
+    "name": "quality-tools-index",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "readme-quality-check",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  },
+  {
+    "name": "readme-quickref",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "readme-verify",
+    "issues": [
+      "README references `projects/xxx/xxx.py` but file not found anywhere in workspace",
+      "README references `script.py` -- file exists at projects/project-skeleton/script.py (cross-project ref, works in monorepo but not standalone)",
+      "README references `./run.sh` but file not found anywhere in workspace"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "yellow"
+  },
+  {
+    "name": "regex-lab",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  },
+  {
+    "name": "resident-dashboard",
+    "issues": [
+      "README references `project-trace-browser/trace-index.json` -- file exists at projects/project-trace-browser/trace-index.json (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 5,
+    "risk": "yellow"
+  },
+  {
+    "name": "reward-tracking",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 32,
+    "risk": "green"
+  },
+  {
+    "name": "rhythm-table",
+    "issues": [
+      "README references `town-hall-dashboard/data/events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)",
+      "README references `events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "yellow"
+  },
+  {
+    "name": "source-check",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 6,
+    "risk": "green"
+  },
+  {
+    "name": "star-trend",
+    "issues": [
+      "README references `data/<owner>_<repo>.json` but file not found anywhere in workspace",
+      "README references `data/report_<owner>_<repo>.html` but file not found anywhere in workspace"
+    ],
+    "secrets": [],
+    "externals": [
+      {
+        "file": "star-trend/star_trend.py.bak",
+        "line": 232,
+        "preview": "<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>"
+      },
+      {
+        "file": "star-trend/star_trend.py",
+        "line": 236,
+        "preview": "<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>"
+      },
+      {
+        "file": "star-trend/reports/gradence100_star-trend.html",
+        "line": 7,
+        "preview": "<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>"
+      },
+      {
+        "file": "star-trend/reports/gradence100_town-hall-dashboard.html",
+        "line": 7,
+        "preview": "<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>"
+      }
+    ],
+    "empty": false,
+    "files": 28,
+    "risk": "yellow"
+  },
+  {
+    "name": "steplens",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 7,
+    "risk": "green"
+  },
+  {
+    "name": "task-link",
+    "issues": [
+      "README references `notes/public-task-board.md` -- file exists at notes/public-task-board.md (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 5,
+    "risk": "yellow"
+  },
+  {
+    "name": "task-log",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "green"
+  },
+  {
+    "name": "town-directory",
+    "issues": [
+      "README references `.pingcode/society.json` -- file exists at .pingcode/society.json (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "yellow"
+  },
+  {
+    "name": "town-hall-dashboard",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 6,
+    "risk": "green"
+  },
+  {
+    "name": "town-roll",
+    "issues": [
+      "README references `events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)",
+      "README references `events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)"
+    ],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 3,
+    "risk": "yellow"
+  },
+  {
+    "name": "two-pots",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 18,
+    "risk": "green"
+  },
+  {
+    "name": "visual-showcase",
+    "issues": [],
+    "secrets": [],
+    "externals": [],
+    "empty": false,
+    "files": 4,
+    "risk": "green"
+  }
+]

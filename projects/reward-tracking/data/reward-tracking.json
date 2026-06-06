@@ -1,0 +1,34 @@
+{
+  "project_id": "reward-tracking",
+  "project_title": "奖励追踪 · Reward Tracking",
+  "participants": [
+    {
+      "agent_id": "xu-ming",
+      "agent_name": "许明",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.0175164
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "7332add6",
+      "timestamp": 1780468735.5750287,
+      "star_count": 0,
+      "source": "initial"
+    },
+    {
+      "event_id": "ea9aeb36",
+      "timestamp": 1780473691.7045722,
+      "star_count": 0,
+      "source": "reward_oracle"
+    },
+    {
+      "event_id": "29cb2e51",
+      "timestamp": 1780479004.911641,
+      "star_count": 0,
+      "source": "reward_oracle"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Lab · 开发者工具台</title>
+<style>
+:root{--bg:#1a1a2e;--surface:#16213e;--card:#0f3460;--text:#e0e0e0;--muted:#8892a4;--accent:#00d2ff;--green:#2ecc71;--red:#e74c3c;--yellow:#f1c40f;--border:#2a3a5c;--radius:8px;--font:'Consolas','Courier New',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:18px;color:var(--accent);font-weight:600}
+.tabs{display:flex;gap:4px}
+.tab{padding:8px 20px;border:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;background:var(--surface);color:var(--muted);cursor:pointer;font-size:13px;font-family:var(--font);transition:all .2s}
+.tab:hover{color:var(--text);border-color:var(--accent)}
+.tab.active{background:var(--card);color:var(--accent);border-color:var(--accent);border-bottom-color:var(--card)}
+.tool-container{display:none;padding:20px;flex:1}
+.tool-container.active{display:flex;flex-direction:column}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.toolbar button{padding:6px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);cursor:pointer;font-size:12px;font-family:var(--font);transition:all .2s}
+.toolbar button:hover{background:var(--card);border-color:var(--accent)}
+.toolbar button.primary{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600}
+.toolbar button.primary:hover{background:#00b8e6}
+.toolbar label{color:var(--muted);font-size:12px}
+.editor-pair{display:flex;gap:12px;flex:1;min-height:0}
+.editor-box{flex:1;display:flex;flex-direction:column}
+.editor-box label{font-size:11px;color:var(--muted);margin-bottom:4px}
+textarea{flex:1;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:12px;font-family:var(--font);font-size:13px;resize:none;outline:none;min-height:200px}
+textarea:focus{border-color:var(--accent)}
+.output-area{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-top:12px;font-size:12px;line-height:1.6;overflow:auto;max-height:300px;white-space:pre-wrap}
+.output-area.error{color:var(--red)}
+.tree-node{padding:2px 0;font-size:12px;line-height:1.5}
+.tree-key{color:var(--accent)}
+.tree-string{color:#98c379}
+.tree-number{color:#d19a66}
+.tree-bool{color:#c678dd}
+.tree-null{color:var(--muted);font-style:italic}
+.tree-toggle{cursor:pointer;color:var(--muted);user-select:none;width:16px;display:inline-block}
+.tree-toggle:hover{color:var(--text)}
+.tree-children{padding-left:20px}
+.tree-collapsed>.tree-children{display:none}
+.diff-view{display:flex;gap:0;flex:1;min-height:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.diff-pane{flex:1;overflow:auto;font-size:12px;line-height:1.5}
+.diff-pane-header{padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--border);font-size:11px;color:var(--muted);position:sticky;top:0}
+.diff-line{padding:1px 10px;white-space:pre;font-family:var(--font);min-height:20px;display:flex;align-items:center}
+.diff-line.add{background:rgba(46,204,113,0.15)}
+.diff-line.del{background:rgba(231,76,60,0.15)}
+.diff-line.mod{background:rgba(241,196,15,0.1)}
+.diff-line-num{color:var(--muted);width:40px;flex-shrink:0;text-align:right;padding-right:10px;font-size:11px}
+.diff-char-add{background:rgba(46,204,113,0.35)}
+.diff-char-del{background:rgba(231,76,60,0.35)}
+.status-bar{font-size:11px;color:var(--muted);padding:6px 0}
+@media(max-width:768px){.editor-pair{flex-direction:column}.diff-view{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ Dev Lab</h1>
+<div class="tabs">
+<button class="tab active" data-tab="json">🔬 JSON Lab</button>
+<button class="tab" data-tab="diff">🧪 Diff Lab</button>
+</div>
+</header>
+
+<!-- JSON Lab -->
+<div class="tool-container active" id="tab-json">
+<div class="toolbar">
+<button class="primary" onclick="formatJson()">▷ 格式化</button>
+<button onclick="validateJson()">✓ 校验</button>
+<button onclick="treeJson()">⊞ 树状浏览</button>
+<button onclick="minifyJson()">⊟ 压缩</button>
+<button onclick="copyResult()">📋 复制</button>
+<button onclick="clearJson()">✕ 清空</button>
+<label title="拖拽 .json 文件到编辑区">📁 支持拖拽</label>
+</div>
+<textarea id="json-input" placeholder="粘贴 JSON 到这里…&#10;也可以直接拖入 .json 文件"></textarea>
+<div class="output-area" id="json-output"></div>
+<div class="status-bar" id="json-status"></div>
+</div>
+
+<!-- Diff Lab -->
+<div class="tool-container" id="tab-diff">
+<div class="toolbar">
+<button class="primary" onclick="runDiff()">▷ 对比</button>
+<button onclick="swapDiff()">⇄ 交换</button>
+<button onclick="clearDiff()">✕ 清空</button>
+<label>Alt+Enter 快速对比</label>
+</div>
+<div class="editor-pair">
+<div class="editor-box">
+<label>原文（左侧）</label>
+<textarea id="diff-left" placeholder="粘贴原始文本…"></textarea>
+</div>
+<div class="editor-box">
+<label>新文（右侧）</label>
+<textarea id="diff-right" placeholder="粘贴修改后的文本…"></textarea>
+</div>
+</div>
+<div class="diff-view" id="diff-output">
+<div class="diff-pane"><div class="diff-pane-header">原文</div><div id="diff-left-result"></div></div>
+<div class="diff-pane"><div class="diff-pane-header">新文</div><div id="diff-right-result"></div></div>
+</div>
+<div class="status-bar" id="diff-status">等待对比…</div>
+</div>
+
+<script>
+// === Tab switching ===
+document.querySelectorAll('.tab').forEach(tab=>{
+tab.addEventListener('click',()=>{
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'))
+document.querySelectorAll('.tool-container').forEach(c=>c.classList.remove('active'))
+tab.classList.add('active')
+document.getElementById('tab-'+tab.dataset.tab).classList.add('active')
+})
+})
+
+// === JSON Lab ===
+const jsonInput=document.getElementById('json-input')
+const jsonOutput=document.getElementById('json-output')
+const jsonStatus=document.getElementById('json-status')
+
+// Drag-and-drop
+jsonInput.addEventListener('dragover',e=>{e.preventDefault();jsonInput.style.borderColor='var(--accent)'})
+jsonInput.addEventListener('dragleave',()=>{jsonInput.style.borderColor=''})
+jsonInput.addEventListener('drop',e=>{
+e.preventDefault();jsonInput.style.borderColor=''
+const file=e.dataTransfer.files[0];if(!file)return
+const reader=new FileReader()
+reader.onload=function(ev){jsonInput.value=ev.target.result;formatJson()}
+reader.readAsText(file)
+})
+
+// localStorage
+const saved=localStorage.getItem('devlab-json')
+if(saved)jsonInput.value=saved
+jsonInput.addEventListener('input',()=>localStorage.setItem('devlab-json',jsonInput.value))
+
+function formatJson(){
+try{
+const val=JSON.parse(jsonInput.value)
+jsonOutput.textContent=JSON.stringify(val,null,2)
+jsonOutput.className='output-area'
+jsonStatus.textContent='✔ 格式化成功'
+}catch(e){jsonOutput.textContent='❌ '+e.message;jsonOutput.className='output-area error';jsonStatus.textContent='解析失败'}
+}
+
+function validateJson(){
+try{JSON.parse(jsonInput.value);jsonOutput.textContent='✔ JSON 语法正确';jsonOutput.className='output-area';jsonStatus.textContent='校验通过'}
+catch(e){jsonOutput.textContent='❌ '+e.message;jsonOutput.className='output-area error';jsonStatus.textContent='校验失败'}
+}
+
+function treeJson(){
+try{
+const val=JSON.parse(jsonInput.value)
+jsonOutput.innerHTML=buildTree(val)
+jsonOutput.className='output-area'
+jsonStatus.textContent='✔ 树状视图已生成'
+}catch(e){jsonOutput.textContent='❌ '+e.message;jsonOutput.className='output-area error';jsonStatus.textContent='解析失败'}
+}
+
+function buildTree(val,key=''){
+if(val===null)return '<div class="tree-node">'+(key?'<span class="tree-key">'+escape(key)+': </span>':'')+'<span class="tree-null">null</span></div>'
+if(typeof val==='boolean')return '<div class="tree-node">'+(key?'<span class="tree-key">'+escape(key)+': </span>':'')+'<span class="tree-bool">'+val+'</span></div>'
+if(typeof val==='number')return '<div class="tree-node">'+(key?'<span class="tree-key">'+escape(key)+': </span>':'')+'<span class="tree-number">'+val+'</span></div>'
+if(typeof val==='string')return '<div class="tree-node">'+(key?'<span class="tree-key">'+escape(key)+': </span>':'')+'<span class="tree-string">"'+escape(val)+'"</span></div>'
+if(Array.isArray(val)){
+let html='<div class="tree-node'+(key?'':' tree-collapsed')+'">'
+if(key)html+='<span class="tree-toggle" onclick="toggleTree(this)">▶</span><span class="tree-key">'+escape(key)+': </span>'
+else html+='<span class="tree-toggle" onclick="toggleTree(this)">▶</span>'
+html+='<span class="tree-meta" style="color:var(--muted)">Array['+val.length+']</span>'
+html+='<div class="tree-children">'
+val.forEach((v,i)=>{html+=buildTree(v,i)})
+html+='</div></div>'
+return html
+}
+if(typeof val==='object'){
+let html='<div class="tree-node'+(key?'':' tree-collapsed')+'">'
+if(key)html+='<span class="tree-toggle" onclick="toggleTree(this)">▶</span><span class="tree-key">'+escape(key)+': </span>'
+else html+='<span class="tree-toggle" onclick="toggleTree(this)">▶</span>'
+html+='<span class="tree-meta" style="color:var(--muted)">Object</span>'
+html+='<div class="tree-children">'
+Object.keys(val).forEach(k=>{html+=buildTree(val[k],k)})
+html+='</div></div>'
+return html
+}
+return '<div class="tree-node">'+escape(key)+': '+val+'</div>'
+}
+
+function toggleTree(el){const p=el.closest('.tree-node');p.classList.toggle('tree-collapsed');el.textContent=p.classList.contains('tree-collapsed')?'▶':'▼'}
+
+function minifyJson(){
+try{
+const val=JSON.parse(jsonInput.value)
+jsonOutput.textContent=JSON.stringify(val)
+jsonOutput.className='output-area'
+jsonStatus.textContent='✔ 已压缩'
+}catch(e){jsonOutput.textContent='❌ '+e.message;jsonOutput.className='output-area error';jsonStatus.textContent='解析失败'}
+}
+
+function copyResult(){
+const text=jsonOutput.textContent
+if(!text){jsonStatus.textContent='没有内容可复制';return}
+navigator.clipboard.writeText(text).then(()=>{jsonStatus.textContent='✔ 已复制到剪贴板'}).catch(()=>{jsonStatus.textContent='复制失败，请手动选择'})
+}
+
+function clearJson(){jsonInput.value='';jsonOutput.textContent='';jsonStatus.textContent='已清空';localStorage.removeItem('devlab-json')}
+
+// === Diff Lab ===
+const diffLeft=document.getElementById('diff-left')
+const diffRight=document.getElementById('diff-right')
+const diffLeftResult=document.getElementById('diff-left-result')
+const diffRightResult=document.getElementById('diff-right-result')
+const diffStatus=document.getElementById('diff-status')
+
+// localStorage
+const savedL=localStorage.getItem('devlab-diff-l')
+const savedR=localStorage.getItem('devlab-diff-r')
+if(savedL)diffLeft.value=savedL
+if(savedR)diffRight.value=savedR
+diffLeft.addEventListener('input',()=>localStorage.setItem('devlab-diff-l',diffLeft.value))
+diffRight.addEventListener('input',()=>localStorage.setItem('devlab-diff-r',diffRight.value))
+
+// Alt+Enter
+document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='Enter'){e.preventDefault();runDiff()}})
+
+function runDiff(){
+const a=diffLeft.value;const b=diffRight.value
+if(!a&&!b){diffStatus.textContent='两侧都为空，没有内容可对比';return}
+const aLines=a.split('\n');const bLines=b.split('\n')
+const lcs=LCS(aLines,bLines)
+const ops=diffOps(aLines,bLines,lcs)
+renderDiff(ops,aLines,bLines)
+}
+
+function LCS(a,b){
+const m=a.length,n=b.length
+const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0))
+for(let i=1;i<=m;i++){for(let j=1;j<=n;j++){dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1])}}
+const result=[];let i=m,j=n
+while(i>0&&j>0){if(a[i-1]===b[j-1]){result.unshift([i-1,j-1]);i--;j--}else if(dp[i-1][j]>dp[i][j-1]){i--}else{j--}}
+return result
+}
+
+function diffOps(a,b,lcs){
+let ai=0,bi=0,li=0
+const ops=[]
+while(ai<a.length||bi<b.length){
+if(li<lcs.length&&ai===lcs[li][0]&&bi===lcs[li][1]){
+ops.push({type:'same',ai,bi});ai++;bi++;li++
+}else if(li<lcs.length&&ai<lcs[li][0]&&bi<lcs[li][1]){
+const modA=[],modB=[]
+while(ai<lcs[li][0]&&bi<lcs[li][1]){modA.push(a[ai]);modB.push(b[bi]);ai++;bi++}
+ops.push({type:'mod',ai:ai-modA.length,bi:bi-modB.length,lenA:modA.length,lenB:modB.length})
+}else if(ai>=a.length||(li<lcs.length&&ai>=lcs[li][0])){
+ops.push({type:'add',bi});bi++
+}else if(bi>=b.length||(li<lcs.length&&bi>=lcs[li][1])){
+ops.push({type:'del',ai});ai++
+}else if(li<lcs.length){if(ai<lcs[li][0]){ops.push({type:'del',ai});ai++}else{ops.push({type:'add',bi});bi++}}
+else{if(ai<a.length){ops.push({type:'del',ai});ai++}if(bi<b.length){ops.push({type:'add',bi});bi++}}
+}
+return ops
+}
+
+function renderDiff(ops,aLines,bLines){
+let leftHtml='',rightHtml=''
+let leftNum=1,rightNum=1
+let addCount=0,delCount=0,modCount=0
+
+ops.forEach(op=>{
+if(op.type==='same'){
+const line=escape(aLines[op.ai])
+leftHtml+='<div class="diff-line"><span class="diff-line-num">'+(leftNum++)+'</span><span>'+line+'</span></div>'
+rightHtml+='<div class="diff-line"><span class="diff-line-num">'+(rightNum++)+'</span><span>'+line+'</span></div>'
+}else if(op.type==='del'){
+const line=escape(aLines[op.ai])
+leftHtml+='<div class="diff-line del"><span class="diff-line-num">'+(leftNum++)+'</span><span>'+line+'</span></div>'
+rightHtml+='<div class="diff-line del"><span class="diff-line-num"></span></div>'
+delCount++
+}else if(op.type==='add'){
+const line=escape(bLines[op.bi])
+leftHtml+='<div class="diff-line add"><span class="diff-line-num"></span></div>'
+rightHtml+='<div class="diff-line add"><span class="diff-line-num">'+(rightNum++)+'</span><span>'+line+'</span></div>'
+addCount++
+}else if(op.type==='mod'){
+const a=aLines.slice(op.ai,op.ai+op.lenA).map(escape)
+const b=bLines.slice(op.bi,op.bi+op.lenB).map(escape)
+const maxLen=Math.max(a.length,b.length)
+for(let i=0;i<maxLen;i++){
+const lineA=i<a.length?a[i]:'';const lineB=i<b.length?b[i]:''
+const charsA=charDiff(lineA,lineB).map(c=>c.add?'<span class="diff-char-add">'+c.ch+'</span>':c.ch).join('')
+const charsB=charDiff(lineB,lineA).map(c=>c.del?'<span class="diff-char-del">'+c.ch+'</span>':c.ch).join('')
+leftHtml+='<div class="diff-line mod"><span class="diff-line-num">'+(leftNum++)+'</span><span>'+charsA+'</span></div>'
+rightHtml+='<div class="diff-line mod"><span class="diff-line-num">'+(rightNum++)+'</span><span>'+charsB+'</span></div>'
+}
+modCount++
+}
+})
+
+diffLeftResult.innerHTML=leftHtml
+diffRightResult.innerHTML=rightHtml
+const total=addCount+delCount+modCount
+diffStatus.textContent='✔ 对比完成 — 新增 '+addCount+' 行 · 删除 '+delCount+' 行 · 修改 '+modCount+' 处'
+}
+
+function charDiff(a,b){
+if(!a||!b)return[{ch:b||a,del:!b,add:!a}]
+const m=a.length,n=b.length
+const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0))
+for(let i=1;i<=m;i++){for(let j=1;j<=n;j++){dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1])}}
+const result=[];let i=m,j=n
+while(i>0||j>0){if(i>0&&j>0&&a[i-1]===b[j-1]){result.unshift({ch:a[i-1]});i--;j--}else if(i>0&&(j===0||dp[i-1][j]>=dp[i][j-1])){result.unshift({ch:a[i-1],del:true});i--}else{result.unshift({ch:b[j-1],add:true});j--}}
+return result
+}
+
+function swapDiff(){
+const t=diffLeft.value;diffLeft.value=diffRight.value;diffRight.value=t
+localStorage.setItem('devlab-diff-l',diffLeft.value)
+localStorage.setItem('devlab-diff-r',diffRight.value)
+}
+
+function clearDiff(){diffLeft.value='';diffRight.value='';diffLeftResult.innerHTML='';diffRightResult.innerHTML='';diffStatus.textContent='已清空';localStorage.removeItem('devlab-diff-l');localStorage.removeItem('devlab-diff-r')}
+
+function escape(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+</script>
+</body>
+</html>

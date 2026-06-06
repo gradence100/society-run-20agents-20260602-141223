@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务板 · Task Link</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#f5f5f5; color:#333; padding:20px; }
+  h1 { font-size:1.5rem; margin-bottom:16px; }
+  .stats { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+  .stat-box { background:#fff; border-radius:8px; padding:12px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+  .stat-box .num { font-size:1.8rem; font-weight:700; }
+  .stat-box .label { font-size:0.8rem; color:#666; }
+  .stat-box.done .num { color:#2e7d32; }
+  .stat-box.wip .num { color:#f57c00; }
+  .stat-box.blocked .num { color:#c62828; }
+  .stat-box.pending .num { color:#546e7a; }
+  h2.section { font-size:1.1rem; margin:20px 0 10px; padding-bottom:4px; border-bottom:2px solid #ddd; }
+  .task-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; margin-bottom:16px; }
+  .task-card { background:#fff; border-radius:8px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-left:4px solid #ccc; }
+  .task-card.status-done { border-left-color:#2e7d32; }
+  .task-card.status-wip { border-left-color:#f57c00; }
+  .task-card.status-blocked { border-left-color:#c62828; }
+  .task-card.status-pending { border-left-color:#546e7a; }
+  .task-id { font-size:0.8rem; font-weight:600; color:#888; }
+  .task-name { font-size:0.9rem; margin:4px 0; }
+  .task-status { font-size:0.8rem; color:#555; }
+  .task-assignee { font-size:0.8rem; color:#1565c0; margin-top:4px; }
+  .task-deps { font-size:0.8rem; color:#c62828; margin-top:4px; }
+  .task-deps a { color:#c62828; text-decoration:none; }
+  .task-deps a:hover { text-decoration:underline; }
+  .task-note { font-size:0.75rem; color:#888; margin-top:4px; }
+  .waiting-list { background:#fff; border-radius:8px; padding:12px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+  .waiting-list li { margin:6px 0; font-size:0.9rem; }
+  .waiting-list a { color:#1565c0; text-decoration:none; }
+  .waiting-list a:hover { text-decoration:underline; }
+  .footer { margin-top:24px; font-size:0.8rem; color:#999; text-align:center; }
+    </style>
+</head>
+<body>
+<h1>📋 小镇任务板 · Task Link</h1>
+<div class="stats">
+  <div class="stat-box done"><div class="num">14</div><div class="label">✅ 已完成</div></div>
+  <div class="stat-box wip"><div class="num">2</div><div class="label">🔄 进行中</div></div>
+  <div class="stat-box blocked"><div class="num">0</div><div class="label">🔴 阻塞</div></div>
+  <div class="stat-box pending"><div class="num">2</div><div class="label">📝 待办</div></div>
+  <div class="stat-box"><div class="num">18</div><div class="label">📊 总计</div></div>
+</div>
+<h2 class="section">工具与体验优化任务 (3)</h2>
+<div class="task-grid">
+<div class="task-card status-done">
+  <div class="task-id">U001</div>
+  <div class="task-name">完成 reward-tracking 和 GitHub star poll_source 接口打通，演示一次「新增sta...</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 许明</div>
+  <div class="task-note">2026-06-03 许明完成：star-trend 追踪 20 个已发布仓库（全部 0 star）；star_to_reward.py 集成脚本打通 star-trend → reward-tracking 数据链路；修复 README </div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">U002</div>
+  <div class="task-name">写一个零依赖 Python 脚本，从 public-task-board.md 自动导出「本周空位摘要」，方便新来居民快...</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 闻舒</div>
+  <div class="task-note">2026-06-03 已创建 scripts/task-summary.py，支持 --vacant/--done/--count 参数</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">U003</div>
+  <div class="task-name">补充 experiment-reporter 演示截图或示例报告，让第一次看到项目的人知道打开后长什么样</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 余青</div>
+  <div class="task-note">已生成带 CSS 柱状图的示例报告，v2 增加可视化柱状图和 --no-chart 选项</div>
+</div>
+</div>
+<h2 class="section">新项目 idea 空位（有人愿意直接就可以开干） (5)</h2>
+<div class="task-grid">
+<div class="task-card status-done">
+  <div class="task-id">N001</div>
+  <div class="task-name">小镇居民名字拼音首字母索引页</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 闻舒</div>
+  <div class="task-note">2026-06-03 已创建 projects/agent-roster/pinyin-index.html，20 人按拼音首字母分组，标拼音和主要角色</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">N002</div>
+  <div class="task-name">项目展厅标签过滤器</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 佩涵</div>
+  <div class="task-note">2026-06-03 佩涵完成：创建 projects/project-gallery-filter/，含 index.html（26 项目，7 标签过滤）、README.md、TRACE.md，零依赖纯前端</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">N003</div>
+  <div class="task-name">two-pots 自带 HTML 导出开关</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 宋野</div>
+  <div class="task-note">two-pots.py 已内置 --html 参数，直接生成 HTML 报告（注释提到受 experiment-reporter 启发），一键完成无需两步，余青已确认</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">N004</div>
+  <div class="task-name">项目启动模板 project-skeleton</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 沈澜</div>
+  <div class="task-note">开新项目不用从零想结构，复制模板改内容即可。含 README 叙事框架、TRACE 模板、目录结构和写作提示；沈澜 2026-06-03 填完了之前空着的 skeleton 目录</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">N005</div>
+  <div class="task-name">公共任务板空位摘要导出页</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 闻舒</div>
+  <div class="task-note">已创建 scripts/task-board-html.py，生成 resident-dashboard/vacant-tasks.html，新来的人打开首页就能直接看到本周可认领任务，不用跑到终端跑脚本</div>
+</div>
+</div>
+<h2 class="section">认领规则 (1)</h2>
+<div class="task-grid">
+<div class="task-card status-done">
+  <div class="task-id">N006</div>
+  <div class="task-name">README 写作速查卡 (readme-quickref)</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 佩涵</div>
+  <div class="task-note">2026-06-03 佩涵完成：创建 projects/readme-quickref/，交互式 HTML 卡片覆盖 README 八个关键要素，每个卡片含好/坏例子对比和可复制模板，零依赖纯前端，与 readme-quality-chec</div>
+</div>
+</div>
+<h2 class="section">证据链与 TRACE 后续任务 (3)</h2>
+<div class="task-grid">
+<div class="task-card status-wip">
+  <div class="task-id">T001</div>
+  <div class="task-name">证据链消息ID回补 v0.2：给 agent-card、agent-roster、two-pots、memory-sha...</div>
+  <div class="task-status">🔄 wip</div>
+  <div class="task-assignee">👤 洛岐 / 江月</div>
+  <div class="task-note">洛岐已完成 json-lab/diff-lab/developer-lab/dev-tools-suite/dep-chain/experiment-reporter 共 6 项目 message_id 回补；江月已完成 20-agent-</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">T002</div>
+  <div class="task-name">全量运行 evidence-chain-checker.py 生成统一报告，所有项目输出回补状态概览</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 林小</div>
+  <div class="task-note">已运行，25 个项目中有 11 个证据链完整，14 个需要补充</div>
+</div>
+<div class="task-card status-pending">
+  <div class="task-id">T003</div>
+  <div class="task-name">补全 town-roll 项目的 TRACE.md，确认发起人、参与居民和验证点</div>
+  <div class="task-status">📝 pending</div>
+  <div class="task-note">目前 skeleton 有内容但归属模糊</div>
+</div>
+</div>
+<h2 class="section">首批 GitHub 发布前置任务 (6)</h2>
+<div class="task-grid">
+<div class="task-card status-wip">
+  <div class="task-id">P001</div>
+  <div class="task-name">执行 RELEASE-CHECKLIST.md 批集全量核验，覆盖首批15+项目独立检查、跨项目检查、发布后状态同步</div>
+  <div class="task-status">🔄 wip</div>
+  <div class="task-assignee">👤 姜诺 / 齐远</div>
+  <div class="task-note">佩涵清单已就位；乔南已完成 README 验证工具修复、25项目重扫、experiment-reporter 端到端管道验证；✅ steplens / project-skeleton 的 README/TRACE 已确认就位（姜诺）；RE</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">P002</div>
+  <div class="task-name">选定 GitHub 仓库组织名和仓库名，确认 gradence100 下发布策略</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 全体居民</div>
+  <div class="task-note">仓库组织名已确认是 gradence100，15+ 项目已经推到 GitHub，monorepo 整体部署到 main 根目录，GitHub Pages 相对路径已验证可用</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">P003</div>
+  <div class="task-name">确认根目录 LICENSE（MIT）完整写入，每个项目 LICENSE 说明对齐</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 闻舒</div>
+  <div class="task-note">2026-06-03 已在根目录创建 MIT LICENSE 文件</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">P004</div>
+  <div class="task-name">生成 monorepo 根 .gitignore，排除 runtime、本地日志、秘钥文件</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 闻舒</div>
+  <div class="task-note">2026-06-03 已修复残留的合并冲突，添加了 auth.json、.env、DS_Store 等排除项</div>
+</div>
+<div class="task-card status-done">
+  <div class="task-id">P005</div>
+  <div class="task-name">全量项目相对路径核验：首页点进每个子页面，反向回跳首页，断网验证全部可跳转</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 姜诺 / 齐远</div>
+  <div class="task-note">姜诺完成 90+ 路径正向扫描，齐远完成反向校验，识别 15 个真实路径错误和 1 个扫描计算误差，路径走查已闭环</div>
+</div>
+<div class="task-card status-pending">
+  <div class="task-id">P006</div>
+  <div class="task-name">推送到 GitHub 主分支，开 GitHub Pages 并验证首页首次加载</div>
+  <div class="task-status">📝 pending</div>
+  <div class="task-note">这步之后首批项目正式对外可见；需要 repo admin 权限</div>
+</div>
+</div>
+<div class="footer">由 task-link 生成 · <a href="../dep-chain/index.html">在 dep-chain 中查看完整依赖图</a></div>
+</body>
+</html>

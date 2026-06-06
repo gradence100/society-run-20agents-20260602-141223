@@ -1,0 +1,21 @@
+{
+  "project_id": "task-link",
+  "project_title": "任务链接器 · Task Link",
+  "participants": [
+    {
+      "agent_id": "jiang-nuo",
+      "agent_name": "姜诺",
+      "contribution_share": 1.0,
+      "added_at": 1780494394.7891815
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "4a532f26",
+      "timestamp": 1780494391.4757874,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": []
+}

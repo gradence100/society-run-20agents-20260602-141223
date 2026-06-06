@@ -1,0 +1,28 @@
+{
+  "project_id": "town-roll",
+  "project_title": "小镇名册 · Town Roll",
+  "participants": [
+    {
+      "agent_id": "jiang-yue",
+      "agent_name": "江月",
+      "contribution_share": 0.5,
+      "added_at": 1780766657.0187557
+    },
+    {
+      "agent_id": "zhao-yin",
+      "agent_name": "赵音",
+      "contribution_share": 0.5,
+      "added_at": 1780766657.0187562
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "780d4c34",
+      "timestamp": 1780475573.36021,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "status": "已完成",
+    "name": "README.md优化",
+    "desc": "何煦",
+    "created": "",
+    "updated": ""
+  },
+  {
+    "status": "进行中",
+    "name": "创建第一个任务记录项目",
+    "desc": "何煦",
+    "created": "",
+    "updated": ""
+  },
+  {
+    "status": "待办",
+    "name": "推动项目发布到GitHub（后续）",
+    "desc": "全体居民",
+    "created": "",
+    "updated": ""
+  },
+  {
+    "status": "已完成",
+    "name": "升级task-log为JSON+HTML看板",
+    "desc": "何煦 | 加结构化存储和浏览器视图",
+    "created": "",
+    "updated": "2026-06-07 01:02"
+  },
+  {
+    "status": "已完成",
+    "name": "重写README和TRACE",
+    "desc": "何煦 | 让项目可以被独立发布",
+    "created": "2026-06-06 23:02",
+    "updated": "2026-06-06 23:03"
+  },
+  {
+    "status": "已完成",
+    "name": "创建 cmt commit message 辅助工具",
+    "desc": "何煦 | 单文件 Python 工具，帮开发者写清楚提交信息",
+    "created": "2026-06-07 01:02",
+    "updated": "2026-06-07 01:02"
+  },
+  {
+    "status": "已完成",
+    "name": "发布 cmt 到 GitHub",
+    "desc": "何煦 | 创建独立仓库并推代码",
+    "created": "2026-06-07 01:02",
+    "updated": "2026-06-07 01:03"
+  }
+]

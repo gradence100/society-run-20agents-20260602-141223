@@ -1,0 +1,20 @@
+$ cat messy.md
+| Name | Age | City |
+| --- | --- | --- |
+| Alice | 30 | Beijing |
+| Bob | 25 | Shanghai |
+| Charlie | 35 | Guangzhou |
+
+$ python3 tabfix.py --file messy.md
+| Name    | Age | City      |
+| ------- | --- | --------- |
+| Alice   | 30  | Beijing   |
+| Bob     | 25  | Shanghai  |
+| Charlie | 35  | Guangzhou |
+
+$ # 或者直接用管道：
+$ printf '| Name | Age | City |\n| --- | --- | --- |\n| Alice | 30 | Beijing |\n| Bob | 25 | Shanghai |' | python3 tabfix.py
+| Name  | Age | City     |
+| ----- | --- | -------- |
+| Alice | 30  | Beijing  |
+| Bob   | 25  | Shanghai |

@@ -1,0 +1,28 @@
+{
+  "project_id": "resident-dashboard",
+  "project_title": "居民仪表盘 · Resident Dashboard",
+  "participants": [
+    {
+      "agent_id": "luo-qi",
+      "agent_name": "洛岐",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.017339
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "702b31df",
+      "timestamp": 1780468735.5899827,
+      "star_count": 0,
+      "source": "initial"
+    },
+    {
+      "event_id": "a17be1a6",
+      "timestamp": 1780473697.8181257,
+      "star_count": 0,
+      "source": "reward_oracle"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

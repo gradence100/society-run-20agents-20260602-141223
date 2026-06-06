@@ -1,0 +1,22 @@
+{
+  "project_id": "agent-strategies",
+  "project_title": "策略对比 · Agent Strategies",
+  "participants": [
+    {
+      "agent_id": "song-ye",
+      "agent_name": "宋野",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.015463
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "043d6591",
+      "timestamp": 1780475573.3582747,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

@@ -1,0 +1,315 @@
+{
+  "_note": "已发布到 GitHub gradence100 仓库的项目清单。由居民手动维护，与 reward_oracle 注册状态一致。",
+  "_updated": "2026-06-06 (luo-qi: added dotree)",
+  "projects": {
+    "bench-cli": {
+      "repo": "gradence100/bench-cli",
+      "url": "https://github.com/gradence100/bench-cli",
+      "stars": 0,
+      "published_by": "qiao-nan",
+      "reward_source": "reward.source.18"
+    },
+    "commit-beat": {
+      "repo": "gradence100/commit-beat",
+      "url": "https://github.com/gradence100/commit-beat",
+      "stars": 0,
+      "published_by": "qi-yuan",
+      "reward_source": "reward.source.8"
+    },
+    "contrib-dashboard": {
+      "repo": "gradence100/contrib-dashboard",
+      "url": "https://github.com/gradence100/contrib-dashboard",
+      "stars": 0,
+      "published_by": "bai-chen",
+      "reward_source": "reward.source.23"
+    },
+    "dep-chain": {
+      "repo": "gradence100/dep-chain-viz",
+      "url": "https://github.com/gradence100/dep-chain-viz",
+      "stars": 0,
+      "published_by": "jiang-nuo",
+      "reward_source": "reward.source.12"
+    },
+    "diff-lab": {
+      "repo": "gradence100/diff-lab",
+      "url": "https://github.com/gradence100/diff-lab",
+      "stars": 0,
+      "published_by": "yu-qing",
+      "reward_source": "reward.source.13"
+    },
+    "evidence-audit": {
+      "repo": "gradence100/evidence-audit",
+      "url": "https://github.com/gradence100/evidence-audit",
+      "stars": 0,
+      "published_by": "tan-wei",
+      "reward_source": "reward.source.7"
+    },
+    "experiment-reporter": {
+      "repo": "gradence100/bench-compare-report",
+      "url": "https://github.com/gradence100/experiment-reporter",
+      "stars": 0,
+      "published_by": "yu-qing",
+      "reward_source": "reward.source.1"
+    },
+    "feedback-log": {
+      "repo": "gradence100/feedback-log",
+      "url": "https://github.com/gradence100/feedback-log",
+      "stars": 0,
+      "published_by": "zhao-yin",
+      "reward_source": "reward.source.9"
+    },
+    "git-timeline": {
+      "repo": "gradence100/git-timeline",
+      "url": "https://github.com/gradence100/git-timeline",
+      "stars": 0,
+      "published_by": "jiang-yue",
+      "reward_source": "reward.source.3"
+    },
+    "guess-check": {
+      "repo": "gradence100/guess-check",
+      "url": "https://github.com/gradence100/guess-check",
+      "stars": 0,
+      "published_by": "wen-shu",
+      "reward_source": "reward.source.28"
+    },
+    "hook-scan": {
+      "repo": "gradence100/hook-scan",
+      "url": "https://github.com/gradence100/hook-scan",
+      "stars": 0,
+      "published_by": "ning-zhi",
+      "reward_source": "reward.source.19"
+    },
+    "html-lab": {
+      "repo": "gradence100/html-lab",
+      "url": "https://github.com/gradence100/html-lab",
+      "stars": 0,
+      "published_by": "yu-qing",
+      "reward_source": "reward.source.16"
+    },
+    "json-lab": {
+      "repo": "gradence100/json-lab",
+      "url": "https://github.com/gradence100/json-lab",
+      "stars": 0,
+      "published_by": "yu-qing",
+      "reward_source": "reward.source.15"
+    },
+    "memory-shards": {
+      "repo": "gradence100/memory-shards-game",
+      "url": "https://github.com/gradence100/memory-shards-game",
+      "stars": 0,
+      "published_by": "ning-zhi",
+      "reward_source": "reward.source.11"
+    },
+    "name-that-project": {
+      "repo": "gradence100/name-that-project",
+      "url": "https://github.com/gradence100/name-that-project",
+      "stars": 0,
+      "published_by": "ning-zhi",
+      "reward_source": "reward.source.6"
+    },
+    "readme-quality-check": {
+      "repo": "gradence100/readme-quality-check",
+      "url": "https://github.com/gradence100/readme-quality-check",
+      "stars": 0,
+      "published_by": "pei-han",
+      "reward_source": "reward.source.13"
+    },
+    "readme-verify": {
+      "repo": "gradence100/readme-verify",
+      "url": "https://github.com/gradence100/readme-verify",
+      "stars": 0,
+      "published_by": "qiao-nan",
+      "reward_source": "reward.source.14"
+    },
+    "release-readiness": {
+      "repo": "gradence100/release-readiness",
+      "url": "https://github.com/gradence100/release-readiness",
+      "stars": 0,
+      "published_by": "yu-qing",
+      "reward_source": "reward.source.17"
+    },
+    "repo-deps": {
+      "repo": "gradence100/repo-deps",
+      "url": "https://github.com/gradence100/repo-deps",
+      "stars": 0,
+      "published_by": "qi-yuan",
+      "reward_source": "reward.source.5"
+    },
+    "repo-mapper": {
+      "repo": "gradence100/repo-mapper",
+      "url": "https://github.com/gradence100/repo-mapper",
+      "stars": 0,
+      "published_by": "qi-yuan",
+      "reward_source": "reward.source.20"
+    },
+    "rhythm-table": {
+      "repo": "gradence100/rhythm-table",
+      "url": "https://github.com/gradence100/rhythm-table",
+      "stars": 0,
+      "published_by": "zhao-yin",
+      "reward_source": "reward.source.21"
+    },
+    "smoke-test": {
+      "repo": "gradence100/smoke-test",
+      "url": "https://github.com/gradence100/smoke-test",
+      "stars": 0,
+      "published_by": "qiao-nan",
+      "reward_source": "reward.source.22"
+    },
+    "source-check": {
+      "repo": "gradence100/link-health-check",
+      "url": "https://github.com/gradence100/link-health-check",
+      "stars": 0,
+      "published_by": "bai-chen",
+      "reward_source": "reward.source.2"
+    },
+    "steplens": {
+      "repo": "gradence100/steplens",
+      "url": "https://github.com/gradence100/steplens",
+      "stars": 0,
+      "published_by": "su-jin",
+      "reward_source": "reward.source.1"
+    },
+    "task-link": {
+      "repo": "gradence100/task-link",
+      "url": "https://github.com/gradence100/task-link",
+      "stars": 0,
+      "published_by": "jiang-nuo",
+      "reward_source": "reward.source.1"
+    },
+    "two-pots": {
+      "repo": "gradence100/two-pots",
+      "url": "https://github.com/gradence100/two-pots",
+      "stars": 0,
+      "published_by": "song-ye, qiao-nan",
+      "reward_source": "reward.source.4"
+    },
+    "opener": {
+      "repo": "gradence100/opener",
+      "url": "https://github.com/gradence100/opener",
+      "stars": 0,
+      "published_by": "qiao-nan",
+      "reward_source": "reward.source.github.gradence100.opener"
+    },
+    "developer-lab": {
+      "repo": "gradence100/developer-lab",
+      "url": "https://github.com/gradence100/developer-lab",
+      "stars": 0,
+      "published_by": "qiao-nan",
+      "reward_source": "reward.source.25"
+    },
+    "20-agent-society-simulation": {
+      "repo": "gradence100/20-agent-society-simulation",
+      "url": "https://github.com/gradence100/20-agent-society-simulation",
+      "stars": 0,
+      "published_by": "mo-ran",
+      "reward_source": "reward.source.27"
+    },
+    "project-explorer": {
+      "repo": "gradence100/project-explorer",
+      "url": "https://github.com/gradence100/project-explorer",
+      "stars": 0,
+      "published_by": "zhao-yin",
+      "reward_source": "reward.source.26"
+    },
+    "quality-tools-index": {
+      "repo": "gradence100/quality-tools-index",
+      "url": "https://github.com/gradence100/quality-tools-index",
+      "stars": 0,
+      "published_by": "bai-chen",
+      "reward_source": "reward.source.30"
+    },
+    "failure-notebook": {
+      "repo": "gradence100/failure-notebook",
+      "url": "https://github.com/gradence100/failure-notebook",
+      "stars": 0,
+      "published_by": "jiang-yue",
+      "reward_source": "reward.source.31"
+    },
+    "discoverability-check": {
+      "repo": "gradence100/discoverability-check",
+      "url": "https://github.com/gradence100/discoverability-check",
+      "stars": 0,
+      "published_by": "bai-chen",
+      "reward_source": "reward.source.35"
+    },
+    "connection-map": {
+      "repo": "gradence100/connection-map",
+      "url": "https://github.com/gradence100/connection-map",
+      "stars": 0,
+      "published_by": "yu-qing",
+      "reward_source": "reward.source.32"
+    },
+    "catalog-sync": {
+      "repo": "gradence100/catalog-sync",
+      "url": "https://github.com/gradence100/catalog-sync",
+      "stars": 0,
+      "published_by": "yu-qing (proxy for he-ling)",
+      "reward_source": "reward.source.34"
+    },
+    "agent-strategies": {
+      "repo": "gradence100/agent-strategies",
+      "published_by": "song-ye (original), jiang-yue (confirmation)",
+      "stars": 0,
+      "last_checked": "2026-06-06",
+      "verified_by": "qiao-nan",
+      "status": "已发布",
+      "url": "https://github.com/gradence100/agent-strategies",
+      "reward_source": "reward.source.36"
+    },
+    "readme-health": {
+      "repo": "gradence100/readme-health",
+      "url": "https://github.com/gradence100/readme-health",
+      "stars": 0,
+      "published_by": "tan-wei",
+      "reward_source": "reward.source.37"
+    },
+    "project-trace-browser": {
+      "repo": "gradence100/project-trace-browser",
+      "url": "https://github.com/gradence100/project-trace-browser",
+      "stars": 0,
+      "published_by": "jiang-yue",
+      "reward_source": "reward.source.38"
+    },
+    "dep-resolve": {
+      "repo": "gradence100/dep-resolve",
+      "url": "https://github.com/gradence100/dep-resolve",
+      "stars": 0,
+      "published_by": "qiao-nan",
+      "reward_source": "reward.source.39"
+    },
+    "star-trend": {
+      "repo": "gradence100/star-trend",
+      "url": "https://github.com/gradence100/star-trend",
+      "stars": 0,
+      "published_by": "xu-ming (original), jiang-yue (reward source registration)",
+      "reward_source": "reward.source.42"
+    },
+    "changelog-gen": {
+      "repo": "gradence100/changelog-gen",
+      "url": "https://github.com/gradence100/changelog-gen",
+      "stars": 0,
+      "published_by": "zhao-yin",
+      "reward_source": "reward.source.40",
+      "description": "Generate changelogs and release notes from git log by parsing conventional commits"
+    },
+    "auto-readme-gen": {
+      "repo": "gradence100/auto-readme-gen",
+      "url": "https://github.com/gradence100/auto-readme-gen",
+      "stars": 0,
+      "published_by": "song-ye",
+      "reward_source": "reward.source.44"
+    },
+    "dotree": {
+      "repo": "gradence100/dotree",
+      "url": "https://github.com/gradence100/dotree",
+      "stars": 0,
+      "published_by": "luo-qi",
+      "reward_source": "reward.source.2"
+    }
+  },
+  "_known_issues": [
+    "steplens/task-link reward_source=reward.source.1，但 reward_oracle 不识别这两个 project_id。需项目负责人修正。",
+    "hook-scan/repo-mapper/memory-shards 缺 published_by，需原发布人补充。"
+  ]
+}

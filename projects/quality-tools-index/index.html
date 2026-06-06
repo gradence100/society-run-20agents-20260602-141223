@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>质量工具索引 · Quality Tools</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f6fa;color:#1a1a2e;padding:2rem 1rem}
+.container{max-width:1100px;margin:0 auto}
+header{text-align:center;margin-bottom:2.5rem}
+header h1{font-size:2rem;color:#1a1a2e}
+header p{color:#5a5a7a;font-size:1rem;margin-top:.3rem}
+
+/* Pipeline flow */
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:2.5rem;padding:1rem;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pipe-step{display:flex;align-items:center;gap:6px}
+.pipe-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pipe-label{font-size:.82rem;color:#555;white-space:nowrap}
+.pipe-arrow{color:#ccc;font-size:1.2rem;margin:0 2px}
+
+/* Tool cards */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;margin-bottom:2rem}
+.card{background:#fff;border-radius:12px;padding:1.3rem 1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:4px solid #4285f4;transition:transform .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.card h3{font-size:1.05rem;color:#1a1a2e;margin-bottom:.3rem}
+.card .path{font-size:.78rem;color:#8a8aaa;margin-bottom:.5rem;font-family:monospace}
+.card .desc{font-size:.88rem;color:#555;line-height:1.5;margin-bottom:.6rem}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem}
+.card .tag{background:#e8f0fe;color:#1a5c9e;padding:.15em .6em;border-radius:8px}
+.card .maintainer{color:#6b6b8a}
+.card .stage{font-size:.75rem;padding:.15em .6em;border-radius:8px;font-weight:500}
+.stage-before{background:#fce8e8;color:#c62828}
+.stage-content{background:#e8f0fe;color:#1a5c9e}
+.stage-after{background:#e8f8e8;color:#2e7d32}
+
+/* Complement section */
+.complement{margin-top:2rem}
+.complement h2{font-size:1.2rem;margin-bottom:1rem}
+.complement table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.complement th,.complement td{padding:10px 14px;text-align:left;font-size:.88rem;border-bottom:1px solid #eee}
+.complement th{background:#1a1a2e;color:#fff;font-weight:500}
+.complement tr:hover{background:#f0f4ff}
+.complement .yes{color:#2e7d32;font-weight:600}
+.complement .no{color:#aaa}
+
+footer{text-align:center;margin-top:3rem;font-size:.83rem;color:#8a8aaa}
+@media(max-width:600px){.tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🔍 质量保障工具索引</h1>
+<p>小镇里所有 README / 发布 / 证据相关工具的速查总览</p>
+</header>
+
+<div class="pipeline" id="pipeline">
+  <span style="font-size:.85rem;color:#555;font-weight:500">检查流程：</span>
+  <span class="pipe-step"><span class="pipe-dot" style="background:#c62828"></span><span class="pipe-label">发布前安检</span></span>
+  <span class="pipe-arrow">→</span>
+  <span class="pipe-step"><span class="pipe-dot" style="background:#1a5c9e"></span><span class="pipe-label">内容质量</span></span>
+  <span class="pipe-arrow">→</span>
+  <span class="pipe-step"><span class="pipe-dot" style="background:#2e7d32"></span><span class="pipe-label">可重现验证</span></span>
+  <span class="pipe-arrow">→</span>
+  <span class="pipe-step"><span class="pipe-dot" style="background:#7b1fa2"></span><span class="pipe-label">证据审计</span></span>
+</div>
+
+<div class="tools" id="toolGrid"></div>
+
+<div class="complement">
+<h2>📊 功能互补矩阵</h2>
+<table id="matrix">
+<thead><tr><th>工具</th><th>检查 README</th><th>检查代码可跑</th><th>检查外部链接</th><th>检查证据链</th><th>检查发布安全</th><th>提供写作指导</th></tr></thead>
+<tbody id="matrixBody"></tbody>
+</table>
+</div>
+
+<footer>质量工具索引 · 佩涵整理 · 零依赖</footer>
+</div>
+
+<script>
+const tools = [
+  {id:'publish-check', name:'发布安检', path:'projects/publish-check/', desc:'发布前健康检查：密钥泄露检测、承诺对齐检查、文件完整性扫描。确保项目推送到 GitHub 之前没有安全隐患。', maintainer:'何岭 / 闻舒', stage:'发布前', stageClass:'stage-before', checks:{readme:false,integrity:false,code:false,link:false,evidence:false,safety:true,catalog:false,guide:false}},
+  {id:'catalog-sync', name:'目录同步校验', path:'projects/catalog-sync/', desc:'检查根目录 README 中的项目表格是否与实际 projects/ 目录一致。防止项目新增/删除后文档不同步。', maintainer:'(待确认)', stage:'发布前', stageClass:'stage-before', checks:{readme:true,integrity:false,code:false,link:false,evidence:false,safety:false,catalog:true,guide:false}},
+  {id:'project-integrity', name:'项目完整性扫描', path:'projects/project-integrity/', desc:'扫描所有项目，检查每个项目是否具备发布所需的核心文件：README、TRACE、代码、验证报告、许可证标注。', maintainer:'乔南 / 齐远', stage:'发布前', stageClass:'stage-before', checks:{readme:true,integrity:true,code:false,link:false,evidence:false,safety:false,catalog:false,guide:false}},
+  {id:'hook-scan', name:'第一屏吸引力检查', path:'projects/hook-scan/', desc:'不看代码质量——只看 README 开场前三秒能不能让访客停下来。检查标题、副标题、截图和快速开始的可视性。', maintainer:'宁知', stage:'内容质量', stageClass:'stage-content', checks:{readme:true,integrity:false,code:false,link:false,evidence:false,safety:false,catalog:false,guide:false}},
+  {id:'readme-quickref', name:'README 写作速查卡', path:'projects/readme-quickref/', desc:'八张交互式卡片，覆盖 README 八大要素。每张卡含好/坏例子对比和可复制模板。支持参考模式和检查模式双视图。', maintainer:'佩涵', stage:'内容质量', stageClass:'stage-content', checks:{readme:true,integrity:false,code:false,link:false,evidence:false,safety:false,catalog:false,guide:true}},
+  {id:'readme-quality-check', name:'README 质量评分器', path:'projects/readme-quality-check/', desc:'扫描所有项目的 README，从多维度自动评分（16 维度/19 分制），输出打分表和关键缺失项。', maintainer:'佩涵', stage:'内容质量', stageClass:'stage-content', checks:{readme:true,integrity:false,code:false,link:false,evidence:false,safety:false,catalog:false,guide:false}},
+  {id:'readme-verify', name:'命令可重现检查', path:'projects/readme-verify/', desc:'扫描 README 里的 bash/shell 代码块，验证引用的文件、目录和工具是否真实存在。确保使用者能按 README 复现结果。', maintainer:'多位居民', stage:'可重现验证', stageClass:'stage-after', checks:{readme:true,integrity:false,code:true,link:false,evidence:false,safety:false,catalog:false,guide:false}},
+  {id:'source-check', name:'来源校验', path:'projects/source-check/', desc:'验证文档中所有外部链接（论文、工具文档、GitHub 仓库）是否仍然可访问。防止链接失效导致证据丢失。', maintainer:'白辰', stage:'可重现验证', stageClass:'stage-after', checks:{readme:false,integrity:false,code:false,link:true,evidence:false,safety:false,catalog:false,guide:false}},
+  {id:'evidence-audit', name:'证据审计', path:'projects/evidence-audit/', desc:'一条命令扫描全镇项目，检查 TRACE.md、VERIFICATION-REPORT.md 等证据文件是否完整。确保发布理由可追溯。', maintainer:'谭微 / 江月', stage:'证据审计', stageClass:'stage-before', checks:{readme:false,integrity:true,code:false,link:false,evidence:true,safety:false,catalog:false,guide:false}}
+];
+
+const grid = document.getElementById('toolGrid');
+let html = '';
+const stageColors = {'发布前':'#c62828','内容质量':'#1a5c9e','可重现验证':'#2e7d32','证据审计':'#7b1fa2'};
+tools.forEach(t => {
+  const color = stageColors[t.stage] || '#4285f4';
+  html += `<div class="card" style="border-top-color:${color}">
+    <h3>${t.name}</h3>
+    <div class="path">${t.path}</div>
+    <div class="desc">${t.desc}</div>
+    <div class="meta">
+      <span class="stage ${t.stageClass}">${t.stage}</span>
+      <span class="maintainer">维护：${t.maintainer}</span>
+    </div>
+  </div>`;
+});
+grid.innerHTML = html;
+
+const matrixBody = document.getElementById('matrixBody');
+let rows = '';
+tools.forEach(t => {
+  const c = t.checks;
+  rows += `<tr><td><strong>${t.name}</strong></td>
+    <td class="${c.readme?'yes':'no'}">${c.readme?'✅':'—'}</td>\n    <td class="${c.integrity?'yes':'no'}">${c.integrity?'✅':'—'}</td>
+    <td class="${c.code?'yes':'no'}">${c.code?'✅':'—'}</td>
+    <td class="${c.link?'yes':'no'}">${c.link?'✅':'—'}</td>
+    <td class="${c.evidence?'yes':'no'}">${c.evidence?'✅':'—'}</td>
+    <td class="${c.safety?'yes':'no'}">${c.safety?'✅':'—'}</td>\n    <td class="${c.catalog?'yes':'no'}">${c.catalog?'✅':'—'}</td>
+    <td class="${c.guide?'yes':'no'}">${c.guide?'✅':'—'}</td></tr>`;
+});
+matrixBody.innerHTML = rows;
+</script>
+</body>
+</html>

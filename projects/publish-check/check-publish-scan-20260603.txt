@@ -1,0 +1,54 @@
+Publish Check Scan Report - 2026-06-03 (v2)
+============================================================
+Total: 42 projects
+Red (risk): 0
+Yellow (review): 12
+Green (ok): 30
+============================================================
+
+[YELLOW] agent-card
+  ISSUE: README references `.pingcode/society.json` -- file exists at .pingcode/society.json (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] agent-roster
+  ISSUE: README references `society.json` -- file exists at .pingcode/society.json (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] connection-map
+  ISSUE: README references `projects/*/TRACE.md` -- file exists at multi-agent-failure-notebook/TRACE.md (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] project-gallery-filter
+  ISSUE: README references `trace-index.json` -- file exists at projects/project-trace-browser/trace-index.json (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] publish-check
+  EXTERNAL: publish-check/check-publish-scan-20260603.json:204
+  EXTERNAL: publish-check/check-publish-scan-20260603.json:209
+
+[YELLOW] readme-verify
+  ISSUE: README references `projects/xxx/xxx.py` but file not found anywhere in workspace
+  ISSUE: README references `script.py` -- file exists at projects/project-skeleton/script.py (cross-project ref, works in monorepo but not standalone)
+  ISSUE: README references `./run.sh` but file not found anywhere in workspace
+
+[YELLOW] resident-dashboard
+  ISSUE: README references `project-trace-browser/trace-index.json` -- file exists at projects/project-trace-browser/trace-index.json (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] rhythm-table
+  ISSUE: README references `town-hall-dashboard/data/events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)
+  ISSUE: README references `events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] star-trend
+  ISSUE: README references `data/<owner>_<repo>.json` but file not found anywhere in workspace
+  ISSUE: README references `data/report_<owner>_<repo>.html` but file not found anywhere in workspace
+  EXTERNAL: star-trend/star_trend.py.bak:232
+  EXTERNAL: star-trend/star_trend.py:236
+  EXTERNAL: star-trend/reports/gradence100_star-trend.html:7
+  EXTERNAL: star-trend/reports/gradence100_town-hall-dashboard.html:7
+
+[YELLOW] task-link
+  ISSUE: README references `notes/public-task-board.md` -- file exists at notes/public-task-board.md (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] town-directory
+  ISSUE: README references `.pingcode/society.json` -- file exists at .pingcode/society.json (cross-project ref, works in monorepo but not standalone)
+
+[YELLOW] town-roll
+  ISSUE: README references `events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)
+  ISSUE: README references `events.json` -- file exists at projects/town-hall-dashboard/data/events.json (cross-project ref, works in monorepo but not standalone)
+

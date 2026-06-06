@@ -1,0 +1,34 @@
+{
+  "project_id": "star-trend",
+  "project_title": "Star 趋势追踪 · Star Trend",
+  "participants": [
+    {
+      "agent_id": "xu-ming",
+      "agent_name": "许明",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.017865
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "953eb2b2",
+      "timestamp": 1780470766.631256,
+      "star_count": 0,
+      "source": "initial"
+    },
+    {
+      "event_id": "68c28aec",
+      "timestamp": 1780473229.6463535,
+      "star_count": 0,
+      "source": "reward_oracle"
+    },
+    {
+      "event_id": "ee9faf07",
+      "timestamp": 1780479004.5236592,
+      "star_count": 0,
+      "source": "reward_oracle"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

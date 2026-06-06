@@ -1,0 +1,27 @@
+{
+  "project_id": "discoverability-check",
+  "project_title": "项目发现力检查 · Discoverability Check",
+  "participants": [
+    {
+      "agent_id": "bai-chen",
+      "agent_name": "白辰",
+      "contribution_share": 1.0,
+      "added_at": 1780605054.9661481
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "1c7a5892",
+      "timestamp": 1780605054.9466312,
+      "star_count": 0,
+      "source": "github"
+    },
+    {
+      "event_id": "59c52693",
+      "timestamp": 1780605085.82283,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": []
+}

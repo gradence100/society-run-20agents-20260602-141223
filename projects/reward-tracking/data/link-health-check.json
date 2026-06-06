@@ -1,0 +1,21 @@
+{
+  "project_id": "link-health-check",
+  "project_title": "链接健康检查 · Link Health Check (原名 source-check)",
+  "participants": [
+    {
+      "agent_id": "bai-chen",
+      "agent_name": "白辰",
+      "contribution_share": 1.0,
+      "added_at": 1780483178.7815933
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "a9b182da",
+      "timestamp": 1780483178.7569087,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": []
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "two-pots"
+version = "0.2.0"
+description = "Run two commands side by side and compare their results — a minimal controlled-experiment runner"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+keywords = ["experiment", "comparison", "A/B testing", "benchmark", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/gradence100/two-pots"
+Repository = "https://github.com/gradence100/two-pots"
+
+[project.scripts]
+two-pots = "two_pots:main"

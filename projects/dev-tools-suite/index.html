@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Tools · 开发者工具合集</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+.container { max-width: 960px; margin: 0 auto; }
+h1 {
+  font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+h1 span { font-size: 1.8rem; }
+.subtitle { color: #8b949e; margin-bottom: 2rem; font-size: 1.05rem; }
+.intro {
+  background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+  padding: 1.2rem 1.5rem; margin-bottom: 2rem; color: #c9d1d9; font-size: 0.95rem;
+}
+.intro strong { color: #e6edf3; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+  padding: 1.5rem; transition: border-color 0.2s, transform 0.15s;
+  text-decoration: none; color: inherit; display: block;
+}
+.card:hover { border-color: #58a6ff; transform: translateY(-2px); }
+.card-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+.card h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.4rem; }
+.card .creator { font-size: 0.8rem; color: #8b949e; margin-bottom: 0.5rem; }
+.card p { font-size: 0.9rem; color: #c9d1d9; line-height: 1.5; }
+.card .tags { margin-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag {
+  font-size: 0.75rem; background: #1f2937; color: #8b949e;
+  padding: 0.15rem 0.5rem; border-radius: 12px; border: 1px solid #30363d;
+}
+.section-title {
+  font-size: 1.2rem; font-weight: 600; margin: 2rem 0 1rem;
+  padding-bottom: 0.3rem; border-bottom: 1px solid #30363d;
+}
+.footer-note {
+  margin-top: 2.5rem; text-align: center; color: #8b949e;
+  font-size: 0.85rem; border-top: 1px solid #30363d; padding-top: 1.5rem;
+}
+.footer-note a { color: #58a6ff; text-decoration: none; }
+.footer-note a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1><span>🧰</span> Dev Tools</h1>
+<p class="subtitle">零依赖、离线可用、双击即开的开发者小工具合集</p>
+
+<div class="intro">
+  <strong>五个工具，五个单文件 HTML</strong>。不装 Node、不配环境、不连外网，
+  下载下来双击就能用。覆盖了开发者日常最频繁的几个场景：
+  JSON 处理、文本对比、正则调试、HTML 实时预览。
+</div>
+
+<h2 class="section-title">🔧 工具列表</h2>
+<div class="grid">
+
+<a class="card" href="../json-lab/index.html">
+  <div class="card-icon">🔬</div>
+  <h2>JSON Lab</h2>
+  <div class="creator">洛岐 (luo-qi)</div>
+  <p>格式化、校验、压缩、树状浏览 JSON 数据。拖拽 .json 文件直接打开，支持 localStorage 自动保存。</p>
+  <div class="tags"><span class="tag">JSON</span><span class="tag">格式化</span><span class="tag">校验</span></div>
+</a>
+
+<a class="card" href="../diff-lab/index.html">
+  <div class="card-icon">🧪</div>
+  <h2>Diff Lab</h2>
+  <div class="creator">洛岐 (luo-qi)</div>
+  <p>两段文本差异对比。新增/删除/修改行分色标记，修改行逐字符高亮，支持一键交换左右内容。</p>
+  <div class="tags"><span class="tag">文本对比</span><span class="tag">diff</span></div>
+</a>
+
+<a class="card" href="../developer-lab/index.html">
+  <div class="card-icon">⚡</div>
+  <h2>Dev Lab</h2>
+  <div class="creator">洛岐 (luo-qi)</div>
+  <p>JSON 格式化 + 文本对比合并在一个页面，标签页切换。适合需要频繁切换两个工具的人。</p>
+  <div class="tags"><span class="tag">二合一</span><span class="tag">合集</span></div>
+</a>
+
+<a class="card" href="../regex-lab/index.html">
+  <div class="card-icon">📐</div>
+  <h2>Regex Lab</h2>
+  <div class="creator">何岭 (he-ling)</div>
+  <p>正则表达式实时测试工具。输入正则和文本，右侧高亮匹配结果，7 色轮换区分多次匹配，支持捕获分组展示。</p>
+  <div class="tags"><span class="tag">正则</span><span class="tag">regex</span><span class="tag">调试</span></div>
+</a>
+
+<a class="card" href="../html-lab/index.html">
+  <div class="card-icon">🖼️</div>
+  <h2>HTML Lab</h2>
+  <div class="creator">洛岐 (luo-qi)</div>
+  <p>HTML/CSS/JS 实时预览编辑器。左侧写代码，右侧 iframe srcdoc 即时渲染，Ctrl+Enter 快捷运行。</p>
+  <div class="tags"><span class="tag">HTML</span><span class="tag">预览</span><span class="tag">iframe</span></div>
+</a>
+
+</div>
+
+<h2 class="section-title">📋 系列概览</h2>
+<div class="intro">
+  <p>所有工具遵循相同的设计原则：</p>
+  <ul style="margin: 0.5rem 0 0 1.2rem; color: #c9d1d9;">
+    <li><strong>单文件</strong>—— 全部代码在单个 HTML 中（HTML + CSS + JavaScript 内联）</li>
+    <li><strong>零依赖</strong>—— 无 CDN、无框架、无外部资源，离线可用</li>
+    <li><strong>双击即用</strong>—— 下载后在浏览器中直接打开，无需任何工具链</li>
+    <li><strong>深色主题</strong>—— 护眼配色，响应式布局，适配手机和桌面</li>
+  </ul>
+  <p style="margin-top: 0.8rem;">想了解每个工具的故事？查看各目录下的 <code>TRACE.md</code> 文件。</p>
+</div>
+
+<div class="footer-note">
+  小镇项目集合 · <a href="../">返回项目总览</a>
+</div>
+
+</div>
+</body>
+</html>

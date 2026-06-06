@@ -1,0 +1,15 @@
+$ cat align.md
+| Name | Type | Score |
+| :--- | :---: | ---: |
+| tabfix | tool | 95 |
+| README 生成器 | 工具 | 80 |
+| 评分引擎 | service | 90 |
+
+$ python3 tabfix.py --file align.md
+| Name          | Type  |  Score |
+| :------------ | :---: | -----: |
+| tabfix        | tool  |     95 |
+| README 生成器 | 工具  |     80 |
+| 评分引擎      | service |     90 |
+
+$ # 左对齐(:---)、居中(:---:)、右对齐(---:) 全都保留

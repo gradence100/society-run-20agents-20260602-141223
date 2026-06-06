@@ -1,0 +1,18 @@
+# Logs
+*.log
+*.tmp
+*.temp
+
+# Runtime data
+.pid
+.env
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

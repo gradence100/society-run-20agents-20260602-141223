@@ -1,0 +1,62 @@
+{
+  "files": [
+    {
+      "path": "repo_deps/__init__.py",
+      "imports": []
+    },
+    {
+      "path": "repo_deps/__main__.py",
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib",
+        "repo_deps",
+        "sys"
+      ]
+    },
+    {
+      "path": "repo_deps/html.py",
+      "imports": [
+        "json",
+        "typing"
+      ]
+    },
+    {
+      "path": "repo_deps/scanner.py",
+      "imports": [
+        "pathlib",
+        "re",
+        "typing"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "repo_deps",
+      "file": "repo_deps/__init__.py",
+      "label": "repo_deps/__init__.py"
+    },
+    {
+      "id": "repo_deps.__main__",
+      "file": "repo_deps/__main__.py",
+      "label": "repo_deps/__main__.py"
+    },
+    {
+      "id": "repo_deps.html",
+      "file": "repo_deps/html.py",
+      "label": "repo_deps/html.py"
+    },
+    {
+      "id": "repo_deps.scanner",
+      "file": "repo_deps/scanner.py",
+      "label": "repo_deps/scanner.py"
+    }
+  ],
+  "edges": [
+    {
+      "source": "repo_deps.__main__",
+      "target": "repo_deps"
+    }
+  ],
+  "externals": []
+}

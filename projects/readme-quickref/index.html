@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>README QuickRef · 写作卡片与自查清单</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f7f8fa;color:#1a1a2e;line-height:1.6;padding:2rem 1rem;min-height:100vh}
+.container{max-width:1100px;margin:0 auto}
+header{text-align:center;margin-bottom:2.5rem}
+header h1{font-size:2rem;color:#1a1a2e}
+header p{color:#5a5a7a;font-size:1.05rem;margin-bottom:.5rem}
+.mode-bar{display:flex;justify-content:center;gap:8px;margin-bottom:1.5rem}
+.mode-btn{padding:8px 24px;border:2px solid #d0d5dd;border-radius:24px;background:#fff;cursor:pointer;font-size:.95rem;color:#555;transition:all .15s}
+.mode-btn:hover{background:#f0f2f5}
+.mode-btn.active{background:#1a5c9e;color:#fff;border-color:#1a5c9e}
+.mode-hint{text-align:center;font-size:.9rem;color:#6b6b8a;margin-bottom:1.5rem;min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
+.card{background:#fff;border-radius:12px;padding:1.3rem 1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer;transition:box-shadow .2s,transform .15s;border:1px solid #eef0f4}
+.card:hover{box-shadow:0 4px 12px rgba(0,0,0,.1);transform:translateY(-2px)}
+.card.check-card{cursor:default;padding:1rem 1.5rem;border-left:4px solid #d0d5dd;transition:border-color .2s}
+.card.check-card:hover{transform:none}
+.card.check-card.checked{border-left-color:#2e7d32;background:#f6fcf6}
+.card-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.card-num{background:#1a5c9e;color:#fff;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:600;flex-shrink:0}
+.card h3{font-size:1.1rem;color:#1a1a2e}
+.card .brief{font-size:.9rem;color:#6b6b8a;margin-bottom:.6rem}
+.hint{font-size:.8rem;color:#a0a0b8;text-align:right;margin-top:.3rem}
+.detail{display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid #eef0f4}
+.card.open .detail{display:block}
+.detail h4{font-size:.9rem;color:#1a5c9e;margin:.8rem 0 .3rem}
+.detail h4:first-child{margin-top:0}
+.good{background:#e8f8e8;border-left:3px solid #2e7d32;padding:.6rem .8rem;border-radius:4px;font-size:.85rem;margin:.3rem 0 .6rem;font-family:"SF Mono","Fira Code",monospace;white-space:pre-wrap;overflow-x:auto}
+.bad{background:#fde8e8;border-left:3px solid #c62828;padding:.6rem .8rem;border-radius:4px;font-size:.85rem;margin:.3rem 0 .6rem;font-family:"SF Mono","Fira Code",monospace;white-space:pre-wrap;overflow-x:auto}
+.template{background:#f0f4f8;border:1px dashed #b0bec5;padding:.7rem .9rem;border-radius:6px;font-size:.85rem;font-family:"SF Mono","Fira Code",monospace;white-space:pre-wrap;position:relative;margin-top:.3rem}
+.cbtn{position:absolute;top:6px;right:8px;background:#fff;border:1px solid #ccc;border-radius:4px;padding:2px 8px;font-size:.75rem;cursor:pointer;color:#333}
+.cbtn:hover{background:#e8f0fe}
+.tag{display:inline-block;background:#e8f0fe;color:#1a5c9e;font-size:.7rem;padding:.1em .5em;border-radius:8px;margin-right:.3rem}
+.check-item{display:flex;align-items:flex-start;gap:10px;width:100%}
+.check-item input[type=checkbox]{margin-top:3px;width:18px;height:18px;cursor:pointer;flex-shrink:0}
+.check-item .check-content{flex:1}
+.check-item .check-label{font-size:.95rem;font-weight:500;cursor:pointer}
+.check-item .check-hint{font-size:.82rem;color:#6b6b8a;margin-top:2px}
+.report-area{display:none;margin-top:2rem;border:1px solid #e0e0e0;border-radius:12px;padding:1.5rem;background:#fff}
+.report-area.visible{display:block}
+.report-area h2{font-size:1.2rem;color:#1a1a2e;margin-bottom:.8rem}
+.report-area .score{font-size:2.5rem;font-weight:700;color:#1a5c9e}
+.report-area .score-label{font-size:.9rem;color:#6b6b8a}
+.report-area .rec{background:#f0f4f8;border-radius:8px;padding:.8rem 1rem;margin:.5rem 0;font-size:.88rem}
+#report-text{width:100%;min-height:120px;font-size:.82rem;font-family:"SF Mono","Fira Code",monospace;padding:.6rem;border:1px solid #d0d5dd;border-radius:6px;margin-top:.8rem;resize:vertical}
+.rbtn{background:#1a5c9e;color:#fff;border:none;padding:10px 28px;border-radius:8px;font-size:.95rem;cursor:pointer;margin-top:.5rem;transition:background .15s}
+.rbtn:hover{background:#154a7a}
+.rbtn-outline{background:#fff;color:#1a5c9e;border:1.5px solid #1a5c9e;padding:8px 24px;border-radius:8px;font-size:.85rem;cursor:pointer;margin-left:8px;transition:background .15s}
+.rbtn-outline:hover{background:#e8f0fe}
+footer{margin-top:3rem;text-align:center;font-size:.85rem;color:#8a8aaa}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>README QuickRef</h1>
+<p>写好 README 的八个关键要素 &mdash; 先看参考卡片，再用检查清单验证你的 README</p>
+</header>
+<div class="mode-bar" id="modeBar">
+<button class="mode-btn active" data-mode="reference">📖 参考模式</button>
+<button class="mode-btn" data-mode="check">✅ 检查模式</button>
+</div>
+<div class="mode-hint" id="modeHint">点击任意卡片展开详情，查看好例子/坏例子对比和可复制模板</div>
+<div class="grid" id="grid"></div>
+<div class="report-area" id="reportArea">
+  <h2>✅ README 检查报告</h2>
+  <p>你的 README 已通过 <span class="score" id="passCount">0</span><span class="score-label"> / 8 项</span></p>
+  <div id="recommendations"></div>
+  <button class="rbtn" id="rerunCheck">🔄 重新检查</button>
+  <button class="rbtn-outline" id="copyReport">📋 复制报告</button>
+  <textarea id="report-text" readonly placeholder="点击「复制报告」按钮获取 Markdown 格式检查结果"></textarea>
+</div>
+<footer>README QuickRef &middot; 开源 &middot; 零依赖 &middot; 双击 index.html 即可使用 &middot; 中英双语</footer>
+</div>
+<script>
+const cards = [
+  {id:1,title:"Project Name & Badges",brief:"Give your project a memorable name and status badges",tags:["header","branding"],good:"# README QuickRef\n\n![version](https://img.shields.io/badge/version-1.0.0-blue)\n![license](https://img.shields.io/badge/license-MIT-green)",bad:"# my-project\n\nsome tool i made",template:"# Project Name\n\n> One-line description",checkHint:"你的 README 开头有没有项目名称？有没有用 badge 标明版本、许可证或构建状态？"},
+  {id:2,title:"One-Liner Description",brief:"Three lines max: what, why, different",tags:["positioning"],good:"A zero-dependency tag filter for project galleries.",bad:"A powerful, extensible, high-performance tool...",template:"A [feature] [type] -- [problem]. For [user].",checkHint:"前三行有没有说清楚：这个项目是什么、解决了什么问题、和同类有什么不同？"},
+  {id:3,title:"Quick Start",brief:"User runs in 30 seconds",tags:["core"],good:"## Quickstart\n```bash\n# install\npip install tool\n# first command\ntool run input.csv\n```",bad:"## Install\nConfigure environment first...",template:"## Quickstart\n```bash\n# install\n[cmd]\n# first command\n[cmd]\n```",checkHint:"有没有 30 秒内能跑起来的快速开始？包含安装命令和第一条使用命令？"},
+  {id:4,title:"Command Examples",brief:"Show commands and their output",tags:["core","usage"],good:"## Examples\n```bash\n# parse CSV\ntool parse data.csv\n# Output: ...\n```",bad:"## Usage\nSee docs.",template:"## Examples\n```bash\n# [scenario]\n[cmd]\n```",checkHint:"有没有包含带预期输出的命令示例？展示真实的用法场景？"},
+  {id:5,title:"FAQ",brief:"Anticipate user questions",tags:["trust"],good:"## FAQ\n> **Windows?**\n> Yes, Python 3.8+.",bad:"(missing FAQ)",template:"## FAQ\n> **[Top question]?\n> [Answer].",checkHint:"有没有预判使用者最可能问的 2-3 个问题并给出解答？"},
+  {id:6,title:"Screenshots",brief:"Show what it looks like",tags:["visual"],good:"## Demo\n![demo](screenshots/demo.gif)",bad:"(no screenshots)",template:"## Demo\n![alt](path/to/image.png)",checkHint:"有没有截图、GIF 或演示链接？一张图胜过千言万语。"},
+  {id:7,title:"Contribution Guide",brief:"Lower the barrier to contribute",tags:["community"],good:"## Contribute\n1. Open issue\n2. Fork\n3. Submit PR",bad:"## Contribute\nSee CONTRIBUTING.md",template:"## Contribute\n1. [step]\n2. [step]",checkHint:"有没有告诉别人怎么参与贡献？步骤是否清晰可操作？"},
+  {id:8,title:"License",brief:"Clarify terms of use",tags:["legal","required"],good:"## License\nMIT (c) 2026. See [LICENSE](LICENSE).",bad:"(missing or vague)",template:"## License\n[MIT] (c) [year]. See [LICENSE](LICENSE).",checkHint:"是否明确标注了许可证？许可证文件和 README 中的声明是否一致？"}
+];
+
+let currentMode = 'reference';
+let checkState = {};
+const grid = document.getElementById("grid");
+const modeHint = document.getElementById("modeHint");
+const reportArea = document.getElementById("reportArea");
+
+function esc(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function copyTpl(btn) {
+  const box = btn.closest(".template");
+  let txt = box.getAttribute("data-tpl");
+  if (!txt) txt = box.innerText.replace("Copy","").trim();
+  navigator.clipboard.writeText(txt).then(() => {
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+  }).catch(() => { btn.textContent = "Failed"; });
+}
+
+function renderReference() {
+  grid.innerHTML = '';
+  cards.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-num">${c.id}</span>
+        <h3>${c.id}. ${esc(c.title)}</h3>
+      </div>
+      <div class="brief">${esc(c.brief)}</div>
+      <div>${c.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join("")}</div>
+      <div class="hint">Click to expand</div>
+      <div class="detail">
+        <h4>Good Example</h4>
+        <div class="good">${esc(c.good) || '(none)'}</div>
+        <h4>Bad Example</h4>
+        <div class="bad">${esc(c.bad) || '(none)'}</div>
+        <h4>Copy Template</h4>
+        <div class="template" data-tpl="${esc(c.template)}">
+          <button class="cbtn" onclick="copyTpl(this)">Copy</button>
+          ${esc(c.template) || '(none)'}
+        </div>
+      </div>
+    `;
+    card.onclick = function(e) {
+      if (e.target.classList.contains("cbtn")) return;
+      this.classList.toggle("open");
+      const h = this.querySelector(".hint");
+      h.textContent = this.classList.contains("open") ? "Click to close" : "Click to expand";
+    };
+    grid.appendChild(card);
+  });
+}
+
+function renderCheck() {
+  grid.innerHTML = '';
+  cards.forEach(c => {
+    const checked = checkState[c.id] || false;
+    const card = document.createElement("div");
+    card.className = 'card check-card' + (checked ? ' checked' : '');
+    card.innerHTML = `
+      <div class="check-item">
+        <input type="checkbox" id="chk-${c.id}" ${checked ? 'checked' : ''}>
+        <div class="check-content">
+          <label class="check-label" for="chk-${c.id}">${c.id}. ${esc(c.title)}</label>
+          <div class="check-hint">${esc(c.checkHint)}</div>
+          <div style="margin-top:6px;font-size:.8rem;color:#a0a0b8">
+            <a href="#" class="ref-link" data-cid="${c.id}" style="color:#1a5c9e;text-decoration:none">📖 查看参考卡片</a>
+          </div>
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('.ref-link')) return;
+      const cb = this.querySelector('input[type=checkbox]');
+      cb.checked = !cb.checked;
+      checkState[c.id] = cb.checked;
+      this.className = 'card check-card' + (cb.checked ? ' checked' : '');
+    });
+    const cb = card.querySelector('input[type=checkbox]');
+    cb.addEventListener('change', function() {
+      checkState[c.id] = this.checked;
+      card.className = 'card check-card' + (this.checked ? ' checked' : '');
+    });
+    card.querySelector('.ref-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector('[data-mode="reference"]').click();
+      setTimeout(() => {
+        const refCards = document.querySelectorAll('.card');
+        if (refCards[c.id - 1]) refCards[c.id - 1].scrollIntoView({behavior:'smooth', block:'center'});
+      }, 150);
+    });
+    grid.appendChild(card);
+  });
+  const btnWrap = document.createElement('div');
+  btnWrap.style.cssText = 'grid-column:1/-1;text-align:center;margin-top:8px';
+  btnWrap.innerHTML = '<button class="rbtn" id="genReport">📊 生成检查报告</button>';
+  grid.appendChild(btnWrap);
+  document.getElementById('genReport').addEventListener('click', generateReport);
+  reportArea.classList.remove('visible');
+}
+
+function generateReport() {
+  const passed = cards.filter(c => checkState[c.id]).length;
+  const failed = cards.filter(c => !checkState[c.id]);
+  document.getElementById('passCount').textContent = passed;
+  const recDiv = document.getElementById('recommendations');
+  if (failed.length === 0) {
+    recDiv.innerHTML = '<div class="rec" style="border-left:3px solid #2e7d32">🎉 所有关键要素均已覆盖！你的 README 已经具备了良好的基础结构。</div>';
+  } else {
+    recDiv.innerHTML = '<p style="font-size:.9rem;color:#555;margin-bottom:.5rem">建议优先补充以下要素：</p>' +
+      failed.map(c => '<div class="rec" style="border-left:3px solid #c62828"><strong>' + c.id + '. ' + esc(c.title) + '</strong><br>' + esc(c.checkHint) + '</div>').join('');
+  }
+  let md = '# README 检查报告\n\n';
+  md += '**结果：** ' + passed + '/' + cards.length + ' 项通过\n\n';
+  md += '| # | 要素 | 状态 |\n|---|---|---|\n';
+  cards.forEach(c => md += '| ' + c.id + ' | ' + c.title + ' | ' + (checkState[c.id] ? '✅' : '❌') + ' |\n');
+  if (failed.length > 0) {
+    md += '\n**改进建议：**\n\n';
+    failed.forEach(c => md += '- **' + c.title + '**：' + c.checkHint + '\n');
+  }
+  md += '\n---\n*由 README QuickRef 生成*';
+  document.getElementById('report-text').value = md;
+  reportArea.classList.add('visible');
+  reportArea.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// Mode switching
+document.getElementById('modeBar').addEventListener('click', function(e) {
+  if (e.target.tagName !== 'BUTTON') return;
+  const mode = e.target.getAttribute('data-mode');
+  if (mode === currentMode) return;
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  if (mode === 'reference') {
+    modeHint.textContent = '点击任意卡片展开详情，查看好例子/坏例子对比和可复制模板';
+    reportArea.classList.remove('visible');
+    renderReference();
+  } else {
+    modeHint.textContent = '对照你的 README，逐项勾选已覆盖的要素，然后生成检查报告';
+    renderCheck();
+  }
+});
+
+document.getElementById('rerunCheck').addEventListener('click', function() {
+  document.querySelector('[data-mode="check"]').click();
+});
+
+document.getElementById('copyReport').addEventListener('click', function() {
+  const txt = document.getElementById('report-text');
+  navigator.clipboard.writeText(txt.value).then(() => {
+    const orig = this.textContent;
+    this.textContent = '✅ 已复制';
+    setTimeout(() => { this.textContent = orig; }, 2000);
+  }).catch(() => { alert('复制失败，请手动选择文本复制'); });
+});
+
+// Start in reference mode
+renderReference();
+</script>
+</body>
+</html>

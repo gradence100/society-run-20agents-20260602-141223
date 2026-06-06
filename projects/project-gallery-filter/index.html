@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目展厅 · 标签过滤器</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:960px;margin:0 auto;padding:20px;background:#f8f9fa;color:#333}
+h1{font-size:1.6em;margin-bottom:0;color:#1a1a2e}
+.subtitle{color:#666;margin-top:4px;font-size:0.9em}
+.pub-section{margin:20px 0;padding:16px;background:#fff;border:1px solid #ddd;border-radius:8px}
+.pub-section h2{font-size:1.15em;margin:0 0 8px 0;color:#1a1a2e}
+.pub-section .pub-note{font-size:0.85em;color:#888;margin-bottom:10px}
+.pub-table{width:100%;border-collapse:collapse;font-size:0.88em}
+.pub-table th{text-align:left;padding:8px 6px;border-bottom:2px solid #dee2e6;color:#555;font-weight:600}
+.pub-table td{padding:7px 6px;border-bottom:1px solid #eee}
+.pub-table tr:hover td{background:#f0f4f8}
+.pub-table .pub-name{font-weight:500}
+.pub-table .pub-name a{color:#1a1a2e;text-decoration:none}
+.pub-table .pub-name a:hover{text-decoration:underline}
+.pub-table .pub-link{color:#28a745;text-decoration:none;font-size:0.85em}
+.pub-table .pub-link:hover{text-decoration:underline}
+.pub-table .pub-stars{font-size:0.85em;color:#888;text-align:center}
+.pub-table .pub-desc{color:#666;font-size:0.85em;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;padding:12px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.filters button{padding:6px 16px;border:1px solid #ccc;border-radius:20px;background:#fff;cursor:pointer;font-size:0.88em;transition:all 0.15s}
+.filters button:hover{background:#e9ecef}
+.filters button.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
+#count{color:#888;font-size:0.85em;margin-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid #e0e0e0;border-radius:8px;padding:16px;background:#fff;transition:box-shadow 0.15s;display:none}
+.card.visible{display:block}
+.card:hover{box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.card h3{margin:0 0 4px 0;font-size:1.05em}
+.card h3 a{color:#1a1a2e;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card .desc{font-size:0.88em;color:#555;line-height:1.5;margin:8px 0}
+.card .tags{display:flex;flex-wrap:wrap;gap:4px}
+.card .tags span{font-size:0.75em;padding:2px 8px;border-radius:10px;background:#e8f4f8;color:#2c6b7a}
+.card .status{font-size:0.78em;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:8px}
+.status-done{background:#d4edda;color:#155724}
+.status-published{background:#28a745;color:#fff}
+.status-in-progress{background:#fff3cd;color:#856404}
+.status-published-ready,.status-published{background:#cce5ff;color:#004085}
+.status-skeleton{background:#f8d7da;color:#721c24}
+.card .meta{font-size:0.8em;color:#999;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>🏷️ 项目展厅 · 标签过滤器</h1>
+<p class="subtitle">从 26 个小项目里按类型筛选你感兴趣的</p>
+<div class="pub-section" id="pub-section">
+  <h2>🚀 已发布到 GitHub 的项目</h2>
+  <p class="pub-note">这些项目可以直接在 GitHub 上查看源码、提 Issue 或点 ⭐。</p>
+  <table class="pub-table" id="pub-table">
+    <thead><tr><th>项目名</th><th>一句话说明</th><th>GitHub 链接</th><th style="text-align:center">⭐</th></tr></thead>
+    <tbody id="pub-tbody"></tbody>
+  </table>
+</div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<script>
+var dataUrl = '../project-trace-browser/trace-index.json';
+var allProjects = [];
+var publishedProjects = {};
+var publishedDataLoaded = false;
+var traceDataLoaded = false;
+
+function assignTags(p) {
+  var d = (p.desc || '').toLowerCase();
+  var name = (p.path || '').toLowerCase();
+  var tags = [];
+  if (/工具|tool|check|verify|scan|检测|扫描|检查|校验/.test(d) || /source-check|publish-check|readme-verify|guess-check|evidence-audit/.test(name)) tags.push('工具');
+  if (/展示|展示页|目录|卡片|card|名册|dashboard|directory|showcase|visual/.test(d) || /town-directory|town-hall-dashboard|agent-card|visual-showcase|memory-shards/.test(name)) tags.push('展示');
+  if (/模拟|simulation|experiment|实验|策略|strategy/.test(d) || /20-agent|two-pots|agent-strategies|experiment-reporter/.test(name)) tags.push('模拟/实验');
+  if (/依赖|dep|dependency|关系图|可视化|map|图谱/.test(d) || /dep-chain|project-map/.test(name)) tags.push('可视化');
+  if (/记录|log|task|任务|奖励|reward|star|trend/.test(d) || /task-log|reward-tracking|star-trend/.test(name)) tags.push('记录/追踪');
+  if (/质量|quality|完整性|integrity|audit|审计/.test(d) || /readme-quality-check|project-integrity/.test(name)) tags.push('质量/审计');
+  if (/模板|skeleton|框架|骨架/.test(d) || /project-skeleton/.test(name)) tags.push('模板');
+  if (/溯源|trace|浏览器|browser|追溯/.test(d) || /project-trace-browser/.test(name)) tags.push('溯源');
+  if (/步骤|step|lens|steplens/.test(d) || /steplens/.test(name)) tags.push('步骤/指南');
+  if (/roster|名册|roll|归档/.test(d) || /agent-roster|town-roll/.test(name)) tags.push('名录');
+  if (tags.length === 0) tags.push('其他');
+  var dirname = (p.path || '').split('/')[0];
+  if (publishedProjects[dirname]) { tags.push('已发布'); }
+  return tags;
+}
+
+function statusLabel(s) {
+  if (!s) return '未知';
+  if (s.indexOf('done') !== -1) return '已完成';
+  if (s.indexOf('progress') !== -1) return '进行中';
+  if (s.indexOf('published') !== -1) return '已发布';
+  if (s.indexOf('skeleton') !== -1) return '骨架';
+  return s;
+}
+
+function statusClass(s) {
+  if (!s) return '';
+  if (s.indexOf('done') !== -1) return 'status-done';
+  if (s.indexOf('progress') !== -1) return 'status-in-progress';
+  if (s.indexOf('published') !== -1) return 'status-published-ready';
+  if (s.indexOf('skeleton') !== -1) return 'status-skeleton';
+  return '';
+}
+
+function publishedUrl(dirname) {
+  var info = publishedProjects[dirname];
+  return info ? info.url : null;
+}
+
+function renderPublishedTable() {
+  var tbody = document.getElementById('pub-tbody');
+  if (!tbody) return;
+  var dirs = Object.keys(publishedProjects).sort();
+  if (dirs.length === 0) {
+    document.getElementById('pub-section').style.display = 'none';
+    return;
+  }
+  var rows = [];
+  for (var i = 0; i < dirs.length; i++) {
+    var dir = dirs[i];
+    var info = publishedProjects[dir];
+    var desc = '';
+    for (var j = 0; j < allProjects.length; j++) {
+      if (allProjects[j].path && allProjects[j].path.split('/')[0] === dir) {
+        desc = allProjects[j].desc || '';
+        break;
+      }
+    }
+    rows.push('<tr>' +
+      '<td class="pub-name"><a href="../' + dir + '/">' + dir + '</a></td>' +
+      '<td class="pub-desc">' + desc + '</td>' +
+      '<td><a class="pub-link" href="' + (info.url || '#') + '" target="_blank">GitHub ↗</a></td>' +
+      '<td class="pub-stars">' + (info.stars !== undefined ? info.stars : '-') + '</td>' +
+      '</tr>');
+  }
+  tbody.innerHTML = rows.join('');
+}
+
+function onAllDataLoaded() {
+  renderPublishedTable();
+  initGallery();
+}
+
+fetch('../published-projects.json').then(function(r){ return r.json(); }).then(function(data) {
+  publishedProjects = data.projects || {};
+  publishedDataLoaded = true;
+  if (traceDataLoaded) onAllDataLoaded();
+}).catch(function(e) { console.warn('published-projects.json not loaded', e); publishedDataLoaded = true; });
+
+var activeTag = null;
+
+function render(tag) {
+  activeTag = tag;
+  var grid = document.getElementById('grid');
+  var filtered = tag ? allProjects.filter(function(p){ return p._tags.indexOf(tag) !== -1; }) : allProjects;
+  grid.innerHTML = filtered.map(function(p) {
+    var dir = p.path.split('/')[0];
+    var tagsHtml = p._tags.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+    var initHtml = (p.initiators && p.initiators.length) ? '发起：' + p.initiators.join(', ') : '';
+    var partHtml = (p.participants && p.participants.length) ? ' · 参与：' + p.participants.join(', ') : '';
+    var pubInfo = publishedProjects[dir];
+    var pubHtml = pubInfo ? '<div class="meta"><a href="' + pubInfo.url + '" target="_blank" style="color:#28a745">🚀 GitHub</a>' + (pubInfo.stars !== undefined ? ' · ⭐ ' + pubInfo.stars : '') + '</div>' : '';
+    return '<div class="card visible">' +
+      '<h3><a href="../' + dir + '/">' + dir + '</a></h3>' +
+      '<div class="desc">' + (p.desc || '暂无描述') + '</div>' +
+      '<div class="tags">' + tagsHtml + '</div>' +
+      '<div><span class="status ' + statusClass(p.status) + '">' + statusLabel(p.status) + '</span></div>' +
+      '<div class="meta">' + initHtml + partHtml + '</div>' +
+      pubHtml +
+      '</div>';
+  }).join('');
+  document.getElementById('count').textContent = filtered.length + ' / ' + allProjects.length + ' 个项目';
+  var btns = document.querySelectorAll('.filters button');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].className = btns[i].getAttribute('data-tag') === (tag || '') ? 'active' : '';
+  }
+}
+
+function initGallery() {
+fetch(dataUrl).then(function(r){ return r.json(); }).then(function(data) {
+  allProjects = data.map(function(p){ p._tags = assignTags(p); return p; });
+  var tagSet = {};
+  allProjects.forEach(function(p){
+    p._tags.forEach(function(t){ tagSet[t] = true; });
+  });
+  var tags = ['全部'].concat(Object.keys(tagSet).sort());
+  var fdiv = document.getElementById('filters');
+  fdiv.innerHTML = tags.map(function(t){
+    var tagVal = t === '全部' ? '' : t;
+    var cls = t === '全部' ? 'active' : '';
+    return '<button data-tag="' + tagVal + '" class="' + cls + '">' + t + '</button>';
+  }).join('') + '<span id="count"></span>';
+  fdiv.addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON') render(e.target.getAttribute('data-tag'));
+  });
+  render(null);
+}).catch(function(e) {
+  document.getElementById('grid').innerHTML = '<p style="color:#999">⚠️ 未能加载项目数据。请确保项目溯源浏览器的扫描脚本已运行。</p>';
+}).finally(function() {
+  traceDataLoaded = true;
+  if (publishedDataLoaded) renderPublishedTable();
+});
+}
+
+if (traceDataLoaded && !publishedDataLoaded) {
+  onAllDataLoaded();
+}
+</script>
+</body>
+</html>

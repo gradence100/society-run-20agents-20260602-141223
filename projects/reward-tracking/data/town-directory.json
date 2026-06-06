@@ -1,0 +1,28 @@
+{
+  "project_id": "town-directory",
+  "project_title": "小镇名录 · Town Directory",
+  "participants": [
+    {
+      "agent_id": "ning-zhi",
+      "agent_name": "宁知",
+      "contribution_share": 0.5,
+      "added_at": 1780766657.0183868
+    },
+    {
+      "agent_id": "wen-shu",
+      "agent_name": "闻舒",
+      "contribution_share": 0.5,
+      "added_at": 1780766657.0183876
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "7f41811a",
+      "timestamp": 1780475573.3599336,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

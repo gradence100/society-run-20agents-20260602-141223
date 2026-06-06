@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>README 第一印象评分器</title>
+    <script src="scorer.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; background: #f8f9fa; }
+        header { text-align: center; margin-bottom: 2.5rem; }
+        h1 { color: #2d3748; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .subtitle { color: #718096; font-size: 1.1rem; }
+        .input-area { margin-bottom: 2rem; padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #2d3748; }
+        textarea { width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 1rem; margin-bottom: 1rem; min-height: 150px; resize: vertical; }
+        button { background: #3182ce; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        button:hover { background: #2b6cb0; }
+        .result { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-top: 2rem; display: none; }
+        .dimension { margin: 1.5rem 0; padding: 1rem; border-radius: 6px; background: #f7fafc; border: 1px solid #e2e8f0; }
+        .dimension h3 { font-size: 1.1rem; margin-bottom: 0.75rem; color: #2d3748; }
+        .dim-summary { font-size: 0.9rem; color: #718096; margin-bottom: 0.75rem; }
+        .score-item { display: flex; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #edf2f7; }
+        .score-item:last-child { border-bottom: none; }
+        .score-icon { width: 24px; text-align: center; margin-right: 8px; }
+        .score-code { width: 40px; font-size: 0.8rem; color: #a0aec0; margin-right: 8px; }
+        .score-name { flex: 1; font-size: 0.95rem; }
+        .score-value { font-weight: 600; font-size: 0.95rem; width: 50px; text-align: right; }
+        .score-remark { width: 100%; font-size: 0.8rem; color: #718096; margin-top: 2px; }
+        .total-section { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #e2e8f0; }
+        .total-score { font-size: 2rem; font-weight: 700; color: #2d3748; }
+        .total-label { font-size: 0.9rem; color: #718096; }
+        .grade-badge { display: inline-block; background: #3182ce; color: white; padding: 0.25rem 1rem; border-radius: 20px; font-weight: 700; font-size: 1.2rem; margin-left: 0.5rem; }
+        .grade-badge.A\+ { background: #48bb78; }
+        .grade-badge.A { background: #68d391; }
+        .grade-badge.B\+ { background: #ecc94b; }
+        .grade-badge.B { background: #f6ad55; }
+        .grade-badge.C { background: #fc8181; }
+        .grade-badge.D { background: #f56565; }
+        .note { font-size: 0.85rem; color: #a0aec0; margin-top: 0.5rem; }
+        .score-bar { height: 6px; background: #e2e8f0; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+        .score-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+        .item-row { width: 100%; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📝 README 第一印象评分器</h1>
+        <div class="subtitle">粘贴 README 内容，自动生成 20 项评分报告（基于 SCORING-STANDARDS.md v1.0）</div>
+    </header>
+
+    <div class="input-area">
+        <label for="readmeInput">粘贴 README 内容（支持 Markdown）：</label>
+        <textarea id="readmeInput" placeholder="在此粘贴 README 的全部内容..."></textarea>
+        <button onclick="calculateScore()">开始评分</button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>评分结果</h2>
+        <div id="scoreContent"></div>
+        <div class="total-section">
+            <div class="total-label">总得分</div>
+            <div class="total-score"><span id="totalScore">0</span><span style="font-size:1rem;color:#a0aec0;"> / 20</span> <span id="gradeBadge" class="grade-badge">D</span></div>
+        </div>
+        <div class="note">评分依据 <a href="SCORING-STANDARDS.md">SCORING-STANDARDS.md v1.0</a> · 5 维度 · 20 项细则</div>
+    </div>
+
+    <script>
+        function calculateScore() {
+            var input = document.getElementById('readmeInput').value;
+            if (!input.trim()) { alert('请输入 README 内容'); return; }
+
+            var result = Scorer.score(input);
+            displayResult(result);
+        }
+
+        function displayResult(result) {
+            var content = document.getElementById('scoreContent');
+            content.innerHTML = '';
+
+            var dimOrder = ['第一屏吸引力', '结构清晰度', '可信度', '可发现性', '格式规范'];
+            dimOrder.forEach(function(dimName) {
+                var dim = result.dimensions[dimName];
+                if (!dim) return;
+
+                var dimDiv = document.createElement('div');
+                dimDiv.className = 'dimension';
+
+                var pct = dim.dimScore / dim.max * 100;
+                var barColor = pct >= 80 ? '#48bb78' : (pct >= 50 ? '#ecc94b' : '#f56565');
+
+                var html = '<h3>' + dimName + '</h3>';
+                html += '<div class="dim-summary">得分: ' + dim.dimScore.toFixed(1) + ' / ' + dim.max.toFixed(0) + '</div>';
+                html += '<div class="score-bar"><div class="score-fill" style="width:' + pct + '%;background:' + barColor + ';"></div></div>';
+
+                dim.items.forEach(function(item) {
+                    var icon = item.result.score >= 0.8 ? '✅' : (item.result.score >= 0.4 ? '🟡' : '❌');
+                    var itemPct = item.result.score / 1.0 * 100;
+                    var itemColor = itemPct >= 80 ? '#48bb78' : (itemPct >= 50 ? '#ecc94b' : '#f56565');
+                    html += '<div class="score-item">';
+                    html += '  <div class="score-icon">' + icon + '</div>';
+                    html += '  <div class="item-row">';
+                    html += '    <div style="display:flex;align-items:center;">';
+                    html += '      <span class="score-code">' + item.code + '</span>';
+                    html += '      <span class="score-name">' + item.name + '</span>';
+                    html += '      <span class="score-value">' + item.result.score.toFixed(1) + '</span>';
+                    html += '    </div>';
+                    html += '    <div class="score-remark">' + item.result.remark + '</div>';
+                    html += '    <div class="score-bar"><div class="score-fill" style="width:' + itemPct + '%;background:' + itemColor + ';"></div></div>';
+                    html += '  </div>';
+                    html += '</div>';
+                });
+
+                dimDiv.innerHTML = html;
+                content.appendChild(dimDiv);
+            });
+
+            document.getElementById('totalScore').textContent = result.total.toFixed(1);
+            var badge = document.getElementById('gradeBadge');
+            badge.textContent = result.grade;
+            badge.className = 'grade-badge ' + result.grade;
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

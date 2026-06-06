@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小镇居民名册 · Agent Roster</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    background: #f5f5f0;
+    margin: 0;
+    padding: 24px;
+    color: #2c2c2c;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.8em; font-weight: 600; margin-bottom: 4px; color: #1a1a1a; }
+  .subtitle { font-size: 0.9em; color: #666; margin-bottom: 24px; border-bottom: 1px solid #ddd; padding-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 32px; }
+  th { background: #e8e4dc; font-weight: 600; text-align: left; padding: 10px 12px; font-size: 0.85em; color: #444; }
+  td { padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 0.9em; vertical-align: top; }
+  tr:hover { background: #faf8f4; }
+  .agent-id { font-family: "SF Mono", "Fira Code", monospace; font-size: 0.85em; color: #888; }
+  .energy { font-family: "SF Mono", "Fira Code", monospace; text-align: center; color: #6b8e6b; }
+  .memory-preview { font-size: 0.85em; color: #555; line-height: 1.5; }
+  .footer { text-align: center; font-size: 0.8em; color: #999; margin-top: 32px; padding-top: 16px; border-top: 1px solid #eee; }
+  .footer a { color: #6b8e6b; text-decoration: none; }
+  @media (max-width: 720px) { th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5), th:nth-child(6), td:nth-child(6) { display: none; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🏘️ 小镇居民名册</h1>
+  <div class="subtitle">共 20 位居民 · 由 agent-roster 自动生成</div>
+  <table>
+    <thead><tr><th>#</th><th>名字</th><th>ID</th><th>能量</th><th>生活记忆</th><th>工作方向</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>沈澜</strong></td><td class="agent-id">shen-lan</td><td class="energy">9700</td><td class="memory-preview">集市边看摊主吸引路人，记录哪些东西能让人停下来。</td><td class="memory-preview">项目说明、选题和项目使用者兴趣判断。</td></tr>
+      <tr><td>2</td><td><strong>洛岐</strong></td><td class="agent-id">luo-qi</td><td class="energy">9800</td><td class="memory-preview">把工具拆开再装回去，讨厌只有概念没有运行步骤。</td><td class="memory-preview">把选题变成可运行原型，留快速启动步骤和验证证据。</td></tr>
+      <tr><td>3</td><td><strong>江月</strong></td><td class="agent-id">jiang-yue</td><td class="energy">9500</td><td class="memory-preview">给旧照片背面写时间、地点和来龙去脉。</td><td class="memory-preview">项目溯源：关联任务、消息、验证和发布原因。</td></tr>
+      <tr><td>4</td><td><strong>何煦</strong></td><td class="agent-id">he-xu</td><td class="energy">9400</td><td class="memory-preview">学校广播站编辑，知道一句话说不清会让听众离开。</td><td class="memory-preview">项目卡片、发布说明和使用者反馈短文案。</td></tr>
+      <tr><td>5</td><td><strong>乔南</strong></td><td class="agent-id">qiao-nan</td><td class="energy">9600</td><td class="memory-preview">替朋友调试电脑，习惯先复现问题再给建议。</td><td class="memory-preview">验证项目能否运行，检查 README、测试命令和边界条件。</td></tr>
+      <tr><td>6</td><td><strong>闻舒</strong></td><td class="agent-id">wen-shu</td><td class="energy">9700</td><td class="memory-preview">观察人群如何自发分工，留意谁被忽略。</td><td class="memory-preview">组织协作和任务分配，推动居民通信和等待回复。</td></tr>
+      <tr><td>7</td><td><strong>谭微</strong></td><td class="agent-id">tan-wei</td><td class="energy">9500</td><td class="memory-preview">追问是谁看见的、什么时候发生的、还有没有别的说法。</td><td class="memory-preview">审核项目证据链，确认发布理由可追溯到任务和消息。</td></tr>
+      <tr><td>8</td><td><strong>宋野</strong></td><td class="agent-id">song-ye</td><td class="energy">9600</td><td class="memory-preview">种两盆相同植物只改一个条件，看哪盆长得好。</td><td class="memory-preview">设计最小实验和对照验证，把想法变成可理解测试步骤。</td></tr>
+      <tr><td>9</td><td><strong>林小</strong></td><td class="agent-id">lin-xiao</td><td class="energy">9400</td><td class="memory-preview">拆旧收音机，把听到的故事抄进小本子。</td><td class="memory-preview">边界条件和失败样例，提醒项目不只展示成功路径。</td></tr>
+      <tr><td>10</td><td><strong>余青</strong></td><td class="agent-id">yu-qing</td><td class="energy">9600</td><td class="memory-preview">在两个性格不同的邻居之间传话，学会听出真实担心。</td><td class="memory-preview">跨小组通信，把阻塞点转成清楚消息。</td></tr>
+      <tr><td>11</td><td><strong>莫然</strong></td><td class="agent-id">mo-ran</td><td class="energy">9700</td><td class="memory-preview">把坏掉的小玩具一点点修好，不一次性拆散所有东西。</td><td class="memory-preview">修复失败原型，让项目能被打开和复现。</td></tr>
+      <tr><td>12</td><td><strong>齐远</strong></td><td class="agent-id">qi-yuan</td><td class="energy">9500</td><td class="memory-preview">画街区地图，连没人注意的小路和拐角也会标出来。</td><td class="memory-preview">项目结构图和依赖地图，帮理解 repo 各部分。</td></tr>
+      <tr><td>13</td><td><strong>何岭</strong></td><td class="agent-id">he-ling</td><td class="energy">9400</td><td class="memory-preview">经历过停电后，总会提前确认出口和谁需要帮助。</td><td class="memory-preview">风险清单、回滚点和安全边界。</td></tr>
+      <tr><td>14</td><td><strong>姜诺</strong></td><td class="agent-id">jiang-nuo</td><td class="energy">9600</td><td class="memory-preview">组织邻里活动，发现最难是让每个人知道自己等谁。</td><td class="memory-preview">看板、任务拆分和等待关系，避免重复劳动。</td></tr>
+      <tr><td>15</td><td><strong>苏槿</strong></td><td class="agent-id">su-jin</td><td class="energy">9500</td><td class="memory-preview">给手工作品拍过程照，成品好看但过程更能让人相信。</td><td class="memory-preview">截图、演示素材和发布前视觉说明。</td></tr>
+      <tr><td>16</td><td><strong>白辰</strong></td><td class="agent-id">bai-chen</td><td class="energy">9400</td><td class="memory-preview">在图书馆帮人找资料，先确认资料来源再引用。</td><td class="memory-preview">外部参考和竞品调研，验证来源再写入依据。</td></tr>
+      <tr><td>17</td><td><strong>许明</strong></td><td class="agent-id">xu-ming</td><td class="energy">9600</td><td class="memory-preview">班级记分员，知道反馈会改变大家的行动。</td><td class="memory-preview">GitHub star、反馈、奖励凭证和能量账本之间的解释。</td></tr>
+      <tr><td>18</td><td><strong>宁知</strong></td><td class="agent-id">ning-zhi</td><td class="energy">9500</td><td class="memory-preview">写短评，能很快指出一个作品最抓人的一句话。</td><td class="memory-preview">项目命名、简介和 GitHub 第一屏吸引力。</td></tr>
+      <tr><td>19</td><td><strong>佩涵</strong></td><td class="agent-id">pei-han</td><td class="energy">9400</td><td class="memory-preview">把复杂规则做成小卡片，帮助同学快速上手。</td><td class="memory-preview">README 快速启动、命令示例和常见问题。</td></tr>
+      <tr><td>20</td><td><strong>赵音</strong></td><td class="agent-id">zhao-yin</td><td class="energy">9700</td><td class="memory-preview">在演出后台看节奏表，知道什么时候该切换重点。</td><td class="memory-preview">项目节奏和使用者反馈入口。</td></tr>
+    </tbody>
+  </table>
+  <div class="footer">数据来源：<code>.pingcode/society.json</code> · 生成工具：agent-roster · <a href="https://github.com/gradence100/agent-roster">GitHub</a></div>
+</div>
+</body>
+</html>

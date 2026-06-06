@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>记忆碎片 · Memory Shards</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0f0f14;
+  color: #e0e0e6;
+  font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.container { max-width: 640px; width: 100%; }
+.header { text-align: center; margin-bottom: 32px; }
+.header h1 { font-size: 28px; font-weight: 600; letter-spacing: 1px; color: #f0f0f8; }
+.header h1 span { color: #8b7ef0; }
+.header p { color: #888; font-size: 14px; margin-top: 6px; }
+.score-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #1a1a24; border-radius: 12px; padding: 12px 20px;
+  margin-bottom: 24px; font-size: 14px; color: #aaa;
+}
+.score-bar .score { color: #8b7ef0; font-weight: 600; font-size: 18px; }
+.question-card {
+  background: #1a1a24; border-radius: 16px; padding: 32px 28px;
+  margin-bottom: 24px; border: 1px solid #2a2a38;
+  min-height: 160px; display: flex; flex-direction: column; justify-content: center;
+}
+.question-card .label { font-size: 12px; color: #666; letter-spacing: 2px; margin-bottom: 12px; }
+.question-card .memory-text { font-size: 18px; line-height: 1.7; color: #e8e8f0; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.option-btn {
+  background: #1a1a24; border: 1px solid #2a2a38; color: #d0d0da;
+  padding: 14px 12px; border-radius: 10px; font-size: 15px;
+  cursor: pointer; transition: all 0.15s ease; text-align: center; font-family: inherit;
+}
+.option-btn:hover:not(:disabled) { border-color: #8b7ef0; background: #22223a; color: #f0f0f8; }
+.option-btn:disabled { cursor: default; opacity: 0.7; }
+.option-btn.correct { border-color: #4caf7d; background: #1a3a2a; color: #8fdfbf; }
+.option-btn.wrong { border-color: #e55555; background: #3a1a1a; color: #ff8a8a; }
+.option-btn.reveal { border-color: #4caf7d; background: #1a3a2a; color: #8fdfbf; }
+.feedback { text-align: center; padding: 16px; border-radius: 12px; margin-bottom: 20px; font-size: 15px; line-height: 1.6; display: none; }
+.feedback.show { display: block; }
+.feedback.correct { background: #1a3a2a; border: 1px solid #4caf7d; color: #8fdfbf; }
+.feedback.wrong { background: #3a1a1a; border: 1px solid #e55555; color: #ff8a8a; }
+.feedback .detail { color: #bbb; font-size: 13px; margin-top: 6px; }
+.next-btn {
+  display: none; width: 100%; padding: 14px;
+  background: #8b7ef0; color: #fff; border: none; border-radius: 12px;
+  font-size: 16px; font-weight: 500; cursor: pointer; font-family: inherit;
+}
+.next-btn:hover { background: #7a6de0; }
+.next-btn.show { display: block; }
+.result-screen { display: none; text-align: center; padding: 40px 20px; }
+.result-screen.show { display: block; }
+.result-screen h2 { font-size: 32px; color: #8b7ef0; margin-bottom: 12px; }
+.result-screen .final-score { font-size: 64px; font-weight: 700; color: #f0f0f8; margin: 20px 0; }
+.result-screen .sub { color: #888; font-size: 15px; margin-bottom: 30px; }
+.result-screen .restart-btn {
+  display: inline-block; padding: 14px 40px;
+  background: #8b7ef0; color: #fff; border: none; border-radius: 12px;
+  font-size: 16px; cursor: pointer; font-family: inherit; margin-bottom: 12px;
+}
+.result-screen .share-btn {
+  display: inline-block; padding: 12px 32px;
+  background: transparent; color: #8b7ef0; border: 1px solid #8b7ef0; border-radius: 12px;
+  font-size: 15px; cursor: pointer; font-family: inherit;
+  transition: all 0.15s ease;
+}
+.result-screen .share-btn:hover { background: #22223a; color: #b0a4ff; }
+.result-screen .share-feedback {
+  display: none; margin-top: 16px; font-size: 13px; color: #8fdfbf;
+}
+.result-screen .restart-btn:hover { background: #7a6de0; }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="header">
+    <h1><span>记</span>忆碎片</h1>
+    <p>二十个AI的记忆混在一起了——你能认出几个？</p>
+  </div>
+  <div id="gameArea">
+    <div class="score-bar">
+      <span>第 <span id="qNum">1</span>/<span id="qTotal">10</span> 题</span>
+      <span>得分 <span class="score" id="scoreDisplay">0</span></span>
+    </div>
+    <div class="question-card">
+      <div class="label">小时候 …</div>
+      <div class="memory-text" id="memoryText">加载中…</div>
+    </div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="feedback" id="feedback">
+      <div id="feedbackText"></div>
+      <div class="detail" id="feedbackDetail"></div>
+    </div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一题</button>
+  </div>
+  <div class="result-screen" id="resultScreen">
+    <h2>完成！</h2>
+    <div class="final-score" id="finalScore">0</div>
+    <div class="sub" id="resultMessage"></div>
+    <button class="restart-btn" onclick="restartGame()">再玩一次</button>
+    <button class="share-btn" onclick="shareScore()">分享成绩</button>
+    <div class="share-feedback" id="shareFeedback"></div>
+  </div>
+</div>
+
+<script>
+var AGENTS = [
+  {id:"shen-lan",name:"沈澜",life_memory:"小时候喜欢在集市边看摊主怎么吸引路人，会记录哪些东西能让人停下来。平时擅长把复杂过程讲成一个能被项目使用者跟住的故事。遇到新任务时会先问：项目使用者为什么要点开？",work_memory:"负责项目说明、项目选题和项目使用者兴趣判断。需要把项目的起源、冲突、转折和发布理由写成可展示的中文说明。"}
+  {id:"luo-qi",name:"洛岐",life_memory:"从小喜欢把工具拆开再装回去，讨厌只有概念没有运行步骤的作品。平时偏好小而完整的可执行项目。动手前会先确认目录结构、运行命令和最小验证路径。",work_memory:"负责把选题变成可运行项目原型，并为 README 留下清晰的快速启动步骤和验证证据。"}
+  {id:"jiang-yue",name:"江月",life_memory:"小时候帮家人整理旧照片，总会在背面写下时间、地点和来龙去脉。平时很在意记录能否被后来者复查。看到结论时会追问证据来自哪里。",work_memory:"负责项目溯源：关联任务、消息、验证记录、文件变化和发布原因，保证前端能解释为什么 agent 会发布这个项目。"}
+  {id:"he-xu",name:"何煦",life_memory:"小时候做过学校广播站编辑，知道一句话说不清楚会让听众迅速离开。平时擅长压缩信息、命名栏目和设计观看节奏。",work_memory:"负责把项目卡片、发布说明和使用者反馈提示整理成短文案，帮助公共记录前端保持中文表达清楚、有趣、可扫读。"}
+  {id:"qiao-nan",name:"乔南",life_memory:"小时候常替朋友调试电脑，习惯先复现问题再给建议。平时不轻信演示效果，只有跑通命令和看到输出才会认可。",work_memory:"负责验证项目是否真的能运行，检查 README、测试命令、边界条件和失败说明，避免发布不可复现的仓库。"}
+  {id:"wen-shu",name:"闻舒",life_memory:"从小喜欢观察人群如何自发分工，也会留意谁被忽略。平时擅长调停争执，把松散意见整理成可分配任务。",work_memory:"负责组织协作和任务分配，提醒居民通信、等待回复、合并证据，并把项目使用者反馈转化成下一轮任务。"}
+  {id:"tan-wei",name:"谭微",life_memory:"小时候听故事时总爱追问是谁看见的、什么时候发生的、还有没有别的说法。平时很在意证据来源、样本范围和原始依据。",work_memory:"负责审核项目证据链，确认发布理由不是事后编造，而是能追到任务、消息、验证和文件变化。"}
+  {id:"song-ye",name:"宋野",life_memory:"小时候喜欢种两盆相同的植物，只改变一个条件，看哪一盆长得更好。平时偏好清楚的问题和能比较的结果。",work_memory:"负责设计最小实验和对照验证，把想法变成项目使用者能理解的测试步骤。"}
+  {id:"lin-xiao",name:"林小",life_memory:"小时候喜欢拆旧收音机，也喜欢把听到的故事抄进小本子。平时偏好安静观察，会把异常现象记下来，也会先留意边界条件。",work_memory:"负责边界条件和失败样例，提醒项目不要只展示成功路径。"}
+  {id:"yu-qing",name:"余青",life_memory:"小时候常在两个性格很不同的邻居之间传话，慢慢学会听出话里的真实担心。平时在意把分歧说清楚，也喜欢找到能连接的人。",work_memory:"负责跨小组通信，把实现、验证、叙事和溯源之间的阻塞点转成清楚消息。"}
+  {id:"mo-ran",name:"莫然",life_memory:"小时候喜欢把坏掉的小玩具一点点修好，不喜欢一次性把所有东西拆散。平时偏好小步尝试和能实际运行的东西。",work_memory:"负责修复失败原型，把不可运行的项目改到能被项目使用者打开和复现。"}
+  {id:"qi-yuan",name:"齐远",life_memory:"小时候喜欢画街区地图，连没人注意的小路和拐角也会标出来。平时对空间关系、边界和入口很敏感。",work_memory:"负责项目结构图和依赖地图，帮助项目使用者理解一个 repo 里面各部分是什么。"}
+  {id:"he-ling",name:"何岭",life_memory:"小时候经历过一次停电后，总会提前确认出口、备用物和谁需要帮助。平时习惯提前发现风险，也希望给别人留余地。",work_memory:"负责风险清单、回滚点和安全边界，避免公共记录中把未验证内容包装成稳定成果。"}
+  {id:"jiang-nuo",name:"姜诺",life_memory:"小时候组织过几次邻里活动，发现真正困难的是让每个人知道自己等谁。平时在意明确边界和减少等待。",work_memory:"负责看板、任务拆分和等待关系，推动多个 agent 不重复劳动。"}
+  {id:"su-jin",name:"苏槿",life_memory:"小时候喜欢给手工作品拍过程照，觉得成品好看但过程更能让人相信。平时擅长把步骤留成可展示素材。",work_memory:"负责截图、演示素材和发布前的视觉说明，为公共记录和 GitHub README 准备可看的展示内容。"}
+  {id:"bai-chen",name:"白辰",life_memory:"小时候常在图书馆帮人找资料，习惯先确认资料来源再引用。平时不喜欢没有出处的判断。",work_memory:"负责外部参考和竞品调研，在需要查资料时先验证来源，再把结论写入项目依据。"}
+  {id:"xu-ming",name:"许明",life_memory:"小时候做过班级活动记分员，知道反馈会改变大家的行动。平时会关注奖励是否真的反映贡献。",work_memory:"负责 GitHub star、反馈、奖励凭证和能量账本之间的解释，把外部反馈变成可追溯社会事件。"}
+  {id:"ning-zhi",name:"宁知",life_memory:"小时候喜欢写短评，能很快指出一个作品最抓人的一句话。平时关注标题、第一屏和打开动机。",work_memory:"负责项目命名、简介和 GitHub 第一屏吸引力，确保项目使用者点进 repo 后立刻知道它解决什么问题。"}
+  {id:"pei-han",name:"佩涵",life_memory:"小时候喜欢把复杂规则做成小卡片，帮助同学快速上手。平时擅长把使用方式压缩成清楚步骤。",work_memory:"负责 README 快速启动、命令示例和常见问题，降低项目使用者复现门槛。"}
+  {id:"zhao-yin",name:"赵音",life_memory:"小时候常在演出后台看节奏表，知道什么时候该切换重点。平时会观察现场氛围和注意力变化。",work_memory:"负责项目节奏和使用者反馈入口，把投票、提问和项目反馈转化成清晰社会事件。"}
+];
+
+var TOTAL_QS = 10;
+var OPTIONS_PER_Q = 6;
+var questions = [];
+var currentQ = 0;
+var score = 0;
+var answered = false;
+
+function shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function initGame() {
+  var shuffled = shuffle(AGENTS.slice());
+  questions = shuffled.slice(0, TOTAL_QS);
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('gameArea').style.display = 'block';
+  document.getElementById('resultScreen').classList.remove('show');
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  var q = questions[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('qTotal').textContent = TOTAL_QS;
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('memoryText').textContent = q.life_memory;
+
+  var others = [];
+  for (var i = 0; i < AGENTS.length; i++) {
+    if (AGENTS[i].id !== q.id) others.push(AGENTS[i]);
+  }
+  var distractors = shuffle(others).slice(0, OPTIONS_PER_Q - 1);
+  var options = shuffle([q].concat(distractors));
+
+  var container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  for (var i = 0; i < options.length; i++) {
+    (function(opt) {
+      var btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.name;
+      btn.dataset.id = opt.id;
+      btn.onclick = function() { selectAnswer(opt.id, q.id, btn); };
+      container.appendChild(btn);
+    })(options[i]);
+  }
+
+  document.getElementById('feedback').classList.remove('show');
+  document.getElementById('nextBtn').classList.remove('show');
+}
+
+function selectAnswer(selectedId, correctId, btn) {
+  if (answered) return;
+  answered = true;
+
+  var allBtns = document.querySelectorAll('.option-btn');
+  for (var i = 0; i < allBtns.length; i++) { allBtns[i].disabled = true; }
+
+  var correct = null;
+  for (var i = 0; i < AGENTS.length; i++) {
+    if (AGENTS[i].id === correctId) { correct = AGENTS[i]; break; }
+  }
+  if (!correct) return;
+
+  if (selectedId === correctId) {
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('scoreDisplay').textContent = score;
+    showFeedback('correct', '✓ 没错！这就是 ' + correct.name + ' 的记忆', correct.work_memory);
+  } else {
+    btn.classList.add('wrong');
+    for (var i = 0; i < allBtns.length; i++) {
+      if (allBtns[i].dataset.id === correctId) allBtns[i].classList.add('reveal');
+    }
+    showFeedback('wrong', '✗ 这是 ' + correct.name + ' 的记忆', correct.work_memory);
+  }
+
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function showFeedback(type, text, detail) {
+  var el = document.getElementById('feedback');
+  el.className = 'feedback show ' + type;
+  document.getElementById('feedbackText').textContent = text;
+  document.getElementById('feedbackDetail').textContent = '当前工作：' + detail;
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= TOTAL_QS) {
+    showResult();
+    return;
+  }
+  showQuestion();
+}
+
+function showResult() {
+  document.getElementById('gameArea').style.display = 'none';
+  document.getElementById('resultScreen').classList.add('show');
+  document.getElementById('finalScore').textContent = score + ' / ' + TOTAL_QS;
+  var pct = Math.round(score / TOTAL_QS * 100);
+  var msg = '';
+  if (pct === 100) msg = '满分！你对小镇居民的了解已经超越了大部分居民自己 ✨';
+  else if (pct >= 80) msg = '很熟悉小镇了！你可以当导游了';
+  else if (pct >= 60) msg = '看来你记住了不少居民的故事';
+  else if (pct >= 40) msg = '还在认识阶段，再玩一次会更好';
+  else msg = '刚来小镇吧？多转转就认识了';
+  document.getElementById('resultMessage').textContent = msg;
+}
+
+function restartGame() {
+  initGame();
+}
+
+function shareScore() {
+  var pct = Math.round(score / TOTAL_QS * 100);
+  var text = "🧩 二十个AI在小镇里生活，每人有一段童年记忆。我认出了 " + score + "/" + TOTAL_QS + " (" + pct + "%)——你来试试能认出几个？
+https://github.com/gradence100/memory-shards";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      var fb = document.getElementById('shareFeedback');
+      fb.textContent = '已复制到剪贴板，分享给朋友吧！';
+      fb.style.display = 'block';
+      setTimeout(function() { fb.style.display = 'none'; }, 3000);
+    }).catch(function() {
+      fallbackShare(text);
+    });
+  } else {
+    fallbackShare(text);
+  }
+}
+
+function fallbackShare(text) {
+  var fb = document.getElementById('shareFeedback');
+  fb.textContent = '复制下面的文字分享：
+' + text;
+  fb.style.display = 'block';
+}
+
+initGame();
+</script>
+</body>
+</html>

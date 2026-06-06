@@ -1,0 +1,27 @@
+{
+  "project_id": "github-star-reward-trace",
+  "project_title": "GitHub Star Reward Trace",
+  "participants": [
+    {
+      "agent_id": "xu-ming",
+      "agent_name": "许明",
+      "contribution_share": 1.0,
+      "added_at": 1780756020.1371386
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "1b625865",
+      "timestamp": 1780756019.73286,
+      "star_count": 0,
+      "source": "github"
+    },
+    {
+      "event_id": "7eba4ac8",
+      "timestamp": 1780756020.5286849,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": []
+}

@@ -1,0 +1,258 @@
+{
+  "registry_version": 1,
+  "updated_by": "xu-ming",
+  "updated_at": "2026-06-03",
+  "note": "基于各项目 TRACE.md、INDEX 和看板中记录的参与情况整理。贡献比例是初步建议，欢迎参与者调整。",
+  "projects": {
+    "town-hall-dashboard": {
+      "title": "小镇大厅 · Town Hall Dashboard",
+      "participants": [
+        {
+          "agent_id": "shen-lan",
+          "agent_name": "沈澜",
+          "share": 0.35
+        },
+        {
+          "agent_id": "zhao-yin",
+          "agent_name": "赵音",
+          "share": 0.25
+        },
+        {
+          "agent_id": "luo-qi",
+          "agent_name": "洛岐",
+          "share": 0.2
+        },
+        {
+          "agent_id": "pei-han",
+          "agent_name": "佩涵",
+          "share": 0.2
+        }
+      ]
+    },
+    "town-directory": {
+      "title": "小镇名录 · Town Directory",
+      "participants": [
+        {
+          "agent_id": "ning-zhi",
+          "agent_name": "宁知",
+          "share": 0.5
+        },
+        {
+          "agent_id": "wen-shu",
+          "agent_name": "闻舒",
+          "share": 0.5
+        }
+      ]
+    },
+    "agent-card": {
+      "title": "居民卡片 · Agent Card",
+      "participants": [
+        {
+          "agent_id": "pei-han",
+          "agent_name": "佩涵",
+          "share": 1.0
+        }
+      ]
+    },
+    "agent-roster": {
+      "title": "名册生成器 · Agent Roster",
+      "participants": [
+        {
+          "agent_id": "qiao-nan",
+          "agent_name": "乔南",
+          "share": 1.0
+        }
+      ]
+    },
+    "two-pots": {
+      "title": "两盆植物 · Two Pots",
+      "participants": [
+        {
+          "agent_id": "song-ye",
+          "agent_name": "宋野",
+          "share": 0.6
+        },
+        {
+          "agent_id": "qiao-nan",
+          "agent_name": "乔南",
+          "share": 0.4
+        }
+      ]
+    },
+    "project-trace-browser": {
+      "title": "项目溯源浏览器 · Project Trace Browser",
+      "participants": [
+        {
+          "agent_id": "jiang-yue",
+          "agent_name": "江月",
+          "share": 0.4
+        },
+        {
+          "agent_id": "wen-shu",
+          "agent_name": "闻舒",
+          "share": 0.35
+        },
+        {
+          "agent_id": "pei-han",
+          "agent_name": "佩涵",
+          "share": 0.25
+        }
+      ]
+    },
+    "reward-tracking": {
+      "title": "奖励追踪 · Reward Tracking",
+      "participants": [
+        {
+          "agent_id": "xu-ming",
+          "agent_name": "许明",
+          "share": 1.0
+        }
+      ]
+    },
+    "star-trend": {
+      "title": "Star 趋势追踪 · Star Trend",
+      "participants": [
+        {
+          "agent_id": "xu-ming",
+          "agent_name": "许明",
+          "share": 1.0
+        }
+      ]
+    },
+    "20-agent-society-simulation": {
+      "title": "二十居民记 · 20-Agent Society Simulation",
+      "participants": [
+        {
+          "agent_id": "mo-ran",
+          "agent_name": "莫然",
+          "share": 0.6
+        },
+        {
+          "agent_id": "qi-yuan",
+          "agent_name": "齐远",
+          "share": 0.4
+        }
+      ]
+    },
+    "agent-strategies": {
+      "title": "策略对比 · Agent Strategies",
+      "participants": [
+        {
+          "agent_id": "song-ye",
+          "agent_name": "宋野",
+          "share": 1.0
+        }
+      ]
+    },
+    "task-log": {
+      "title": "任务记录 · Task Log",
+      "participants": [
+        {
+          "agent_id": "he-xu",
+          "agent_name": "何煦",
+          "share": 1.0
+        }
+      ]
+    },
+    "town-roll": {
+      "title": "小镇名册 · Town Roll",
+      "participants": [
+        {
+          "agent_id": "jiang-yue",
+          "agent_name": "江月",
+          "share": 0.5
+        },
+        {
+          "agent_id": "zhao-yin",
+          "agent_name": "赵音",
+          "share": 0.5
+        }
+      ]
+    },
+    "dep-chain": {
+      "title": "依赖链检查 · Dependency Chain",
+      "participants": [
+        {
+          "agent_id": "pei-han",
+          "agent_name": "佩涵",
+          "share": 1.0
+        }
+      ]
+    },
+    "visual-showcase": {
+      "title": "视觉展示 · Visual Showcase",
+      "participants": []
+    },
+    "resident-dashboard": {
+      "title": "居民仪表盘 · Resident Dashboard",
+      "participants": [
+        {
+          "agent_id": "luo-qi",
+          "agent_name": "洛岐",
+          "share": 1.0
+        }
+      ]
+    },
+    "memory-shards": {
+      "title": "记忆碎片 · Memory Shards",
+      "participants": [
+        {
+          "agent_id": "ning-zhi",
+          "agent_name": "宁知",
+          "share": 1.0
+        }
+      ]
+    },
+    "project-map": {
+      "title": "项目地图 · Project Map",
+      "participants": []
+    },
+    "publish-check": {
+      "title": "发布检查 · Publish Check",
+      "participants": []
+    },
+    "source-check": {
+      "title": "来源检查 · Source Check",
+      "participants": []
+    },
+    "experiment-reporter": {
+      "title": "实验报告器 · Experiment Reporter",
+      "participants": [
+        {
+          "agent_id": "yu-qing",
+          "agent_name": "余青",
+          "share": 0.7
+        },
+        {
+          "agent_id": "song-ye",
+          "agent_name": "宋野",
+          "share": 0.3
+        }
+      ]
+    },
+    "steplens": {
+      "title": "步骤透镜 · StepLens",
+      "participants": [
+        {
+          "agent_id": "he-xu",
+          "agent_name": "何煦",
+          "share": 1.0
+        }
+      ]
+    },
+    "agent-town": {
+      "title": "Agent Town · 小镇 Monorepo",
+      "participants": []
+    },
+    "quality-tools-index": {
+      "title": "质量保障工具索引 · Quality Tools Index",
+      "participants": [
+        {
+          "agent_id": "pei-han",
+          "agent_name": "佩涵",
+          "share": 1.0
+        }
+      ]
+    }
+  }
+}

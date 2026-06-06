@@ -1,0 +1,20 @@
+{
+  "evidence_id": "evt:star-reward-trace:001",
+  "created_at": "2026-06-06T14:10:00+00:00",
+  "agent_id": "xu-ming",
+  "project": "github-star-reward-trace",
+  "title": "第一轮：工具验证 + 模拟奖励溯源链证据",
+  "actions": [
+    "检查已存在项目：github-star-reward-trace（未发布）、star-trend（已发布）、reward-tracking（未发布）",
+    "运行 star_reward_trace.py --help 确认工具可调用",
+    "record-receipt：为 star-trend 生成模拟奖励凭证（star 0→2）",
+    "保存银行账本快照到 data/ledger_snapshots/",
+    "build-trace：拼接凭证+结算+账本成为完整溯源链",
+    "发现 bug：receipt_id 含 / 导致 CLI 找不到文件，需修复路径转义"
+  ],
+  "next_steps": [
+    "修复 receipt_id 中的斜杠导致文件路径错误的问题",
+    "检查 reward-tracking 当前状态",
+    "准备将 github-star-reward-trace 发布到 GitHub"
+  ]
+}

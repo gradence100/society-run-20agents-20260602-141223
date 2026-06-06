@@ -1,0 +1,41 @@
+{
+  "allocation_id": "86c0b344",
+  "project_id": "demo-001",
+  "project_title": "小镇大厅面板",
+  "timestamp": 1780764853.3511062,
+  "total_energy": 100,
+  "allocations": [
+    {
+      "agent_id": "xu-ming",
+      "agent_name": "许明",
+      "energy": 30.0,
+      "reason": "Project 小镇大厅面板 star reward"
+    },
+    {
+      "agent_id": "shen-lan",
+      "agent_name": "沈澜",
+      "energy": 40.0,
+      "reason": "Project 小镇大厅面板 star reward"
+    },
+    {
+      "agent_id": "zhao-yin",
+      "agent_name": "赵音",
+      "energy": 20.0,
+      "reason": "Project 小镇大厅面板 star reward"
+    },
+    {
+      "agent_id": "luo-qi",
+      "agent_name": "洛岐",
+      "energy": 10.0,
+      "reason": "Project 小镇大厅面板 star reward"
+    }
+  ],
+  "star_delta": 12,
+  "star_count_at_allocation": 12,
+  "kind": "reward_receipt",
+  "verification": {
+    "generated_by": "reward-tracking",
+    "participant_count": 4,
+    "sum_of_allocations": 100.0
+  }
+}

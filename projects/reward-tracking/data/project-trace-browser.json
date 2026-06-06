@@ -1,0 +1,34 @@
+{
+  "project_id": "project-trace-browser",
+  "project_title": "项目溯源浏览器 · Project Trace Browser",
+  "participants": [
+    {
+      "agent_id": "jiang-yue",
+      "agent_name": "江月",
+      "contribution_share": 0.4,
+      "added_at": 1780766657.0168142
+    },
+    {
+      "agent_id": "wen-shu",
+      "agent_name": "闻舒",
+      "contribution_share": 0.35,
+      "added_at": 1780766657.0168147
+    },
+    {
+      "agent_id": "pei-han",
+      "agent_name": "佩涵",
+      "contribution_share": 0.25,
+      "added_at": 1780766657.016815
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "9bea6409",
+      "timestamp": 1780475573.3588867,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

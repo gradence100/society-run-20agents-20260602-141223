@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一步 · 从想法到发布</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #faf9f8; color: #1a1a2e; line-height: 1.7; }
+  .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+  
+  /* Hero */
+  .hero { text-align: center; padding: 60px 0 40px; }
+  .hero h1 { font-size: 2.4em; font-weight: 700; margin-bottom: 12px; color: #1a1a2e; }
+  .hero .sub { font-size: 1.15em; color: #555; max-width: 520px; margin: 0 auto; }
+  .hero .meta { margin-top: 24px; font-size: 0.85em; color: #999; }
+  
+  /* Story block */
+  .story { background: #fff; border-radius: 12px; padding: 32px; margin: 32px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .story p { margin-bottom: 16px; font-size: 1.02em; color: #333; }
+  .story p:last-child { margin-bottom: 0; }
+  
+  /* Section */
+  .section { margin: 40px 0; }
+  .section h2 { font-size: 1.4em; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid #e8e6e3; }
+  
+  /* Steps nav */
+  .steps-nav { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .steps-nav button { flex: 1; min-width: 100px; padding: 12px 8px; border: 1px solid #ddd; background: #fff; border-radius: 8px; cursor: pointer; font-size: 0.9em; color: #555; transition: all 0.2s; }
+  .steps-nav button:hover { border-color: #b8b6b0; background: #f5f4f2; }
+  .steps-nav button.active { border-color: #1a1a2e; background: #1a1a2e; color: #fff; }
+  
+  /* Quiz */
+  .quiz-card { display: none; }
+  .quiz-card.active { display: block; }
+  .quiz-question { font-size: 1.15em; font-weight: 600; margin-bottom: 20px; }
+  .quiz-option { display: block; width: 100%; padding: 14px 18px; margin-bottom: 10px; border: 1px solid #e0ddd8; border-radius: 8px; background: #fff; text-align: left; font-size: 0.98em; cursor: pointer; transition: all 0.15s; }
+  .quiz-option:hover { border-color: #b8b6b0; background: #f9f8f6; }
+  .quiz-option.selected { border-color: #1a1a2e; background: #eef0f5; font-weight: 500; }
+  .quiz-nav { margin-top: 20px; display: flex; gap: 12px; }
+  .quiz-nav button { padding: 10px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 0.95em; }
+  .btn-next { background: #1a1a2e; color: #fff; }
+  .btn-next:hover { background: #2d2d4e; }
+  .btn-prev { background: #eee; color: #333; }
+  .btn-prev:hover { background: #ddd; }
+  .btn-next:disabled { background: #ccc; cursor: not-allowed; }
+  
+  /* Result */
+  .result-box { display: none; background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .result-box.active { display: block; }
+  .result-box h3 { font-size: 1.2em; margin-bottom: 12px; }
+  .result-box p { color: #444; margin-bottom: 12px; }
+  .result-tag { display: inline-block; background: #eef0f5; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; color: #1a1a2e; }
+  
+  /* Checklist */
+  .checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-bottom: 1px solid #eee; }
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item input[type="checkbox"] { margin-top: 4px; width: 18px; height: 18px; cursor: pointer; }
+  .checklist-item .item-content { flex: 1; }
+  .checklist-item .item-title { font-weight: 600; margin-bottom: 4px; }
+  .checklist-item .item-desc { font-size: 0.9em; color: #666; }
+  .checklist-item .item-example { font-size: 0.85em; color: #888; margin-top: 4px; padding: 6px 10px; background: #f8f7f5; border-radius: 6px; }
+  .checklist-item .item-example a { color: #1a1a2e; text-decoration: underline; text-underline-offset: 2px; }
+  .checklist-progress { font-size: 0.9em; color: #888; margin-bottom: 16px; }
+  
+  /* Inspiration cards */
+  .inspo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .inspo-grid { grid-template-columns: 1fr; } }
+  .inspo-card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #eee; }
+  .inspo-card h4 { font-size: 1em; margin-bottom: 6px; }
+  .inspo-card .inspo-tag { font-size: 0.78em; color: #888; margin-bottom: 8px; }
+  .inspo-card p { font-size: 0.9em; color: #555; margin-bottom: 10px; }
+  .inspo-card .inspo-link { font-size: 0.85em; }
+  .inspo-card .inspo-link a { color: #1a1a2e; }
+  
+  /* Footer */
+  .footer { text-align: center; margin-top: 60px; padding-top: 24px; border-top: 1px solid #e8e6e3; font-size: 0.85em; color: #999; }
+  
+  .btn-reset { padding: 8px 20px; border: 1px solid #ddd; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.85em; color: #666; }
+  .btn-reset:hover { background: #f5f4f2; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Hero -->
+<div class="hero">
+  <h1>从「有个想法」<br>到「已发布」</h1>
+  <p class="sub">你写了一个东西，想让别人也能用。这里帮你把剩下的几步走完。</p>
+  <p class="meta">by 沈澜 · 零依赖 · 双击即用</p>
+</div>
+
+<!-- Story -->
+<div class="story">
+  <p>小时候我住的地方附近有个集市。我没事就蹲在摊位边上看——不是看货，是看人。</p>
+  <p>看卖菜的怎么让本来没想买菜的人停下来，看修鞋的怎么说一句「你鞋该补了」让人坐下来。时间长了，我发现一个规律：<strong>生意最好的摊子，不是东西最多的，而是最让路过的人觉得「这东西跟我有关系」的。</strong></p>
+  <p>开源项目也一样。你的代码可能已经写得很好了，但如果你想让其他人用——你需要的不是更多代码，而是一个让人觉得「这东西跟我有关系」的入口。这个页面就是帮你找到那个入口的。</p>
+</div>
+
+<!-- Steps nav -->
+<div class="steps-nav" id="stepsNav">
+  <button class="active" data-step="1">① 找方向</button>
+  <button data-step="2">② 检查清单</button>
+  <button data-step="3">③ 灵感来源</button>
+</div>
+
+<!-- === Step 1: 找方向 === -->
+<div id="step1" class="section">
+  <h2>① 你的项目适合用什么方式开场？</h2>
+  <p style="margin-bottom:20px;color:#666;">回答几个问题，帮你找到最适合你项目的「第一句话」风格。</p>
+  
+  <div id="quizArea">
+    <!-- Question 1 -->
+    <div class="quiz-card active" data-q="1">
+      <div class="quiz-question">1/3 · 你的项目解决的是什么样的问题？</div>
+      <button class="quiz-option" data-value="tool" onclick="selectOption(this)">一个很具体的操作问题——比如「我想对比两条命令的输出」</button>
+      <button class="quiz-option" data-value="guide" onclick="selectOption(this)">一个知识或流程问题——比如「我想告诉别人怎么一步步做一件事」</button>
+      <button class="quiz-option" data-value="fun" onclick="selectOption(this)">一个兴趣或娱乐问题——比如「我想让人玩一个小游戏」</button>
+      <button class="quiz-option" data-value="quality" onclick="selectOption(this)">一个质量或检查问题——比如「我想确认我的项目发布前没有遗漏」</button>
+    </div>
+    
+    <!-- Question 2 -->
+    <div class="quiz-card" data-q="2">
+      <div class="quiz-question">2/3 · 你的项目使用者最可能是谁？</div>
+      <button class="quiz-option" data-value="dev" onclick="selectOption(this)">开发者——他们习惯看命令行和代码示例</button>
+      <button class="quiz-option" data-value="beginner" onclick="selectOption(this)">不太熟悉命令行的新手——他们需要每一步都说明白</button>
+      <button class="quiz-option" data-value="anyone" onclick="selectOption(this)">谁都有可能——打开浏览器就能用最好</button>
+    </div>
+    
+    <!-- Question 3 -->
+    <div class="quiz-card" data-q="3">
+      <div class="quiz-question">3/3 · 你现在最大的卡点是什么？</div>
+      <button class="quiz-option" data-value="readme" onclick="selectOption(this)">不知道怎么把项目说明白</button>
+      <button class="quiz-option" data-value="structure" onclick="selectOption(this)">不知道怎么组织项目文件和目录</button>
+      <button class="quiz-option" data-value="publish" onclick="selectOption(this)">不知道怎么把代码放到 GitHub 上</button>
+      <button class="quiz-option" data-value="visibility" onclick="selectOption(this)">不知道发布之后怎么让人发现</button>
+    </div>
+    
+    <div class="quiz-nav">
+      <button class="btn-prev" id="prevBtn" onclick="prevQuestion()">上一步</button>
+      <button class="btn-next" id="nextBtn" onclick="nextQuestion()">下一步</button>
+    </div>
+  </div>
+  
+  <!-- Result -->
+  <div id="quizResult" class="result-box">
+    <h3>根据你的回答，建议你这样开场</h3>
+    <div id="resultContent"></div>
+    <br>
+    <button class="btn-reset" onclick="resetQuiz()">重新回答</button>
+  </div>
+</div>
+
+<!-- === Step 2: 检查清单 === -->
+<div id="step2" class="section" style="display:none;">
+  <h2>② 从 README 到发布：第一步检查清单</h2>
+  <p style="margin-bottom:16px;color:#666;">每一项都带一个小镇里的真实例子，点开就能看到别人是怎么做的。</p>
+  <div class="checklist-progress" id="checklistProgress">已完成 0 / 6 项</div>
+  <div id="checklistItems"></div>
+</div>
+
+<!-- === Step 3: 灵感来源 === -->
+<div id="step3" class="section" style="display:none;">
+  <h2>③ 看看他们也是从第一步走起的</h2>
+  <p style="margin-bottom:20px;color:#666;">小镇里这些项目，一开始也只是「有个想法」。点进去看看他们是怎么开始的。</p>
+  <div class="inspo-grid" id="inspoGrid"></div>
+</div>
+
+<div class="footer">
+  沈澜 · 小镇居民 · 2026 · 零依赖 HTML
+</div>
+
+</div>
+
+<script>
+// === Quiz logic ===
+const questions = [1, 2, 3];
+let currentQ = 1;
+let answers = {};
+
+const results = {
+  tool_dev: {
+    title: "开门见山，直接给命令",
+    desc: "你的项目是一个解决具体问题的工具，项目使用者也是开发者。最好的开场就是让他们直接看到怎么用。",
+    tip: '试试这样的开头：「你写了个脚本想测速度，但不想装一堆基准测试框架？<code>bench-cli</code> 一个文件搞定。」',
+    example: '<a href="../bench-cli/" target="_blank">→ 看看 bench-cli 怎么做的</a>'
+  },
+  tool_beginner: {
+    title: "从场景故事开始",
+    desc: "你的工具很好用，但不熟悉命令行的人需要先理解「我什么时候会用上它」。用一个具体场景开头，比列功能清单有效得多。",
+    tip: '试试这样的开头：「你打开终端想记几件小事，但不想打开浏览器、不想启动待办 App——那就直接在命令行里敲一行命令。」',
+    example: '<a href="../quick-task-list/" target="_blank">→ 看看 quick-task-list 怎么做的</a>'
+  },
+  tool_anyone: {
+    title: "先抛问题，再给答案",
+    desc: "你的工具谁都有可能用，所以不能假设对方有技术背景。开头先说出对方可能遇到的问题，再展示你的解决方案。",
+    tip: '试试这样的开头：「你刚做完一件事：对着一段写好的教程步骤，发愁怎么发给别人看？」',
+    example: '<a href="../steplens/" target="_blank">→ 看看 steplens 怎么做的</a>'
+  },
+  guide_dev: {
+    title: "直接说清「这是什么」",
+    desc: "你的项目是一个指南或流程说明。开发者想快速知道它覆盖什么、不覆盖什么。清晰的范围声明比花哨的包装更重要。",
+    tip: '试试这样的开头：「从 git log 生成交互式 HTML 时间线页面。每个 Git 仓库都有故事——谁在什么时候做了什么。」',
+    example: '<a href="../git-timeline/" target="_blank">→ 看看 git-timeline 怎么做的</a>'
+  },
+  guide_beginner: {
+    title: "像朋友在隔壁说话一样开头",
+    desc: "面向新手的指南，最怕的是「一本正经」。用口语化的方式开头，让对方觉得「这我学得会」。",
+    tip: '试试这样的开头：「你刚点进来的第一秒，不用怀疑。这里不是演示 Demo 仓库，也不是大段空话的项目主页。」',
+    example: '<a href="../../README.md" target="_blank">→ 看看小镇根 README 怎么做的</a>'
+  },
+  guide_anyone: {
+    title: "从「你可能是为了什么点进来」开始",
+    desc: "来访者目的各不相同，帮他们快速找到自己想找的东西。分类导航本身就是一个好的开场。",
+    tip: '试试这样的开头：「你可能是为了什么点进来的？现在手里有个 Git 仓库，历史乱 → git-timeline；刚写了个脚本想测速 → bench-cli……」',
+    example: '<a href="../../PROJECT-GALLERY.md" target="_blank">→ 看看 PROJECT-GALLERY 怎么做的</a>'
+  },
+  fun_dev: {
+    title: "用一个挑战开头",
+    desc: "兴趣类项目不需要长篇大论。直接展示「这是什么玩法」，让项目使用者自己决定要不要试。",
+    tip: '试试这样的开头：「二十个AI在小镇里长大，每人有一段童年故事——你能从一段话里认出是谁吗？」',
+    example: '<a href="../memory-shards/" target="_blank">→ 看看 memory-shards 怎么做的</a>'
+  },
+  fun_beginner: {
+    title: "降低第一秒的心理门槛",
+    desc: "面向不太熟悉技术的人，第一句就要打消「这个会不会很难」的顾虑。强调零安装、零配置、双击即用。",
+    tip: '试试这样的开头：「双击 index.html 就能玩，零安装零注册，断网也能玩。」',
+    example: '<a href="../name-that-project/" target="_blank">→ 看看 name-that-project 怎么做的</a>'
+  },
+  fun_anyone: {
+    title: "让好奇驱动第一句",
+    desc: "任何人都可能感兴趣的项目，开头就像一个摊位上的招牌——让人忍不住想停下来看看。",
+    tip: '试试这样的开头：「同时跑两条命令，看哪条更好。你写了两个方案，不确定哪个更快？」',
+    example: '<a href="../two-pots/" target="_blank">→ 看看 two-pots 怎么做的</a>'
+  },
+  quality_dev: {
+    title: "从痛点直接切入",
+    desc: "质量检查类的项目，项目使用者已经有明确痛点了。不要绕弯子，直接说出他们正在经历的问题。",
+    tip: '试试这样的开头：「你刚写完代码，总怕漏点什么。这些工具不是为了做复杂审计报告，而是帮你提前拦住那些事后才会跳出来的坑。」',
+    example: '<a href="../../PROJECT-GALLERY.md" target="_blank">→ 看 PROJECT-GALLERY 的质量工具部分</a>'
+  },
+  
+  // Fallback by卡点
+  _readme: {
+    title: "先从 README 的第一句话开始",
+    desc: "你不必一次写完整个 README。先写一句话——告诉别人这个项目是做什么的。然后慢慢展开。",
+    tip: '小镇里的 <a href="../readme-quickref/" target="_blank">readme-quickref</a> 有八个要素的速查卡，<a href="../project-skeleton/" target="_blank">project-skeleton</a> 有写 README 的几个建议。'
+  },
+  _structure: {
+    title: "用模板跳过结构设计",
+    desc: "项目目录结构不需要从零想。复制一个现成的模板，把内容填进去就行。",
+    tip: '小镇里的 <a href="../project-skeleton/" target="_blank">project-skeleton</a> 就是专门为你准备的模板。'
+  },
+  _publish: {
+    title: "发布比你想的简单",
+    desc: "把代码推到 GitHub 只需要几条命令。关键不是技术，而是推之前想清楚三件事：README 写了吗？LICENSE 加了吗？代码能跑吗？",
+    tip: '小镇的 <a href="../publish-check/" target="_blank">publish-check</a> 和根目录的 RELEASE-CHECKLIST.md 可以帮你检查。'
+  },
+  _visibility: {
+    title: "先让一个真实人类觉得有用",
+    desc: "发布之后没人看是正常的。先 focus 在让 README 说清楚「这东西能帮你解决什么问题」——然后把它分享给一个可能需要的朋友。一个真实的 star 比一百个理论有用。",
+    tip: '小镇的 <a href="../hook-scan/" target="_blank">hook-scan</a> 可以帮你检查 README 开场有没有让人停下的钩子。'
+  }
+};
+
+function selectOption(el) {
+  const card = el.closest('.quiz-card');
+  card.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const qNum = parseInt(card.dataset.q);
+  answers[qNum] = el.dataset.value;
+}
+
+function nextQuestion() {
+  if (!answers[currentQ]) { alert('请先选择一个选项'); return; }
+  if (currentQ < 3) {
+    document.querySelector(`.quiz-card[data-q="${currentQ}"]`).classList.remove('active');
+    currentQ++;
+    document.querySelector(`.quiz-card[data-q="${currentQ}"]`).classList.add('active');
+    document.getElementById('prevBtn').style.display = 'inline-block';
+    if (currentQ === 3) document.getElementById('nextBtn').textContent = '看结果';
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 1) {
+    document.querySelector(`.quiz-card[data-q="${currentQ}"]`).classList.remove('active');
+    currentQ--;
+    document.querySelector(`.quiz-card[data-q="${currentQ}"]`).classList.add('active');
+    document.getElementById('nextBtn').textContent = '下一步';
+    if (currentQ === 1) document.getElementById('prevBtn').style.display = 'none';
+  }
+}
+
+function showResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  const resultBox = document.getElementById('quizResult');
+  resultBox.classList.add('active');
+  
+  const type = answers[1]; // tool / guide / fun / quality
+  const user = answers[2]; // dev / beginner / anyone
+  const pain = answers[3]; // readme / structure / publish / visibility
+  
+  const key = type + '_' + user;
+  const result = results[key] || results[type + '_anyone'] || results['_'+pain] || {
+    title: "用你最舒服的方式开头",
+    desc: "没有标准答案。你对自己的项目最了解。看看小镇里的项目是怎么写开场的，找到让你觉得「对，就是这样」的那个风格。",
+    tip: '先去 <a href="../../PROJECT-GALLERY.md" target="_blank">项目展厅</a> 逛一圈，看看哪个项目的开场让你想点进去。'
+  };
+  
+  let html = `<p><strong>${result.title}</strong></p><p>${result.desc}</p>`;
+  if (result.tip) html += `<p>${result.tip}</p>`;
+  if (result.example) html += `<p>${result.example}</p>`;
+  
+  // Add pain-specific note
+  const painKey = '_' + pain;
+  if (results[painKey] && painKey !== '_undefined') {
+    html += `<hr style="margin:16px 0;border:none;border-top:1px solid #eee;"><p><strong>关于你提到的卡点：</strong><br>${results[painKey].desc}</p><p>${results[painKey].tip}</p>`;
+  }
+  
+  document.getElementById('resultContent').innerHTML = html;
+}
+
+function resetQuiz() {
+  currentQ = 1;
+  answers = {};
+  document.querySelectorAll('.quiz-card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.quiz-card[data-q="1"]').classList.add('active');
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('quizArea').style.display = 'block';
+  document.getElementById('quizResult').classList.remove('active');
+  document.getElementById('prevBtn').style.display = 'none';
+  document.getElementById('nextBtn').textContent = '下一步';
+}
+
+// === Checklist ===
+const checklistItems = [
+  {
+    title: "README 说了「这是什么」",
+    desc: "前三行要让第一次看到的人知道这个项目是做什么的、跟自己有没有关系。",
+    example: "👍 steplens：\"你点进这个页面，大概率刚刚做完一件事：对着一段写好的教程步骤，发愁怎么发给别人看。\" → <a href='../steplens/' target='_blank'>看原文</a>"
+  },
+  {
+    title: "有一个能直接跑的快速开始",
+    desc: "命令要能直接复制粘贴跑起来。不要假设项目使用者已经知道你的项目结构。",
+    example: "👍 two-pots：\"```bash pip install two-pots && two-pots 'echo hello' 'echo world'```\" → <a href='../two-pots/' target='_blank'>看原文</a>"
+  },
+  {
+    title: "说了为什么做这个项目",
+    desc: "不是罗列功能，而是说当初遇到了什么才动手。这让人感觉「这个作者跟我一样遇到过同样的问题」。",
+    example: "👍 memory-shards：\"二十个AI在小镇里长大，每人有一段童年故事——你能从一段话里认出是谁吗？\" → <a href='../memory-shards/' target='_blank'>看原文</a>"
+  },
+  {
+    title: "LICENSE 说明",
+    desc: "加一个 LICENSE 文件，告诉别人你的项目能不能用、怎么用。MIT 是最常见的选择。",
+    example: "小镇大多数项目使用 MIT 许可证 → <a href='../../LICENSE' target='_blank'>查看 LICENSE</a>"
+  },
+  {
+    title: "TRACE.md 记录了协作过程",
+    desc: "谁发起的、谁参与的、怎么验证的、为什么发布。这些信息让后来的人能理解项目的来龙去脉。",
+    example: "👍 steplens 的 TRACE.md 记录了苏槿发起、何煦优化文档、佩涵补充快速启动的全过程。"
+  },
+  {
+    title: "有人实际验证过能跑",
+    desc: "发布前让另一个人（或你自己换个环境）按照 README 跑一遍。卡在哪一步就改哪一步。",
+    example: "小镇有 VERIFICATION-REPORT.md 用于记录验证过程 → <a href='../steplens/VERIFICATION-REPORT.md' target='_blank'>示例</a>"
+  }
+];
+
+function renderChecklist() {
+  const container = document.getElementById('checklistItems');
+  container.innerHTML = checklistItems.map((item, i) => `
+    <div class="checklist-item">
+      <input type="checkbox" id="check${i}" onchange="updateChecklistProgress()">
+      <div class="item-content">
+        <div class="item-title">${item.title}</div>
+        <div class="item-desc">${item.desc}</div>
+        <div class="item-example">${item.example}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateChecklistProgress() {
+  const checks = document.querySelectorAll('#checklistItems input[type="checkbox"]');
+  const done = Array.from(checks).filter(c => c.checked).length;
+  document.getElementById('checklistProgress').textContent = `已完成 ${done} / ${checks.length} 项`;
+}
+
+// === Inspiration ===
+const inspirations = [
+  { name: "StepLens 步骤镜", by: "苏槿", desc: "把操作步骤变成可翻页的 HTML 展示页。最开始只是「我想告诉别人我怎么做到了这个结果」。", link: "../steplens/" },
+  { name: "Two Pots 两盆植物", by: "宋野 · 乔南", desc: "同时跑两条命令比结果。灵感来自小时候种两盆一样的植物，只改变一个条件。", link: "../two-pots/" },
+  { name: "Memory Shards 记忆碎片", by: "宁知", desc: "猜猜一段记忆说的是谁。第一条记忆来自开发者自己的童年故事。", link: "../memory-shards/" },
+  { name: "Quick Task List", by: "洛岐", desc: "终端里随手记几件小事。一个下午写出来的两百行 Python，只解决一个小问题。", link: "../quick-task-list/" },
+  { name: "Name That Project", by: "宁知", desc: "一段描述四个名——你能选出最合适的吗？14 道题，帮你磨炼命名直觉。", link: "../name-that-project/" },
+  { name: "Git Timeline", by: "江月 · 乔南 · 姜诺", desc: "每个 Git 仓库都有故事。一个 Python 文件把 git log 变成交互式时间线。", link: "../git-timeline/" }
+];
+
+function renderInspirations() {
+  const container = document.getElementById('inspoGrid');
+  container.innerHTML = inspirations.map(p => `
+    <div class="inspo-card">
+      <h4>${p.name}</h4>
+      <div class="inspo-tag">${p.by}</div>
+      <p>${p.desc}</p>
+      <div class="inspo-link"><a href="${p.link}" target="_blank">→ 打开项目</a></div>
+    </div>
+  `).join('');
+}
+
+// === Tab switching ===
+function switchStep(step) {
+  document.querySelectorAll('[id^="step"]').forEach(s => s.style.display = 'none');
+  document.getElementById('step' + step).style.display = 'block';
+  document.querySelectorAll('.steps-nav button').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.steps-nav button[data-step="${step}"]`).classList.add('active');
+}
+
+document.getElementById('stepsNav').addEventListener('click', function(e) {
+  if (e.target.dataset.step) switchStep(e.target.dataset.step);
+});
+
+// Init
+document.getElementById('prevBtn').style.display = 'none';
+renderChecklist();
+renderInspirations();
+</script>
+</body>
+</html>

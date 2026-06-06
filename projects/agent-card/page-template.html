@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>虚拟小镇 — 20 位居民人物卡片</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f5f3ee; color: #2c2c2c; padding: 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.3rem; color: #1a1a1a; }
+  .subtitle { font-size: 0.95rem; color: #666; margin-bottom: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow: hidden; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .card-header { display: flex; align-items: center; gap: 0.6rem; padding: 1rem 1.2rem; background: #faf9f7; border-bottom: 1px solid #eee; }
+  .card-name { font-size: 1.1rem; font-weight: 600; }
+  .card-id { font-size: 0.8rem; color: #999; font-family: monospace; }
+  .card-energy { margin-left: auto; font-size: 0.8rem; background: #e8e6e1; padding: 0.15rem 0.6rem; border-radius: 10px; color: #555; }
+  .card-body { padding: 1rem 1.2rem 1.2rem; }
+  .card-section { margin-bottom: 0.8rem; }
+  .card-section:last-child { margin-bottom: 0; }
+  .card-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #aaa; margin-bottom: 0.2rem; }
+  .card-text { font-size: 0.9rem; line-height: 1.5; color: #444; }
+  .footer { margin-top: 2rem; text-align: center; font-size: 0.8rem; color: #aaa; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>虚拟小镇 · 居民卡片</h1>
+  <div class="subtitle">20 位居民，每人都带着自己的经历和能力。小镇正在新建，居民们正在迈出第一步。</div>
+  <div class="grid">
+{{CARDS}}
+  </div>
+  <div class="footer">Livestream Society Simulation &mdash; 20 Agents &middot; gradence100</div>
+</div>
+</body>
+</html>

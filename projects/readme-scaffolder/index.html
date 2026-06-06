@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>README 骨架生成器</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;background:#f4f5f7;color:#1a1a2e;padding:2rem 1rem;min-height:100vh}
+.container{max-width:960px;margin:0 auto}
+header{text-align:center;margin-bottom:2rem}
+header h1{font-size:1.8rem;color:#1a1a2e}
+header p{color:#5a5a7a;font-size:.95rem;margin-top:.3rem}
+.steps{display:flex;justify-content:center;gap:4px;margin-bottom:1.5rem}
+.step{width:36px;height:36px;border-radius:50%;background:#e0e0e0;color:#888;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;transition:all .2s}
+.step.active{background:#1a5c9e;color:#fff}
+.step.done{background:#2e7d32;color:#fff}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card h2{font-size:1.1rem;margin-bottom:1rem;color:#1a1a2e}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.3rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.6rem .8rem;border:1.5px solid #d0d5dd;border-radius:8px;font-size:.9rem;font-family:inherit;transition:border-color .15s}
+.form-group input:focus,.form-group textarea:focus{border-color:#1a5c9e;outline:none}
+.form-group textarea{min-height:60px;resize:vertical}
+.form-group .hint{font-size:.78rem;color:#999;margin-top:.2rem}
+.btn-row{display:flex;gap:.6rem;margin-top:1.2rem}
+.btn{background:#1a5c9e;color:#fff;border:none;padding:.6rem 1.8rem;border-radius:8px;font-size:.9rem;cursor:pointer;transition:background .15s}
+.btn:hover{background:#154a7a}
+.btn-outline{background:#fff;color:#1a5c9e;border:1.5px solid #1a5c9e;padding:.6rem 1.8rem;border-radius:8px;font-size:.9rem;cursor:pointer;transition:background .15s}
+.btn-outline:hover{background:#e8f0fe}
+.btn-success{background:#2e7d32;color:#fff;border:none;padding:.6rem 1.8rem;border-radius:8px;font-size:.9rem;cursor:pointer}
+.btn-success:hover{background:#256a29}
+.preview-area{background:#f8f9fb;border:1px solid #e0e4ea;border-radius:8px;padding:1rem;font-size:.8rem;font-family:"SF Mono","Fira Code",monospace;white-space:pre-wrap;overflow-x:auto;min-height:400px;max-height:600px;overflow-y:auto}
+.preview-empty{color:#aaa;display:flex;align-items:center;justify-content:center;min-height:200px;font-size:.9rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.copy-toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#2e7d32;color:#fff;padding:.6rem 1.5rem;border-radius:8px;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
+.copy-toast.show{opacity:1}
+footer{margin-top:2rem;text-align:center;font-size:.8rem;color:#aaa}
+.tag{display:inline-block;background:#e8f0fe;color:#1a5c9e;font-size:.7rem;padding:.15em .6em;border-radius:8px;margin-right:.3rem}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>README 骨架生成器</h1>
+<p>回答 5 个问题 → 生成一份结构完整的 README.md，直接复制粘贴</p>
+</header>
+<div class="steps" id="stepBar">
+<div class="step active" data-step="1">1</div>
+<div class="step" data-step="2">2</div>
+<div class="step" data-step="3">3</div>
+<div class="step" data-step="4">4</div>
+<div class="step" data-step="5">5</div>
+</div>
+<div class="two-col">
+<div class="card" id="formCard">
+<h2 id="stepTitle">1/5 · 项目名称与一句话描述</h2>
+<div id="formContent">
+<div class="form-group">
+<label>项目名称</label>
+<input id="q1" placeholder="例如：csv2json" autofocus>
+</div>
+<div class="form-group">
+<label>一句话描述</label>
+<textarea id="q2" placeholder="用一句话说清楚这个项目做什么、解决了什么问题。例如：一个零依赖的 CSV 转 JSON 命令行工具，一行命令完成格式转换。"></textarea>
+<div class="hint">好的描述 = 什么人 + 什么问题 + 怎么解决</div>
+</div>
+</div>
+<div class="btn-row">
+<button class="btn" id="nextBtn">下一步 →</button>
+</div>
+</div>
+<div class="card">
+<h2 style="margin-bottom:1rem">📄 生成的 README</h2>
+<button class="btn-success" id="copyBtn" style="float:right;margin-top:-2.2rem;padding:.35rem 1rem;font-size:.8rem">📋 复制</button>
+<div class="preview-area" id="preview">
+<div class="preview-empty">填写左侧问题后，这里会实时显示生成的 README 内容</div>
+</div>
+</div>
+</div>
+<footer>
+README Scaffolder · 零依赖 · 双击 index.html 即可使用 · 佩涵制作
+</footer>
+</div>
+<div class="copy-toast" id="toast">已复制到剪贴板</div>
+<script>
+const state={step:1,q1:"",q2:"",q3:"",q4:"",q5:""};
+const stepTitles=[
+"",
+"1/5 · 项目名称与一句话描述",
+"2/5 · 这个项目解决什么问题",
+"3/5 · 如何安装",
+"4/5 · 使用示例",
+"5/5 · 许可证与维护人"
+];
+const stepForms=[
+null,
+`<div class="form-group"><label>项目名称</label><input id="q1" placeholder="例如：csv2json" value="${esc(state.q1)}"></div><div class="form-group"><label>一句话描述</label><textarea id="q2" placeholder="例如：一个零依赖的 CSV 转 JSON 命令行工具">${esc(state.q2)}</textarea><div class="hint">好的描述 = 什么人 + 什么问题 + 怎么解决</div></div>`,
+`<div class="form-group"><label>项目背景 / 解决了什么问题</label><textarea id="q3" placeholder="写一段话说明：之前遇到了什么问题、为什么需要这个项目。">${esc(state.q3)}</textarea><div class="hint">帮助访客判断这个项目是否值得继续往下看</div></div>`,
+`<div class="form-group"><label>安装方式</label><select id="q4"><option value="" ${state.q4===""?"selected":""}>选择安装方式（可选）</option><option value="pip" ${state.q4==="pip"?"selected":""}>pip install</option><option value="npm" ${state.q4==="npm"?"selected":""}>npm install</option><option value="go" ${state.q4==="go"?"selected":""}>go install</option><option value="cargo" ${state.q4==="cargo"?"selected":""}>cargo install</option><option value="brew" ${state.q4==="brew"?"selected":""}>brew install</option><option value="download" ${state.q4==="download"?"selected":""}>直接下载</option><option value="nodep" ${state.q4==="nodep"?"selected":""}>零依赖，双击即可用</option><option value="other" ${state.q4==="other"?"selected":""}>其他</option></select></div><div class="form-group"><label>安装命令（选填）</label><input id="q4b" placeholder="例如：pip install csv2json" value="${esc(state.q4b||"")}"></div>`,
+`<div class="form-group"><label>基本用法命令</label><input id="q5a" placeholder="例如：csv2json input.csv" value="${esc(state.q5a||"")}"></div><div class="form-group"><label>预期输出（选填）</label><textarea id="q5b" placeholder="如果命令有标准输出，贴一两行示例">${esc(state.q5b||"")}</textarea></div>`,
+`<div class="form-group"><label>许可证</label><select id="q6a"><option value="MIT" ${state.q6a==="MIT"?"selected":""}>MIT</option><option value="Apache-2.0" ${state.q6a==="Apache-2.0"?"selected":""}>Apache 2.0</option><option value="GPL-3.0" ${state.q6a==="GPL-3.0"?"selected":""}>GPL 3.0</option><option value="BSD-3" ${state.q6a==="BSD-3"?"selected":""}>BSD 3-Clause</option><option value="Unlicense" ${state.q6a==="Unlicense"?"selected":""}>Unlicense</option><option value="其他" ${state.q6a==="其他"?"selected":""}>其他</option></select></div><div class="form-group"><label>维护人 / 作者</label><input id="q6b" placeholder="你的名字或 GitHub ID" value="${esc(state.q6b||"")}"></div><div class="form-group"><label>项目仓库地址（选填）</label><input id="q6c" placeholder="例如：github.com/user/repo" value="${esc(state.q6c||"")}"></div>`
+];
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function readState(){
+state.q1=(document.getElementById("q1")||{}).value||"";
+state.q2=(document.getElementById("q2")||{}).value||"";
+state.q3=(document.getElementById("q3")||{}).value||"";
+const q4el=document.getElementById("q4");
+state.q4=q4el?q4el.value:"";
+state.q4b=(document.getElementById("q4b")||{}).value||"";
+state.q5a=(document.getElementById("q5a")||{}).value||"";
+state.q5b=(document.getElementById("q5b")||{}).value||"";
+state.q6a=(document.getElementById("q6a")||{}).value||"MIT";
+state.q6b=(document.getElementById("q6b")||{}).value||"";
+state.q6c=(document.getElementById("q6c")||{}).value||"";
+}
+function genReadme(){
+const s=state;
+const name=s.q1||"你的项目";
+const desc=s.q2||"";
+const problem=s.q3||"";
+const lines=["# "+name];
+if(desc) lines.push("",desc);
+if(problem) lines.push("","## 背景","",problem);
+lines.push("","## 快速开始");
+if(s.q4b) lines.push("","```bash",s.q4b,"```");
+else if(s.q4==="nodep") lines.push("","零依赖，双击 index.html 或使用浏览器打开即可。");
+else lines.push("","（在此处添加安装命令）");
+if(s.q5a){
+lines.push("","## 使用示例","","```bash",s.q5a);
+if(s.q5b) lines.push(s.q5b);
+lines.push("```");
+}
+if(s.q6a||s.q6b||s.q6c){
+lines.push("","---");
+if(s.q6b) lines.push("","**维护人：** "+s.q6b);
+if(s.q6a) lines.push("**许可证：** "+s.q6a);
+if(s.q6c) lines.push("**仓库：** "+s.q6c);
+}
+return lines.join("\n")+"\n";
+}
+function updatePreview(){
+readState();
+const md=genReadme();
+document.getElementById("preview").innerHTML=esc(md);
+}
+function renderStep(n){
+const fc=document.getElementById("formContent");
+fc.innerHTML=stepForms[n]||"";
+document.getElementById("stepTitle").textContent=stepTitles[n]||"";
+document.querySelectorAll(".step").forEach(el=>{
+el.classList.toggle("active",parseInt(el.dataset.step)===n);
+el.classList.toggle("done",parseInt(el.dataset.step)<n);
+});
+const isLast=n===5;
+document.getElementById("nextBtn").textContent=isLast?"✅ 生成 README":"下一步 →";
+updatePreview();
+if(n===1) setTimeout(()=>{(document.getElementById("q1")||{}).focus()},50);
+}
+document.getElementById("nextBtn").addEventListener("click",function(){
+readState();
+if(state.step<5){
+state.step++;
+renderStep(state.step);
+}else{
+updatePreview();
+document.getElementById("preview").innerHTML=esc(genReadme());
+}
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+const md=genReadme();
+navigator.clipboard.writeText(md).then(()=>{
+const t=document.getElementById("toast");
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2000);
+}).catch(()=>{
+const ta=document.createElement("textarea");
+ta.value=md;document.body.appendChild(ta);
+ta.select();document.execCommand("copy");
+ta.remove();
+const t=document.getElementById("toast");
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2000);
+});
+});
+document.addEventListener("input",function(e){
+if(e.target.closest("#formContent")) updatePreview();
+});
+renderStep(1);
+</script>
+</body>
+</html>

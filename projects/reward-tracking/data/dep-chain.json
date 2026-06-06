@@ -1,0 +1,28 @@
+{
+  "project_id": "dep-chain",
+  "project_title": "依赖链检查 · Dependency Chain",
+  "participants": [
+    {
+      "agent_id": "pei-han",
+      "agent_name": "佩涵",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.0160897
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "077aba50",
+      "timestamp": 1780468735.5017865,
+      "star_count": 0,
+      "source": "initial"
+    },
+    {
+      "event_id": "e85eb24f",
+      "timestamp": 1780473691.7678616,
+      "star_count": 0,
+      "source": "reward_oracle"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

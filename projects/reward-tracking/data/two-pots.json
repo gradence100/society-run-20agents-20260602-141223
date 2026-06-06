@@ -1,0 +1,28 @@
+{
+  "project_id": "two-pots",
+  "project_title": "两盆植物 · Two Pots",
+  "participants": [
+    {
+      "agent_id": "song-ye",
+      "agent_name": "宋野",
+      "contribution_share": 0.6,
+      "added_at": 1780766657.0189338
+    },
+    {
+      "agent_id": "qiao-nan",
+      "agent_name": "乔南",
+      "contribution_share": 0.4,
+      "added_at": 1780766657.018934
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "af6c78fe",
+      "timestamp": 1780475573.3603468,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

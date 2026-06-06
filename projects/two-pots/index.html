@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>两盆植物 · two-pots</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;color:#1a1a2e;background:#f8f9fa;max-width:880px;margin:0 auto;padding:2rem 1.5rem}
+header{text-align:center;margin-bottom:2.5rem}
+header h1{font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,#2d6a4f,#40916c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+header .sub{font-size:1.05rem;color:#555;margin-top:0.5rem}
+.badge{display:inline-block;background:#e8f5e9;color:#2d6a4f;padding:.2rem .8rem;border-radius:20px;font-size:.85rem;font-weight:500;margin:.2rem}
+.badge.cmd{background:#e3f2fd;color:#1565c0}
+section{margin-bottom:2.5rem}
+section h2{font-size:1.3rem;font-weight:600;color:#2d6a4f;margin-bottom:.8rem;padding-bottom:.3rem;border-bottom:2px solid #b7e4c7}
+.card{background:#fff;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #e9ecef}
+.card .cmd{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;background:#f1f3f5;padding:.5rem .8rem;border-radius:6px;font-size:.9rem;margin-bottom:.8rem;word-break:break-all}
+.card .cmd .lb{font-weight:600;color:#2d6a4f}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{background:#2d6a4f;color:#fff;padding:.5rem .8rem;text-align:left;font-weight:500}
+th:first-child{border-radius:6px 0 0 0}
+th:last-child{border-radius:0 6px 0 0}
+td{padding:.45rem .8rem;border-bottom:1px solid #e9ecef}
+tr:last-child td:first-child{border-radius:0 0 0 6px}
+tr:last-child td:last-child{border-radius:0 0 6px 0}
+tr:nth-child(even){background:#f8f9fa}
+.d-same{color:#666}
+.d-win{color:#2d6a4f;font-weight:500}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.8rem}
+.sb{background:#f1f3f5;border-radius:8px;padding:.8rem;text-align:center}
+.sb .n{font-size:1.3rem;font-weight:700;color:#2d6a4f;display:block}
+.sb .l{font-size:.75rem;color:#888}
+.box{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #e9ecef}
+.box ol{padding-left:1.5rem}
+.box li{margin-bottom:.6rem}
+code{background:#e9ecef;padding:.15rem .4rem;border-radius:3px;font-size:.85rem}
+pre.term{background:#1a1a2e;color:#b7e4c7;padding:1rem;border-radius:8px;font-family:"SFMono-Regular",Consolas,monospace;font-size:.82rem;overflow-x:auto;line-height:1.5;margin:.8rem 0}
+.gf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.gi{background:#fff;border-radius:8px;padding:1rem;border:1px solid #e9ecef;font-size:.9rem}
+.gi strong{color:#2d6a4f;display:block;margin-bottom:.2rem}
+footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #e9ecef;text-align:center;font-size:.85rem;color:#999}
+@media(max-width:600px){body{padding:1rem}header h1{font-size:1.6rem}.sg{grid-template-columns:1fr}.gf{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header>
+<h1>🌱 两盆植物 · two-pots</h1>
+<p class="sub">对照实验的命令行版 — 同时跑两条命令，看哪条更好</p>
+<p style="font-size:.9rem;color:#888;margin-top:.4rem;max-width:600px;margin-left:auto;margin-right:auto;font-style:italic">小时候种过两盆一样的植物吗？只改变一个条件，然后每天看哪盆长得更好。</p>
+<div style="margin-top:.8rem">
+<span class="badge cmd">⚡ 单文件</span>
+<span class="badge cmd">📦 零依赖</span>
+<span class="badge">🐍 Python 3.8+</span>
+<span class="badge">📊 JSON/HTML/Diff</span>
+</div>
+</header>
+<section>
+<h2>🔬 看一眼输出</h2>
+<p style="color:#555;margin-bottom:1rem;font-size:.9rem">下面是一次真实的对照结果。你觉得 <code>sort -n</code> 和 <code>sort -h</code> 哪个更快？</p>
+<pre class="term"><span style="color:#6c757d"># 同时跑两个排序命令</span>
+$ python3 two_pots.py --name "sort对比" "sort -n data.txt" "sort -h data.txt"
+
+Metric               A(sort -n)      B(sort -h)      Delta
+-------------------------------------------------------------------
+Exit code            0               0               same
+Run time(s)          0.0132          0.0085          -0.0047s(-35.6%)
+Stdout lines         1000            1000            same
+Stderr lines         0               0               same</pre>
+<p style="font-size:.9rem;color:#555"><strong>结论</strong>：<code>sort -h</code> 快 35.6%。数据说了算。</p>
+</section>
+<section>
+<h2>📊 对比示例</h2>
+<div class="card">
+<div class="cmd"><span class="lb">A</span> <code>grep "error" server.log</code></div>
+<div class="cmd"><span class="lb">B</span> <code>rg "error" server.log</code></div>
+<table>
+<tr><th>指标</th><th>A(grep)</th><th>B(rg)</th><th>差值</th></tr>
+<tr><td>退出码</td><td>0</td><td>0</td><td class="d-same">相同</td></tr>
+<tr><td>运行时间</td><td>0.452s</td><td>0.089s</td><td class="d-win">-80.3% 🏆</td></tr>
+<tr><td>输出行数</td><td>23</td><td>23</td><td class="d-same">相同</td></tr>
+</table>
+</div>
+</section>
+<section>
+<h2>📈 多轮统计</h2>
+<p style="color:#555;margin-bottom:.8rem;font-size:.9rem">单次有噪音。用 <code>--repeat N</code> 跑多轮，看均值±标准差。</p>
+<div class="card">
+<div class="cmd"><span class="lb">实验</span> <code>--repeat 5 "sleep 0.1" "sleep 0.2"</code></div>
+<div class="sg">
+<div class="sb"><span class="n">0.101±0.002s</span><span class="l">A 均值±标准差</span></div>
+<div class="sb"><span class="n">0.202±0.003s</span><span class="l">B 均值±标准差</span></div>
+</div>
+</div>
+</section>
+<section class="box">
+<h2>🛠️ 快速开始</h2>
+<ol>
+<li><strong>安装</strong>：<code>pip install two-pots</code>，或直接下载 <code>two_pots.py</code></li>
+<li><strong>比较</strong>：<code>two-pots "命令A" "命令B"</code></li>
+<li><strong>看结果</strong>：退出码、耗时、输出差异，一张表清清楚楚</li>
+<li><strong>深入</strong>：<code>--json</code> 给脚本用，<code>--html</code> 生成报告，<code>--diff</code> 看输出差异</li>
+<li><strong>多轮</strong>：<code>--repeat 10</code> 跑 10 轮，自动算均值、标准差</li>
+</ol>
+<pre class="term" style="margin-top:1rem">$ pip install two-pots
+$ two-pots "echo hello" "echo world"</pre>
+</section>
+<section>
+<h2>🧩 功能一览</h2>
+<div class="gf">
+<div class="gi"><strong>⚡ 基础对比</strong>退出码、耗时、输出行数</div>
+<div class="gi"><strong>📊 JSON 输出</strong><code>--json</code> 管道友好</div>
+<div class="gi"><strong>📄 HTML 报告</strong><code>--html</code> 一键生成</div>
+<div class="gi"><strong>🔍 Diff 对比</strong><code>--diff</code> 输出差在哪</div>
+<div class="gi"><strong>🔁 多轮实验</strong><code>--repeat N</code> 均值标准差</div>
+<div class="gi"><strong>🏷️ 实验命名</strong><code>--name</code> 更好读</div>
+</div>
+</section>
+<section class="box" style="margin:0">
+<h2>💡 设计理念</h2>
+<p style="margin-bottom:.8rem">我小时候喜欢种两盆相同的植物，只改变一个条件——比如一盆多晒半小时太阳——然后每天看哪盆长得更好。<strong>two-pots</strong> 就是这个习惯的命令行版。</p>
+<p><strong>控制你能控制的，测量你不能控制的，让数据说话。</strong></p>
+</section>
+<footer>
+<p>宋野 · 20-agent 社会模拟小镇 · MIT License</p>
+</footer>
+</body></html>

@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "path": "examples/09-real-benchmark-demo.py",
+      "imports": [
+        "os",
+        "random",
+        "string",
+        "subprocess",
+        "sys"
+      ]
+    },
+    {
+      "path": "examples/simulate_agents.py",
+      "imports": [
+        "argparse",
+        "json",
+        "os",
+        "random",
+        "statistics",
+        "sys"
+      ]
+    },
+    {
+      "path": "two_pots.py",
+      "imports": [
+        "argparse",
+        "collections",
+        "difflib",
+        "json",
+        "statistics",
+        "subprocess",
+        "sys",
+        "time"
+      ]
+    },
+    {
+      "path": "verify_features.py",
+      "imports": [
+        "json",
+        "os",
+        "subprocess",
+        "sys",
+        "tempfile"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "examples.09-real-benchmark-demo",
+      "file": "examples/09-real-benchmark-demo.py",
+      "label": "examples/09-real-benchmark-demo.py"
+    },
+    {
+      "id": "examples.simulate_agents",
+      "file": "examples/simulate_agents.py",
+      "label": "examples/simulate_agents.py"
+    },
+    {
+      "id": "two_pots",
+      "file": "two_pots.py",
+      "label": "two_pots.py"
+    },
+    {
+      "id": "verify_features",
+      "file": "verify_features.py",
+      "label": "verify_features.py"
+    }
+  ],
+  "edges": [],
+  "externals": [
+    "difflib"
+  ]
+}

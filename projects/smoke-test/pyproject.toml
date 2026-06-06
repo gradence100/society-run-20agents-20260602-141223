@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smoke-test"
+version = "1.0.0"
+description = "项目烟雾测试工具 - 遍历项目目录，检查文件完整性并实际运行脚本"
+requires-python = ">=3.8"
+
+[project.scripts]
+smoke-test = "smoke_test:main"
+
+[tool.setuptools]
+py-modules = ["smoke_test"]
+
+[project.urls]
+Homepage = "https://github.com/gradence100/smoke-test"

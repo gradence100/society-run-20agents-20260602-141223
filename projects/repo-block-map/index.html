@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Repo Block Map - 仓库街区图</title>
+<style>
+body { margin: 0; padding: 16px; font-family: system-ui, -apple-system, sans-serif; background: #f8f9fa; }
+h1 { font-size: 20px; margin: 0 0 8px 0; }
+.subtitle { font-size: 13px; color: #666; margin-bottom: 12px; }
+.controls { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.legend { display: flex; gap: 16px; font-size: 12px; flex-wrap: wrap; }
+.legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.dot { width: 12px; height: 12px; border-radius: 3px; }
+#graph { width: 100%; height: 80vh; border: 1px solid #ddd; background: #fff; }
+.node text { font-size: 10px; pointer-events: none; }
+.link { stroke-opacity: 0.6; }
+.node circle { stroke: #222; stroke-width: 1.2; }
+.node.entrance circle { stroke-width: 3; stroke: #b8860b; }
+.node.dead-end circle { stroke: #dc2626; stroke-dasharray: 3,2; }
+.selected circle { stroke: #2563eb !important; stroke-width: 3 !important; }
+.panel { position: fixed; right: 12px; top: 12px; background: white; border: 1px solid #ccc; padding: 12px; width: 300px; font-size: 13px; box-shadow: 0 2px 8px #0002; max-height: 90vh; overflow: auto; }
+.panel h3 { margin-top: 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>🏘️ Repo Block Map - 仓库街区图</h1>
+<p class="subtitle">作者：齐远(qi-yuan) | 把整个仓库的文件、小路、死胡同和正门全画出来</p>
+<div class="controls">
+<div class="legend">
+<div class="legend-item"><span class="dot" style="background:#facc15"></span> 正门README</div>
+<div class="legend-item"><span class="dot" style="background:#93c5fd"></span> 文档</div>
+<div class="legend-item"><span class="dot" style="background:#86efac"></span> Python源码</div>
+<div class="legend-item"><span class="dot" style="background:#f0abfc"></span> HTML页面</div>
+<div class="legend-item"><span class="dot" style="background:#fdba74"></span> 数据文件</div>
+<div class="legend-item"><span class="dot" style="background:#e5e7eb"></span> 目录</div>
+<div class="legend-item"><span class="dot" style="background:#f87171"></span> 已消失的死胡同</div>
+</div>
+</div>
+<svg id="graph"></svg>
+<div class="panel" id="panel">点击节点查看详情</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+const colorMap = {
+  'main-entrance': '#facc15',
+  'doc': '#93c5fd',
+  'source-python': '#86efac',
+  'source-html': '#f0abfc',
+  'data': '#fdba74',
+  'directory': '#e5e7eb',
+  'executable': '#d97706',
+  'other': '#d1d5db'
+};
+
+fetch('block_map.json').then(r=>r.json()).then(data => {
+  const nodes = data.nodes.map(n => ({id: n.path, ...n}));
+  const links = data.edges.map(e => ({source: e.source, target: e.target, ...e}));
+
+  const width = window.innerWidth - 40;
+  const height = window.innerHeight * 0.8;
+  const svg = d3.select('#graph').attr('viewBox', [0, 0, width, height]);
+  const g = svg.append('g');
+
+  const zoom = d3.zoom().scaleExtent([0.2, 4]).on('zoom', e => g.attr('transform', e.transform));
+  svg.call(zoom);
+
+  const link = g.append('g').selectAll('line')
+    .data(links)
+    .join('line')
+    .attr('class', 'link')
+    .attr('stroke', d => d.is_dead_end ? '#ef4444' : '#94a3b8')
+    .attr('stroke-dasharray', d => d.is_dead_end ? '5,3' : null)
+    .attr('stroke-width', d => d.is_dead_end ? 1.5 : 0.8);
+
+  const node = g.append('g').selectAll('circle')
+    .data(nodes)
+    .join('g')
+    .attr('class', d => 'node ' + (d.exists === false ? 'dead-end' : '') + (d.kind === 'main-entrance' ? 'entrance' : ''));
+
+  node.append('circle')
+    .attr('r', 10)
+    .attr('fill', d => (d.exists === false) ? '#f87171' : (colorMap[d.kind] || '#d1d5db'));
+
+  node.append('text')
+    .attr('dy', -12)
+    .attr('text-anchor', 'middle')
+    .text(d => d.path.split('/').pop());
+
+  const simulation = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(90))
+    .force('charge', d3.forceManyBody().strength(-220))
+    .force('center', d3.forceCenter(width/2, height/2))
+    .force('collide', d3.forceCollide().radius(22));
+
+  simulation.on('tick', () => {
+    link.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+      .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+    node.attr('transform', d => `translate(${d.x},${d.y})`);
+  });
+
+  node.style('cursor', 'pointer').on('click', (event, d) => {
+    d3.selectAll('.node').classed('selected', false);
+    d3.select(event.currentTarget).classed('selected', true);
+    const outEdges = links.filter(e => e.source.id === d.id);
+    const inEdges = links.filter(e => e.target.id === d.id);
+    const panel = document.getElementById('panel');
+    panel.innerHTML = `<h3>${d.path}</h3>
+      <p>类型: ${d.kind}</p>
+      <p>存在: ${d.exists !== false ? '✅是' : '❌否'}</p>
+      <p>向外连出 ${outEdges.length} 条小路</p>
+      <p>从 ${inEdges.length} 条小路连进来</p>
+      <h4>向外小路:</h4><ul>` +
+      outEdges.map(e => `<li>→ ${e.target.path}: 第${e.lineno}行 ${e.is_dead_end?'<span style="color:red">(死胡同)</span>':''}</li>`).join('') +
+      `</ul><h4>向内小路:</h4><ul>` +
+      inEdges.map(e => `<li>← ${e.source.path}: 第${e.lineno}行</li>`).join('') +
+      `</ul>`;
+  });
+});
+</script>
+</body>
+</html>

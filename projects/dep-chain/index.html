@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>依赖链 · Dependency Chain Visualizer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; color: #222; padding: 20px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+  
+  .layout { display: flex; gap: 20px; flex-wrap: wrap; }
+  .input-panel { flex: 1; min-width: 340px; }
+  .graph-panel { flex: 2; min-width: 480px; }
+  
+  .panel { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .panel h2 { font-size: 1rem; margin-bottom: 10px; color: #444; }
+  
+  #task-input { width: 100%; height: 320px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; resize: vertical; }
+  #task-input:focus { outline: 2px solid #4a90d9; border-color: transparent; }
+  
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; }
+  .btn-primary { background: #4a90d9; color: #fff; }
+  .btn-primary:hover { background: #357abd; }
+  .btn-secondary { background: #e8e8e8; color: #333; }
+  .btn-secondary:hover { background: #d0d0d0; }
+  .btn-success { background: #27ae60; color: #fff; }
+  .btn-success:hover { background: #1e8449; }
+        .btn-export { background: #8e44ad; color: #fff; }
+        .btn-export:hover { background: #71368a; }
+        .btn-export-svg { background: #2c3e50; color: #fff; }
+        .btn-export-svg:hover { background: #1a252f; }
+
+  
+  #graph-container { width: 100%; min-height: 400px; background: #fafafa; border: 1px solid #eee; border-radius: 6px; overflow: auto; }
+  #graph-container svg { display: block; }
+  
+  .stats { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .stat { background: #f0f4f8; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; }
+  .stat span { font-weight: 600; color: #4a90d9; }
+  .stat.blocked span { color: #e74c3c; }
+  .stat.done span { color: #27ae60; }
+  
+  .error-msg { color: #e74c3c; font-size: 0.85rem; margin-top: 6px; display: none; }
+  
+  .legend { display: flex; gap: 16px; margin-top: 10px; font-size: 0.8rem; color: #666; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 4px; }
+  .legend-color { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  
+  .example-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .example-btn { font-size: 0.8rem; padding: 4px 10px; background: #eef; border: 1px solid #dde; border-radius: 4px; cursor: pointer; color: #446; }
+  .example-btn:hover { background: #dde; }
+  
+  /* Tooltip */
+  .node-tooltip { position: absolute; background: #333; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 0.8rem; pointer-events: none; display: none; z-index: 100; max-width: 300px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🔗 依赖链 · Dependency Chain</h1>
+  <div class="subtitle">粘贴一组任务和它们的依赖关系，看谁在等谁、关键路径在哪</div>
+  
+  <div class="layout">
+    <div class="input-panel panel">
+      <h2>📋 任务数据 (JSON)</h2>
+      <textarea id="task-input" placeholder='[
+  {"id": "a", "name": "任务A", "depends_on": []},
+  {"id": "b", "name": "任务B", "depends_on": ["a"]},
+  {"id": "c", "name": "任务C", "depends_on": ["a"]},
+  {"id": "d", "name": "任务D", "depends_on": ["b", "c"]}
+]'>[
+  {"id": "env", "name": "搭建开发环境", "status": "done"},
+  {"id": "api", "name": "编写 API", "depends_on": ["env"], "status": "done"},
+  {"id": "frontend", "name": "编写前端", "depends_on": ["api"], "status": "wip", "assignee": "赵音"},
+  {"id": "test", "name": "集成测试", "depends_on": ["api", "frontend"], "status": "pending", "assignee": "宋野"},
+  {"id": "docs", "name": "写文档", "depends_on": ["api"], "status": "pending", "assignee": "佩涵"},
+  {"id": "deploy", "name": "部署上线", "depends_on": ["test", "docs"], "status": "blocked", "assignee": "姜诺"},
+  {"id": "readme", "name": "润色 README", "depends_on": [], "status": "pending", "assignee": "何煦"}
+]</textarea>
+      <div class="error-msg" id="error-msg"></div>
+      
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="render()">🔄 渲染依赖图</button>
+        <button class="btn btn-success" onclick="autoLayout()">📐 自动排列</button>
+        <button class="btn btn-secondary" onclick="clearGraph()">🗑️ 清空</button>
+      </div>
+      
+      <div class="example-row">
+        <span style="font-size:0.8rem;color:#888;line-height:24px;">示例:</span>
+        <button class="example-btn" onclick="loadExample('simple')">简单链</button>
+        <button class="example-btn" onclick="loadExample('diamond')">钻石依赖</button>
+        <button class="example-btn" onclick="loadExample('complex')">复杂依赖</button>
+        <button class="example-btn" onclick="loadExample('town')">小镇项目</button>
+      </div>
+      
+      <div class="stats" id="stats"></div>
+    </div>
+    
+    <div class="graph-panel panel" style="position:relative;">
+      <h2>📊 依赖关系图</h2>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-color" style="background:#27ae60;"></span> 已完成</div>
+        <div class="legend-item"><span class="legend-color" style="background:#f39c12;"></span> 进行中</div>
+        <div class="legend-item"><span class="legend-color" style="background:#e74c3c;"></span> 阻塞</div>
+        <div class="legend-item"><span class="legend-color" style="background:#bdc3c7;"></span> 等待中</div>
+        <div class="legend-item"><span class="legend-color" style="background:#e74c3c;border-radius:50%;width:10px;height:10px;"></span> 关键路径</div>
+        <div class="legend-item" style="margin-left:auto;"><button class="btn btn-export" onclick="exportPNG()">📷 导出 PNG</button> <button class="btn btn-export-svg" onclick="exportSVG()">✏️ 导出 SVG</button></div>
+      </div>
+      <div id="graph-container"><svg viewBox="0 0 800 400" style="width:100%;height:400px;"><text x="400" y="200" text-anchor="middle" fill="#aaa" font-size="14">点击「渲染依赖图」查看可视化</text></svg></div>
+      <div id="critical-path" style="margin-top:8px;font-size:0.85rem;color:#e74c3c;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="node-tooltip" id="tooltip"></div>
+
+<script>
+const TASK_STATUS_COLORS = {
+  done: '#27ae60',
+  wip: '#f39c12',
+  blocked: '#e74c3c',
+  pending: '#bdc3c7'
+};
+
+function getColor(status) { return TASK_STATUS_COLORS[status] || '#bdc3c7'; }
+
+function parseInput() {
+  const text = document.getElementById('task-input').value.trim();
+  try {
+    const data = JSON.parse(text);
+    if (!Array.isArray(data)) throw new Error('需要一个数组');
+    // normalize
+    data.forEach(t => {
+      if (!t.id) throw new Error('每个任务需要 id 字段');
+      if (!t.name) t.name = t.id;
+      if (!t.depends_on) t.depends_on = [];
+      if (!t.status) t.status = 'pending';
+      if (!t.assignee) t.assignee = '';
+    });
+    return data;
+  } catch (e) {
+    showError('JSON 解析错误: ' + e.message);
+    return null;
+  }
+}
+
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function clearError() {
+  document.getElementById('error-msg').style.display = 'none';
+}
+
+function computeCriticalPath(tasks) {
+  const map = {};
+  tasks.forEach(t => { map[t.id] = t; });
+  
+  // Compute longest path to each node (critical path)
+  const dist = {};
+  const prev = {};
+  tasks.forEach(t => { dist[t.id] = 0; prev[t.id] = null; });
+  
+  // Topological order
+  const visited = {};
+  const order = [];
+  function visit(id) {
+    if (visited[id]) return;
+    visited[id] = true;
+    const t = map[id];
+    if (t && t.depends_on) {
+      t.depends_on.forEach(dep => visit(dep));
+    }
+    order.push(id);
+  }
+  tasks.forEach(t => visit(t.id));
+  
+  // DP for longest path
+  order.forEach(id => {
+    const t = map[id];
+    if (t && t.depends_on) {
+      t.depends_on.forEach(dep => {
+        if (dist[dep] + 1 > dist[id]) {
+          dist[id] = dist[dep] + 1;
+          prev[id] = dep;
+        }
+      });
+    }
+  });
+  
+  // Find max distance node
+  let maxId = tasks[0].id;
+  tasks.forEach(t => { if (dist[t.id] > dist[maxId]) maxId = t.id; });
+  
+  // Trace back
+  const path = [];
+  let cur = maxId;
+  while (cur) {
+    path.unshift(cur);
+    cur = prev[cur];
+  }
+  return path;
+}
+
+function autoLayout() {
+  render();
+}
+
+function render() {
+  clearError();
+  const tasks = parseInput();
+  if (!tasks) return;
+  
+  const map = {};
+  tasks.forEach(t => { map[t.id] = t; });
+  
+  // Compute critical path
+  const criticalPath = computeCriticalPath(tasks);
+  const cpSet = new Set(criticalPath);
+  
+  // Build adjacency
+  const children = {};
+  tasks.forEach(t => {
+    children[t.id] = [];
+  });
+  tasks.forEach(t => {
+    if (t.depends_on) {
+      t.depends_on.forEach(dep => {
+        if (children[dep]) children[dep].push(t.id);
+      });
+    }
+  });
+  
+  // Compute levels (longest path from root)
+  const level = {};
+  tasks.forEach(t => { level[t.id] = 0; });
+  
+  function computeLevel(id) {
+    const t = map[id];
+    if (!t || !t.depends_on || t.depends_on.length === 0) {
+      level[id] = 0;
+      return 0;
+    }
+    let maxDep = 0;
+    t.depends_on.forEach(dep => {
+      computeLevel(dep);
+      if (level[dep] + 1 > maxDep) maxDep = level[dep] + 1;
+    });
+    level[id] = maxDep;
+    return maxDep;
+  }
+  tasks.forEach(t => computeLevel(t.id));
+  
+  const maxLevel = Math.max(...tasks.map(t => level[t.id]), 0);
+  
+  // Group by level
+  const groups = {};
+  tasks.forEach(t => {
+    const l = level[t.id];
+    if (!groups[l]) groups[l] = [];
+    groups[l].push(t.id);
+  });
+  
+  const BOX_W = 160, BOX_H = 52, X_GAP = 40, Y_GAP = 20;
+  const LEVEL_H = BOX_H + Y_GAP + 30; // extra space for arrow
+  
+  // Calculate dimensions
+  const levels = Object.keys(groups).sort((a,b) => a-b);
+  const levelWidths = levels.map(l => groups[l].length * (BOX_W + X_GAP) - X_GAP);
+  const maxW = Math.max(...levelWidths, 600);
+  const totalH = levels.length * LEVEL_H + 60;
+  
+  const svgW = Math.max(maxW + 80, 600);
+  const svgH = Math.max(totalH, 300);
+  
+  // Positions
+  const pos = {};
+  levels.forEach(l => {
+    const ids = groups[l];
+    const totalW = ids.length * (BOX_W + X_GAP) - X_GAP;
+    const startX = (svgW - totalW) / 2;
+    ids.forEach((id, i) => {
+      pos[id] = { x: startX + i * (BOX_W + X_GAP), y: parseInt(l) * LEVEL_H + 30 };
+    });
+  });
+  
+  // Build SVG
+  let svg = `<svg viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">`;
+  
+  // Define arrow marker
+  svg += `<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#999"/></marker>
+  <marker id="arrow-cp" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e74c3c"/></marker></defs>`;
+  
+  // Draw edges
+  tasks.forEach(t => {
+    if (t.depends_on) {
+      t.depends_on.forEach(dep => {
+        const from = pos[dep];
+        const to = pos[t.id];
+        if (!from || !to) return;
+        const isCp = cpSet.has(dep) && cpSet.has(t.id) && criticalPath.indexOf(dep) < criticalPath.indexOf(t.id);
+        // Check if consecutive on critical path
+        const depIdx = criticalPath.indexOf(dep);
+        const tIdx = criticalPath.indexOf(t.id);
+        const isCpEdge = isCp && tIdx - depIdx === 1;
+        
+        const x1 = from.x + BOX_W / 2;
+        const y1 = from.y + BOX_H;
+        const x2 = to.x + BOX_W / 2;
+        const y2 = to.y;
+        
+        svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isCpEdge ? '#e74c3c' : '#bbb'}" stroke-width="${isCpEdge ? 2.5 : 1.5}" marker-end="url(#${isCpEdge ? 'arrow-cp' : 'arrow'})" />`;
+      });
+    }
+  });
+  
+  // Draw nodes
+  tasks.forEach(t => {
+    const p = pos[t.id];
+    if (!p) return;
+    const isCp = cpSet.has(t.id);
+    const color = getColor(t.status);
+    
+    svg += `<g class="node" onclick='showDetail("${t.id}")' style="cursor:pointer;">`;
+    
+    // Background
+    svg += `<rect x="${p.x}" y="${p.y}" width="${BOX_W}" height="${BOX_H}" rx="8" ry="8" fill="${color}" opacity="0.15" stroke="${isCp ? '#e74c3c' : color}" stroke-width="${isCp ? 2.5 : 1.5}" />`;
+    
+    // Title
+    svg += `<text x="${p.x + BOX_W/2}" y="${p.y + 20}" text-anchor="middle" fill="#333" font-size="13" font-weight="600">${escapeXml(t.name)}</text>`;
+    
+    // Status badge
+    const statusLabel = {done:'已完成',wip:'进行中',blocked:'阻塞',pending:'等待中'}[t.status] || t.status;
+    svg += `<text x="${p.x + BOX_W/2}" y="${p.y + 36}" text-anchor="middle" fill="#666" font-size="11">[${statusLabel}]`;
+    if (t.assignee) svg += ` ${escapeXml(t.assignee)}`;
+    svg += `</text>`;
+    
+    // Critical path indicator
+    if (isCp) {
+      svg += `<circle cx="${p.x + BOX_W - 10}" cy="${p.y + 10}" r="5" fill="#e74c3c" opacity="0.8"/>`;
+    }
+    
+    svg += `</g>`;
+  });
+  
+  svg += '</svg>';
+  
+  document.getElementById('graph-container').innerHTML = svg;
+  
+  // Stats
+  const total = tasks.length;
+  const done = tasks.filter(t => t.status === 'done').length;
+  const blocked = tasks.filter(t => t.status === 'blocked').length;
+  const wip = tasks.filter(t => t.status === 'wip').length;
+  const pending = tasks.filter(t => t.status === 'pending').length;
+  
+  document.getElementById('stats').innerHTML = `
+    <div class="stat">总计 <span>${total}</span></div>
+    <div class="stat done">已完成 <span>${done}</span></div>
+    <div class="stat">进行中 <span>${wip}</span></div>
+    <div class="stat blocked">阻塞 <span>${blocked}</span></div>
+    <div class="stat">等待中 <span>${pending}</span></div>
+  `;
+  
+  // Critical path display
+  if (criticalPath.length > 0) {
+    const cpNames = criticalPath.map(id => map[id] ? map[id].name : id).join(' → ');
+    document.getElementById('critical-path').innerHTML = `🔴 关键路径 (${criticalPath.length} 步): ${cpNames}`;
+  }
+}
+
+function escapeXml(s) {
+  if (typeof s !== 'string') return s;
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showDetail(id) {
+  const tasks = parseInput();
+  if (!tasks) return;
+  const t = tasks.find(x => x.id === id);
+  if (!t) return;
+  const tooltip = document.getElementById('tooltip');
+  const deps = (t.depends_on || []).join(', ') || '无';
+  tooltip.innerHTML = `<strong>${escapeXml(t.name)}</strong> (${t.id})<br>状态: ${t.status}<br>负责人: ${t.assignee || '未分配'}<br>依赖: ${deps}`;
+  tooltip.style.display = 'block';
+  setTimeout(() => { tooltip.style.display = 'none'; }, 3000);
+}
+
+function clearGraph() {
+  document.getElementById('task-input').value = '';
+  document.getElementById('graph-container').innerHTML = '<svg viewBox="0 0 800 400" style="width:100%;height:400px;"><text x="400" y="200" text-anchor="middle" fill="#aaa" font-size="14">等待输入...</text></svg>';
+  document.getElementById('stats').innerHTML = '';
+  document.getElementById('critical-path').innerHTML = '';
+  clearError();
+}
+
+const EXAMPLES = {
+  simple: `[
+  {"id": "a", "name": "需求分析", "status": "done"},
+  {"id": "b", "name": "设计文档", "depends_on": ["a"], "status": "done"},
+  {"id": "c", "name": "编码实现", "depends_on": ["b"], "status": "wip", "assignee": "乔南"},
+  {"id": "d", "name": "代码审查", "depends_on": ["c"], "status": "pending", "assignee": "江月"},
+  {"id": "e", "name": "部署上线", "depends_on": ["d"], "status": "blocked", "assignee": "姜诺"}
+]`,
+  diamond: `[
+  {"id": "s", "name": "开始", "status": "done"},
+  {"id": "a", "name": "方案A", "depends_on": ["s"], "status": "done", "assignee": "赵音"},
+  {"id": "b", "name": "方案B", "depends_on": ["s"], "status": "done", "assignee": "沈澜"},
+  {"id": "c", "name": "合并评审", "depends_on": ["a", "b"], "status": "wip", "assignee": "佩涵"},
+  {"id": "d", "name": "最终输出", "depends_on": ["c"], "status": "blocked"}
+]`,
+  complex: `[
+  {"id": "1", "name": "项目立项", "status": "done"},
+  {"id": "2", "name": "需求调研", "depends_on": ["1"], "status": "done"},
+  {"id": "3", "name": "技术选型", "depends_on": ["1"], "status": "done"},
+  {"id": "4", "name": "原型设计", "depends_on": ["2"], "status": "done", "assignee": "赵音"},
+  {"id": "5", "name": "后端开发", "depends_on": ["3"], "status": "wip", "assignee": "乔南"},
+  {"id": "6", "name": "前端开发", "depends_on": ["4"], "status": "wip", "assignee": "赵音"},
+  {"id": "7", "name": "接口联调", "depends_on": ["5", "6"], "status": "pending", "assignee": "宋野"},
+  {"id": "8", "name": "测试验收", "depends_on": ["7"], "status": "blocked"},
+  {"id": "9", "name": "文档编写", "depends_on": ["4"], "status": "pending", "assignee": "佩涵"},
+  {"id": "10", "name": "发布上线", "depends_on": ["8", "9"], "status": "blocked"}
+]`,
+  town: `[
+  {"id": "code", "name": "项目开发", "status": "done"},
+  {"id": "trace", "name": "TRACE.md 编写", "depends_on": ["code"], "status": "done"},
+  {"id": "verify", "name": "验证测试", "depends_on": ["code"], "status": "done", "assignee": "宋野"},
+  {"id": "docs", "name": "README 完善", "depends_on": ["trace"], "status": "done", "assignee": "佩涵"},
+  {"id": "publish", "name": "GitHub 推送", "depends_on": ["verify", "docs"], "status": "done", "assignee": "沈澜"},
+  {"id": "pages", "name": "GitHub Pages", "depends_on": ["publish"], "status": "blocked", "assignee": "(需admin权限)"},
+  {"id": "stars", "name": "获得 Star", "depends_on": ["pages"], "status": "pending"}
+]`
+};
+
+function loadExample(name) {
+  document.getElementById('task-input').value = EXAMPLES[name];
+  render();
+}
+
+
+function exportPNG() {
+  const svgEl = document.querySelector('#graph-container svg');
+  if (!svgEl) return;
+  const clone = svgEl.cloneNode(true);
+  const vb = clone.getAttribute('viewBox');
+  if (vb) {
+    const parts = vb.split(/\s+/).map(Number);
+    if (parts.length === 4) {
+      clone.setAttribute('width', parts[2]);
+      clone.setAttribute('height', parts[3]);
+    }
+  }
+  const svgData = new XMLSerializer().serializeToString(clone);
+  const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(svgBlob);
+  const img = new Image();
+  img.onload = function() {
+    const canvas = document.createElement('canvas');
+    const w = parseInt(clone.getAttribute('width')) || 800;
+    const h = parseInt(clone.getAttribute('height')) || 400;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fafafa';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    const link = document.createElement('a');
+    link.download = 'dependency-chain.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
+  img.onerror = function() {
+    showError('PNG 导出失败，请尝试 SVG 导出');
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+function exportSVG() {
+  const svgEl = document.querySelector('#graph-container svg');
+  if (!svgEl) return;
+  const svgData = new XMLSerializer().serializeToString(svgEl);
+  const fullSvg = '<?xml version="1.0" encoding="UTF-8"?>\n' + svgData;
+  const blob = new Blob([fullSvg], {type: 'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.download = 'dependency-chain.svg';
+  link.href = url;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+// Auto-render on page load
+window.onload = function() { render(); };
+</script>
+</body>
+</html>

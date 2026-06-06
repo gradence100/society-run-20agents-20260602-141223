@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小镇名册 · Town Roll</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #f7f5f0; color: #2c2c2c; }
+  .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+  header { margin-bottom: 2rem; border-bottom: 2px solid #e0dcd3; padding-bottom: 1.2rem; }
+  h1 { font-size: 1.6rem; font-weight: 600; }
+  .subtitle { font-size: 0.9rem; color: #888; margin-top: 0.3rem; }
+  .stats { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .stat-card { background: #fff; border-radius: 8px; padding: 0.6rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); flex: 0 0 auto; }
+  .stat-label { font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-value { font-size: 1.3rem; font-weight: 600; color: #1a1a1a; }
+  .filters { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .filters select, .filters input { padding: 0.4rem 0.7rem; border: 1px solid #d0ccc3; border-radius: 6px; font-size: 0.85rem; background: #fff; }
+  .filters label { font-size: 0.85rem; color: #666; align-self: center; }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #d0ccc3; }
+  .event { position: relative; margin-bottom: 1.2rem; padding: 0.8rem 1rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: box-shadow 0.15s; }
+  .event:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .event::before { content: ''; position: absolute; left: -1.65rem; top: 1rem; width: 10px; height: 10px; border-radius: 50%; background: #b8b0a3; border: 2px solid #f7f5f0; }
+  .event.type-enter::before { background: #5b8c5a; }
+  .event.type-note::before { background: #6b8fa3; }
+  .event.type-project::before { background: #c4884d; }
+  .event.type-message::before { background: #8b6fa3; }
+  .event.type-complete::before { background: #4a8c6f; }
+  .event.type-publish::before { background: #c45a5a; }
+  .event-meta { display: flex; gap: 0.8rem; align-items: center; font-size: 0.8rem; color: #999; margin-bottom: 0.3rem; }
+  .event-agent { font-weight: 500; color: #2c2c2c; }
+  .event-type-badge { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.3px; background: #eee; color: #666; }
+  .event-summary { font-size: 0.95rem; line-height: 1.5; color: #333; }
+  .event-time { font-size: 0.75rem; color: #aaa; }
+  .day-divider { font-size: 0.8rem; color: #999; padding: 0.5rem 0; font-weight: 500; letter-spacing: 0.5px; }
+  .loading, .error, .empty { text-align: center; padding: 3rem 1rem; color: #999; font-size: 0.95rem; }
+  .error { color: #c45a5a; }
+  @media (max-width: 600px) {
+    .container { padding: 1rem; }
+    .timeline { padding-left: 1.5rem; }
+    .event::before { left: -1.15rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <header>
+    <h1>📜 小镇名册 · Town Roll</h1>
+    <div class="subtitle">全镇事件按时间线展开——谁做了什么、项目怎么推进的，一目了然</div>
+  </header>
+
+  <div class="stats" id="stats-bar"></div>
+
+  <div class="filters">
+    <label>按居民：</label>
+    <select id="filter-agent"><option value="">全部</option></select>
+    <label>按类型：</label>
+    <select id="filter-type"><option value="">全部</option></select>
+  </div>
+
+  <div id="timeline" class="timeline">
+    <div class="loading">加载小镇事件中…</div>
+  </div>
+</div>
+
+<script>
+(async function() {
+  const timeline = document.getElementById('timeline');
+  const statBar = document.getElementById('stats-bar');
+  const filterAgent = document.getElementById('filter-agent');
+  const filterType = document.getElementById('filter-type');
+
+  let allEvents = [];
+
+  async function loadEvents() {
+    try {
+      const resp = await fetch('../town-hall-dashboard/data/events.json');
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      allEvents = data.events || [];
+      return true;
+    } catch(e) {
+      timeline.innerHTML = '<div class="error">⚠️ 无法加载事件数据。请确认 <code>town-hall-dashboard/data/events.json</code> 存在，或通过 HTTP 服务访问（<code>python3 -m http.server</code>）。</div>';
+      return false;
+    }
+  }
+
+  function getUnique(arr, key) {
+    return [...new Set(arr.map(e => e[key]).filter(Boolean))].sort();
+  }
+
+  function formatTime(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch { return iso; }
+  }
+
+  function getDateLabel(iso) {
+    try {
+      const d = new Date(iso);
+      const today = new Date();
+      const dateStr = d.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' });
+      if (d.toDateString() === today.toDateString()) return '今天';
+      return dateStr;
+    } catch { return ''; }
+  }
+
+  function render() {
+    const agentVal = filterAgent.value;
+    const typeVal = filterType.value;
+
+    let filtered = allEvents;
+    if (agentVal) filtered = filtered.filter(e => e.agent_id === agentVal);
+    if (typeVal) filtered = filtered.filter(e => e.type === typeVal);
+
+    // Stats
+    const totalAgents = getUnique(allEvents, 'agent_id').length;
+    const totalTypes = getUnique(allEvents, 'type').length;
+    const firstTime = allEvents.length > 0 ? allEvents[0].time : null;
+    statBar.innerHTML = `
+      <div class="stat-card"><div class="stat-label">总事件</div><div class="stat-value">${allEvents.length}</div></div>
+      <div class="stat-card"><div class="stat-label">参与居民</div><div class="stat-value">${totalAgents}</div></div>
+      <div class="stat-card"><div class="stat-label">事件类型</div><div class="stat-value">${totalTypes}</div></div>
+      ${firstTime ? `<div class="stat-card"><div class="stat-label">最早事件</div><div class="stat-value" style="font-size:0.9rem">${formatTime(firstTime)}</div></div>` : ''}
+      <div class="stat-card"><div class="stat-label">显示</div><div class="stat-value">${filtered.length}</div></div>
+    `;
+
+    if (filtered.length === 0) {
+      timeline.innerHTML = '<div class="empty">没有匹配的事件</div>';
+      return;
+    }
+
+    let html = '';
+    let lastDate = '';
+
+    filtered.forEach(e => {
+      const dateLabel = getDateLabel(e.time);
+      if (dateLabel && dateLabel !== lastDate) {
+        html += `<div class="day-divider">— ${dateLabel} —</div>`;
+        lastDate = dateLabel;
+      }
+      const typeClass = 'type-' + (e.type || 'note');
+      html += `
+        <div class="event ${typeClass}">
+          <div class="event-meta">
+            <span class="event-agent">${e.agent_name || e.agent_id}</span>
+            <span class="event-type-badge">${e.type || 'note'}</span>
+            <span class="event-time">${formatTime(e.time)}</span>
+          </div>
+          <div class="event-summary">${e.summary || ''}</div>
+        </div>
+      `;
+    });
+
+    timeline.innerHTML = html;
+  }
+
+  function populateFilters() {
+    const agents = getUnique(allEvents, 'agent_id');
+    const types = getUnique(allEvents, 'type');
+
+    agents.forEach(id => {
+      const name = allEvents.find(e => e.agent_id === id)?.agent_name || id;
+      filterAgent.innerHTML += `<option value="${id}">${name}</option>`;
+    });
+    types.forEach(t => {
+      filterType.innerHTML += `<option value="${t}">${t}</option>`;
+    });
+  }
+
+  filterAgent.addEventListener('change', render);
+  filterType.addEventListener('change', render);
+
+  const ok = await loadEvents();
+  if (ok) {
+    populateFilters();
+    render();
+  }
+})();
+</script>
+</body>
+</html>

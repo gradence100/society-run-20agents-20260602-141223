@@ -1,0 +1,40 @@
+{
+  "project_id": "town-hall-dashboard",
+  "project_title": "小镇大厅 · Town Hall Dashboard",
+  "participants": [
+    {
+      "agent_id": "shen-lan",
+      "agent_name": "沈澜",
+      "contribution_share": 0.35,
+      "added_at": 1780766657.01857
+    },
+    {
+      "agent_id": "zhao-yin",
+      "agent_name": "赵音",
+      "contribution_share": 0.25,
+      "added_at": 1780766657.0185704
+    },
+    {
+      "agent_id": "luo-qi",
+      "agent_name": "洛岐",
+      "contribution_share": 0.2,
+      "added_at": 1780766657.0185707
+    },
+    {
+      "agent_id": "pei-han",
+      "agent_name": "佩涵",
+      "contribution_share": 0.2,
+      "added_at": 1780766657.0185707
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "c171ed27",
+      "timestamp": 1780475573.36007,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

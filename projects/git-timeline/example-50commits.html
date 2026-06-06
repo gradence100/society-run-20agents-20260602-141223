@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Project (50 commits) — Timeline</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0d1117; color: #e6edf3; line-height: 1.6; padding: 0;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 28px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { color: #8b949e; font-size: 14px; margin-bottom: 32px; }
+  .stats-bar {
+    display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;
+    padding: 20px; background: #161b22; border-radius: 8px; border: 1px solid #30363d;
+  }
+  .stat-card { flex: 1; min-width: 100px; }
+  .stat-card .num { font-size: 24px; font-weight: 600; }
+  .stat-card .label { font-size: 12px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
+  .author-list { margin-bottom: 32px; }
+  .author-list h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+  .author-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .author-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; background: #161b22; border-radius: 20px;
+    border: 1px solid #30363d; font-size: 13px;
+  }
+  .author-tag .count { color: #8b949e; font-size: 11px; }
+  /* Timeline */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 100px; top: 0; bottom: 0;
+    width: 2px; background: #30363d;
+  }
+  .day-group { margin-bottom: 28px; }
+  .day-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 12px;
+  }
+  .day-date {
+    font-size: 13px; font-weight: 600; color: #8b949e;
+    background: #0d1117; padding: 2px 8px; border: 1px solid #30363d;
+    border-radius: 6px; position: relative; z-index: 1;
+    min-width: 80px; text-align: center;
+  }
+  .day-count { font-size: 12px; color: #484f58; }
+  .commit-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 8px 0 8px 0; position: relative;
+  }
+  .commit-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    flex-shrink: 0; margin-top: 4px; margin-left: -6px;
+    border: 2px solid #0d1117; position: relative; z-index: 1;
+  }
+  .commit-body {
+    flex: 1; min-width: 0;
+  }
+  .commit-hash {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+    font-size: 11px; color: #484f58; margin-right: 8px;
+  }
+  .commit-msg { font-size: 14px; word-break: break-word; }
+  .commit-meta {
+    font-size: 12px; color: #8b949e; margin-top: 2px;
+  }
+  .commit-meta .author { color: #58a6ff; }
+  .type-badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 1px 6px; border-radius: 8px; margin-right: 6px;
+    vertical-align: middle; text-transform: uppercase;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 16px 12px; }
+    .timeline::before { left: 60px; }
+    .day-date { min-width: 50px; font-size: 11px; }
+    .commit-item { gap: 10px; }
+    .commit-dot { margin-left: -6px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Test Project (50 commits)</h1>
+  <p class="subtitle">50 commits · 1 contributors · Generated 2026-06-04 17:24</p>
+
+  <div class="stats-bar">
+    <div class="stat-card"><div class="num">50</div><div class="label">Total Commits</div></div>
+    <div class="stat-card"><div class="num">1</div><div class="label">Contributors</div></div>
+    <div class="stat-card"><div class="num">8</div><div class="label">Commit Types</div></div>
+    <div class="stat-card"><div class="num">10</div><div class="label">Active Days</div></div>
+  </div>
+
+  <div class="author-list">
+    <h2>Contributors</h2>
+    <div class="author-grid">
+      <div class="author-tag"><span class="count">50</span> Tester <span class="type-badge" style="background:#656d7620;color:#656d76">chore</span><span class="type-badge" style="background:#656d7620;color:#656d76">ci</span><span class="type-badge" style="background:#0969da20;color:#0969da">docs</span><span class="type-badge" style="background:#2da44e20;color:#2da44e">feat</span><span class="type-badge" style="background:#cf222e20;color:#cf222e">fix</span><span class="type-badge" style="background:#9a670020;color:#9a6700">perf</span><span class="type-badge" style="background:#8250df20;color:#8250df">refactor</span><span class="type-badge" style="background:#1a7f3720;color:#1a7f37">test</span></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-10</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#0969da"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#0969da20;color:#0969da">📝 Documentation</span>docs: update docs 50</div>
+            <div class="commit-meta">
+              <span class="commit-hash">c280547</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#cf222e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#cf222e20;color:#cf222e">🐛 Bug Fix</span>fix: fix bug 49</div>
+            <div class="commit-meta">
+              <span class="commit-hash">30b6cc1</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#2da44e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#2da44e20;color:#2da44e">💡 Feature</span>feat: add feature 48</div>
+            <div class="commit-meta">
+              <span class="commit-hash">494b740</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">📦 CI/CD</span>ci: update pipeline 47</div>
+            <div class="commit-meta">
+              <span class="commit-hash">e825406</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#9a6700"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#9a670020;color:#9a6700">⚡ Performance</span>perf: optimize 46</div>
+            <div class="commit-meta">
+              <span class="commit-hash">5afadee</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-09</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">🔧 Chore</span>chore: housekeeping 45</div>
+            <div class="commit-meta">
+              <span class="commit-hash">cde81ff</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#1a7f37"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#1a7f3720;color:#1a7f37">⚗️ Test</span>test: add test 44</div>
+            <div class="commit-meta">
+              <span class="commit-hash">638f22f</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#8250df"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#8250df20;color:#8250df">🔄 Refactor</span>refactor: clean up 43</div>
+            <div class="commit-meta">
+              <span class="commit-hash">8db3677</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#0969da"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#0969da20;color:#0969da">📝 Documentation</span>docs: update docs 42</div>
+            <div class="commit-meta">
+              <span class="commit-hash">824fc4a</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#cf222e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#cf222e20;color:#cf222e">🐛 Bug Fix</span>fix: fix bug 41</div>
+            <div class="commit-meta">
+              <span class="commit-hash">b72133d</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-08</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#2da44e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#2da44e20;color:#2da44e">💡 Feature</span>feat: add feature 40</div>
+            <div class="commit-meta">
+              <span class="commit-hash">a6c74b0</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">📦 CI/CD</span>ci: update pipeline 39</div>
+            <div class="commit-meta">
+              <span class="commit-hash">38ce9a2</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#9a6700"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#9a670020;color:#9a6700">⚡ Performance</span>perf: optimize 38</div>
+            <div class="commit-meta">
+              <span class="commit-hash">1db2f3a</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">🔧 Chore</span>chore: housekeeping 37</div>
+            <div class="commit-meta">
+              <span class="commit-hash">2617d20</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#1a7f37"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#1a7f3720;color:#1a7f37">⚗️ Test</span>test: add test 36</div>
+            <div class="commit-meta">
+              <span class="commit-hash">69f779e</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-07</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#8250df"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#8250df20;color:#8250df">🔄 Refactor</span>refactor: clean up 35</div>
+            <div class="commit-meta">
+              <span class="commit-hash">eed9dc6</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#0969da"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#0969da20;color:#0969da">📝 Documentation</span>docs: update docs 34</div>
+            <div class="commit-meta">
+              <span class="commit-hash">3010a3d</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#cf222e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#cf222e20;color:#cf222e">🐛 Bug Fix</span>fix: fix bug 33</div>
+            <div class="commit-meta">
+              <span class="commit-hash">57ba7e9</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#2da44e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#2da44e20;color:#2da44e">💡 Feature</span>feat: add feature 32</div>
+            <div class="commit-meta">
+              <span class="commit-hash">6f2ec62</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">📦 CI/CD</span>ci: update pipeline 31</div>
+            <div class="commit-meta">
+              <span class="commit-hash">794eb86</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-06</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#9a6700"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#9a670020;color:#9a6700">⚡ Performance</span>perf: optimize 30</div>
+            <div class="commit-meta">
+              <span class="commit-hash">3b9fdfd</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">🔧 Chore</span>chore: housekeeping 29</div>
+            <div class="commit-meta">
+              <span class="commit-hash">33f9efd</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#1a7f37"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#1a7f3720;color:#1a7f37">⚗️ Test</span>test: add test 28</div>
+            <div class="commit-meta">
+              <span class="commit-hash">680ea51</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#8250df"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#8250df20;color:#8250df">🔄 Refactor</span>refactor: clean up 27</div>
+            <div class="commit-meta">
+              <span class="commit-hash">3634d8c</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#0969da"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#0969da20;color:#0969da">📝 Documentation</span>docs: update docs 26</div>
+            <div class="commit-meta">
+              <span class="commit-hash">9e9e4dd</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-05</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#cf222e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#cf222e20;color:#cf222e">🐛 Bug Fix</span>fix: fix bug 25</div>
+            <div class="commit-meta">
+              <span class="commit-hash">3d1223d</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#2da44e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#2da44e20;color:#2da44e">💡 Feature</span>feat: add feature 24</div>
+            <div class="commit-meta">
+              <span class="commit-hash">d841eb5</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">📦 CI/CD</span>ci: update pipeline 23</div>
+            <div class="commit-meta">
+              <span class="commit-hash">7315eb9</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#9a6700"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#9a670020;color:#9a6700">⚡ Performance</span>perf: optimize 22</div>
+            <div class="commit-meta">
+              <span class="commit-hash">51c4333</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">🔧 Chore</span>chore: housekeeping 21</div>
+            <div class="commit-meta">
+              <span class="commit-hash">9653200</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-04</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#1a7f37"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#1a7f3720;color:#1a7f37">⚗️ Test</span>test: add test 20</div>
+            <div class="commit-meta">
+              <span class="commit-hash">4c4b81f</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#8250df"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#8250df20;color:#8250df">🔄 Refactor</span>refactor: clean up 19</div>
+            <div class="commit-meta">
+              <span class="commit-hash">be42bf9</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#0969da"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#0969da20;color:#0969da">📝 Documentation</span>docs: update docs 18</div>
+            <div class="commit-meta">
+              <span class="commit-hash">2a1e7b4</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#cf222e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#cf222e20;color:#cf222e">🐛 Bug Fix</span>fix: fix bug 17</div>
+            <div class="commit-meta">
+              <span class="commit-hash">73bdab3</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#2da44e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#2da44e20;color:#2da44e">💡 Feature</span>feat: add feature 16</div>
+            <div class="commit-meta">
+              <span class="commit-hash">ee25356</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-03</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">📦 CI/CD</span>ci: update pipeline 15</div>
+            <div class="commit-meta">
+              <span class="commit-hash">2a59080</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#9a6700"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#9a670020;color:#9a6700">⚡ Performance</span>perf: optimize 14</div>
+            <div class="commit-meta">
+              <span class="commit-hash">ab5d39f</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">🔧 Chore</span>chore: housekeeping 13</div>
+            <div class="commit-meta">
+              <span class="commit-hash">acc195b</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#1a7f37"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#1a7f3720;color:#1a7f37">⚗️ Test</span>test: add test 12</div>
+            <div class="commit-meta">
+              <span class="commit-hash">2e811dc</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#8250df"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#8250df20;color:#8250df">🔄 Refactor</span>refactor: clean up 11</div>
+            <div class="commit-meta">
+              <span class="commit-hash">62ca376</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-02</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#0969da"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#0969da20;color:#0969da">📝 Documentation</span>docs: update docs 10</div>
+            <div class="commit-meta">
+              <span class="commit-hash">c16a41b</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#cf222e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#cf222e20;color:#cf222e">🐛 Bug Fix</span>fix: fix bug 9</div>
+            <div class="commit-meta">
+              <span class="commit-hash">5398926</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#2da44e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#2da44e20;color:#2da44e">💡 Feature</span>feat: add feature 8</div>
+            <div class="commit-meta">
+              <span class="commit-hash">ac18336</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">📦 CI/CD</span>ci: update pipeline 7</div>
+            <div class="commit-meta">
+              <span class="commit-hash">c934301</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#9a6700"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#9a670020;color:#9a6700">⚡ Performance</span>perf: optimize 6</div>
+            <div class="commit-meta">
+              <span class="commit-hash">28469bc</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="day-group">
+      <div class="day-header">
+        <span class="day-date">2026-06-01</span>
+        <span class="day-count">5 commits</span>
+      </div>
+      
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#656d76"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#656d7620;color:#656d76">🔧 Chore</span>chore: housekeeping 5</div>
+            <div class="commit-meta">
+              <span class="commit-hash">a000ab0</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#1a7f37"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#1a7f3720;color:#1a7f37">⚗️ Test</span>test: add test 4</div>
+            <div class="commit-meta">
+              <span class="commit-hash">68c151b</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#8250df"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#8250df20;color:#8250df">🔄 Refactor</span>refactor: clean up 3</div>
+            <div class="commit-meta">
+              <span class="commit-hash">6aa0603</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#0969da"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#0969da20;color:#0969da">📝 Documentation</span>docs: update docs 2</div>
+            <div class="commit-meta">
+              <span class="commit-hash">c4311f1</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+        <div class="commit-item">
+          <div class="commit-dot" style="background:#cf222e"></div>
+          <div class="commit-body">
+            <div class="commit-msg"><span class="type-badge" style="background:#cf222e20;color:#cf222e">🐛 Bug Fix</span>fix: fix bug 1</div>
+            <div class="commit-meta">
+              <span class="commit-hash">7c1ba17</span>
+              <span class="author">Tester</span>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

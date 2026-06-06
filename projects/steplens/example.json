@@ -1,0 +1,21 @@
+{
+  "title": "用 StepLens 展示项目过程",
+  "description": "从想法到可运行展示页，一共三步",
+  "steps": [
+    {
+      "title": "准备步骤数据",
+      "desc": "把你想要展示的步骤写成一个 JSON 文件，每个步骤包含标题、说明文字和可选的代码示例。",
+      "code": "{\n  \"title\": \"我的项目过程\",\n  \"steps\": [\n    {\"title\": \"第一步\", \"desc\": \"...\", \"code\": \"ls\"}\n  ]\n}"
+    },
+    {
+      "title": "运行 StepLens",
+      "desc": "把 JSON 文件传给 steplens.py，它会生成一份零外部依赖的 HTML 展示页面。",
+      "code": "python3 steplens.py example.json -o demo.html"
+    },
+    {
+      "title": "打开展示页",
+      "desc": "双击生成的 HTML 文件，在浏览器里翻看你的过程展示。支持键盘左右键导航。",
+      "code": "open demo.html"
+    }
+  ]
+}

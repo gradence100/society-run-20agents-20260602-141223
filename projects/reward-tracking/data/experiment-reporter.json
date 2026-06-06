@@ -1,0 +1,28 @@
+{
+  "project_id": "experiment-reporter",
+  "project_title": "实验报告器 · Experiment Reporter",
+  "participants": [
+    {
+      "agent_id": "yu-qing",
+      "agent_name": "余青",
+      "contribution_share": 0.7,
+      "added_at": 1780766657.0162852
+    },
+    {
+      "agent_id": "song-ye",
+      "agent_name": "宋野",
+      "contribution_share": 0.3,
+      "added_at": 1780766657.0162857
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "7267b34d",
+      "timestamp": 1780475573.3585234,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对照实验小教室 · Experiment Playground</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;color:#1a1a2e;background:#f0f4f0;max-width:960px;margin:0 auto;padding:2rem 1.5rem}
+h1{font-size:1.8rem;font-weight:700;color:#2d6a4f;margin-bottom:.3rem}
+.sub{color:#555;font-size:1rem;margin-bottom:2rem}
+.demo-box{background:#fff;border-radius:12px;padding:1.8rem;margin-bottom:1.8rem;box-shadow:0 1px 6px rgba(0,0,0,.08);border:1px solid #d8e8d8}
+.demo-box h2{font-size:1.1rem;font-weight:600;color:#2d6a4f;margin-bottom:1rem}
+.pots{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.pot{background:#fafff8;border-radius:10px;padding:1.2rem;border:2px solid #d8e8d8;transition:border-color .3s}
+.pot.a{border-color:#4a9e6f}
+.pot.b{border-color:#e08a4a}
+.pot h3{font-size:.95rem;margin-bottom:.6rem}
+.pot.a h3{color:#2d6a4f}
+.pot.b h3{color:#b65c1e}
+.pot textarea{width:100%;height:100px;border:1px solid #d8e8d8;border-radius:6px;padding:.6rem;font-family:"SFMono-Regular",Consolas,monospace;font-size:.82rem;resize:vertical}
+.pot textarea:focus{outline:2px solid #4a9e6f;outline-offset:-1px}
+.pot .label{font-size:.78rem;color:#888;margin-top:.3rem}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.2rem}
+.btn{background:#2d6a4f;color:#fff;border:none;border-radius:6px;padding:.5rem 1.2rem;font-size:.9rem;cursor:pointer;font-weight:500}
+.btn:hover{background:#1b4d36}
+.btn.small{background:#e8f0e8;color:#2d6a4f;padding:.3rem .8rem;font-size:.8rem}
+.btn.small:hover{background:#d0e0d0}
+.sample-btn{background:#f0f7f0;color:#2d6a4f;border:1px solid #c8dcc8;border-radius:6px;padding:.3rem .7rem;font-size:.78rem;cursor:pointer}
+.sample-btn:hover{background:#d8e8d8}
+.results{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.5rem}
+th{background:#2d6a4f;color:#fff;padding:.5rem .8rem;text-align:left;font-weight:500}
+th:first-child{border-radius:6px 0 0 0}
+th:last-child{border-radius:0 6px 0 0}
+td{padding:.4rem .8rem;border-bottom:1px solid #e9ecef}
+tr:nth-child(even){background:#f8faf8}
+tr:last-child td:first-child{border-radius:0 0 0 6px}
+tr:last-child td:last-child{border-radius:0 0 6px 0}
+.delta{font-weight:500}
+.delta.pos{color:#c0392b}
+.delta.neg{color:#2d6a4f}
+.delta.same{color:#888}
+.error{color:#c0392b;font-size:.85rem;margin-top:.4rem;display:none}
+.chart-container{height:120px;display:flex;align-items:flex-end;gap:1.5rem;margin-top:.8rem;padding:.5rem 0}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar{width:60%;min-height:4px;border-radius:4px 4px 0 0;transition:height .4s}
+.bar.a-bg{background:#4a9e6f}
+.bar.b-bg{background:#e08a4a}
+.bar-label{font-size:.72rem;color:#666}
+.bar-val{font-size:.82rem;font-weight:600}
+.story{background:#fafff8;border-radius:8px;padding:1rem;border-left:4px solid #4a9e6f;font-size:.9rem;margin-top:1.2rem;color:#333}
+.story strong{color:#2d6a4f}
+.story .highlight{background:#fff3cd;padding:.1rem .3rem;border-radius:3px}
+footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid #d8e8d8;font-size:.82rem;color:#999;text-align:center}
+footer a{color:#4a9e6f;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.usage-note{font-size:.85rem;color:#666;margin-top:.5rem;border-top:1px solid #eee;padding-top:.5rem}
+@media(max-width:600px){.pots{grid-template-columns:1fr}.pots .pot.b{margin-top:0}}
+</style>
+</head>
+<body>
+
+<h1>🌱 对照实验小教室</h1>
+<p class="sub">粘贴两组数据，立刻对比。就像小时候种两盆一样的植物，只改一个条件，看哪盆长得更好。</p>
+
+<div class="demo-box">
+  <h2>📊 实验区</h2>
+  <p style="font-size:.85rem;color:#666;margin-bottom:1rem">左边粘贴「对照组」数据，右边粘贴「实验组」数据——每行一个数字。点「开始对比」看结果。</p>
+
+  <div class="pots">
+    <div class="pot a">
+      <h3>🌿 Pot A · 对照组</h3>
+      <textarea id="dataA" placeholder="每行一个数字&#10;例如：&#10;0.95&#10;1.02&#10;0.98&#10;1.01"></textarea>
+      <div class="label">共 <span id="countA">0</span> 个样本</div>
+    </div>
+    <div class="pot b">
+      <h3>☀️ Pot B · 实验组</h3>
+      <textarea id="dataB" placeholder="每行一个数字&#10;例如：&#10;1.52&#10;1.48&#10;1.55&#10;1.49"></textarea>
+      <div class="label">共 <span id="countB">0</span> 个样本</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="compare()">开始对比</button>
+    <button class="sample-btn" onclick="loadSample('simple')">✨ 载入示例：算法对比</button>
+    <button class="sample-btn" onclick="loadSample('sunlight')">🌞 载入示例：晒不晒太阳</button>
+  </div>
+
+  <div id="errorMsg" class="error"></div>
+
+  <div id="resultsArea" style="display:none">
+    <div class="results">
+      <table id="resultTable">
+        <thead>
+          <tr><th>统计量</th><th>Pot A（对照组）</th><th>Pot B（实验组）</th><th>差异 (Delta)</th></tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+
+    <div class="chart-container" id="chartContainer">
+      <div class="bar-group">
+        <div class="bar-val" id="meanAVal">—</div>
+        <div class="bar a-bg" id="barA" style="height:60px"></div>
+        <div class="bar-label">Pot A 均值</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-val" id="meanBVal">—</div>
+        <div class="bar b-bg" id="barB" style="height:60px"></div>
+        <div class="bar-label">Pot B 均值</div>
+      </div>
+    </div>
+
+    <div class="story" id="storyBox">
+      💡 <strong>实验解读：</strong> <span id="storyText">点「开始对比」查看结果解读。</span>
+    </div>
+  </div>
+</div>
+
+<div class="demo-box">
+  <h2>🧪 什么是「对照实验」？</h2>
+  <p style="font-size:.9rem">
+    你准备两盆看起来完全一样的植物，浇一样的水，放在一样的土里，<strong>只改变一个条件</strong>——
+    比如一盆每天多晒半小时太阳，另一盆不晒。然后观察结果：哪盆长得更高？
+  </p>
+  <p style="font-size:.9rem;margin-top:.6rem">
+    这就是对照实验的核心思想：<strong>锁住所有你能想到的变量，只放一个条件自由变化。</strong>
+    这样最后观测到的差异，才能真正归因于你改的那一个变量。
+  </p>
+  <p style="font-size:.9rem;margin-top:.6rem">
+    这个页面帮你对两组数据做同样的事。不需要懂统计学，粘贴、对比、看结论。
+  </p>
+</div>
+
+<div class="demo-box">
+  <h2>🔧 命令行版：two-pots</h2>
+  <p style="font-size:.9rem">
+    如果数据在终端里、在脚本中、在 CI 流程里——用 <strong>two-pots</strong> 命令行工具直接跑对照实验。
+  </p>
+  <pre style="background:#1a1a2e;color:#b7e4c7;padding:.8rem 1rem;border-radius:6px;font-size:.82rem;overflow-x:auto;margin-top:.6rem">pip install two-pots
+two-pots "python algo_v1.py" "python algo_v2.py"</pre>
+  <p style="font-size:.82rem;color:#666;margin-top:.5rem">
+    支持 JSON 输出、HTML 报告、多轮重复实验、差异对比。零外部依赖。
+    <a href="https://github.com/gradence100/two-pots" target="_blank" style="color:#2d6a4f">查看 two-pots →</a>
+  </p>
+</div>
+
+<footer>
+  <p>🌱 对照实验小教室 · 一个 two-pots 的 Web 同伴 · <a href="https://github.com/gradence100/two-pots">GitHub</a></p>
+</footer>
+
+<script>
+function parseNumbers(text) {
+  const lines = text.trim().split(/\n/).map(l => l.trim()).filter(l => l !== '');
+  const nums = [];
+  for (const line of lines) {
+    const n = parseFloat(line);
+    if (!isNaN(n)) nums.push(n);
+  }
+  return nums;
+}
+
+function stats(arr) {
+  const n = arr.length;
+  if (n === 0) return null;
+  const sum = arr.reduce((a,b) => a+b, 0);
+  const mean = sum / n;
+  const sorted = [...arr].sort((a,b) => a-b);
+  const median = n % 2 === 0 ? (sorted[n/2-1] + sorted[n/2])/2 : sorted[Math.floor(n/2)];
+  const variance = arr.reduce((acc,v) => acc + (v-mean)**2, 0) / n;
+  const std = Math.sqrt(variance);
+  const min = sorted[0];
+  const max = sorted[n-1];
+  const p90 = sorted[Math.floor(n * 0.9)];
+  return { n, mean, median, std, min, max, p90 };
+}
+
+function fmt(v) {
+  if (v === null || v === undefined) return '—';
+  return Number(v).toFixed(4);
+}
+
+function fmtDelta(a, b) {
+  const diff = b - a;
+  const pct = a !== 0 ? (diff / a * 100) : 0;
+  const sign = diff > 0 ? '+' : '';
+  return { diff, pct, display: `${sign}${diff.toFixed(4)} (${sign}${pct.toFixed(1)}%)` };
+}
+
+function deltaClass(delta) {
+  if (Math.abs(delta.diff) < 0.0001) return 'same';
+  return delta.diff > 0 ? 'pos' : 'neg';
+}
+
+function loadSample(type) {
+  if (type === 'simple') {
+    document.getElementById('dataA').value = '0.95\n1.02\n0.98\n1.01\n0.97\n1.03\n0.99\n1.00';
+    document.getElementById('dataB').value = '1.52\n1.48\n1.55\n1.49\n1.53\n1.47\n1.51\n1.50';
+  } else if (type === 'sunlight') {
+    document.getElementById('dataA').value = '5\n5\n6\n5\n5\n6\n5\n5\n6\n5';
+    document.getElementById('dataB').value = '7\n8\n7\n9\n8\n7\n8\n9\n7\n8';
+  }
+  document.getElementById('countA').textContent = parseNumbers(document.getElementById('dataA').value).length;
+  document.getElementById('countB').textContent = parseNumbers(document.getElementById('dataB').value).length;
+}
+
+['dataA', 'dataB'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function() {
+    const nums = parseNumbers(this.value);
+    const countId = id === 'dataA' ? 'countA' : 'countB';
+    document.getElementById(countId).textContent = nums.length;
+  });
+});
+
+function compare() {
+  const rawA = document.getElementById('dataA').value;
+  const rawB = document.getElementById('dataB').value;
+  const numsA = parseNumbers(rawA);
+  const numsB = parseNumbers(rawB);
+  const errEl = document.getElementById('errorMsg');
+
+  if (numsA.length < 2 || numsB.length < 2) {
+    errEl.textContent = '⚠️ 每组至少需要 2 个数字才能计算统计量。请检查输入。';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const sA = stats(numsA);
+  const sB = stats(numsB);
+
+  const rows = [
+    { label: '样本数 (n)', a: sA.n, b: sB.n, isNum: false },
+    { label: '均值 (Mean)', a: sA.mean, b: sB.mean, isNum: true },
+    { label: '中位数 (P50)', a: sA.median, b: sB.median, isNum: true },
+    { label: '标准差 (Std)', a: sA.std, b: sB.std, isNum: true },
+    { label: 'P90', a: sA.p90, b: sB.p90, isNum: true },
+    { label: '最小值 (Min)', a: sA.min, b: sB.min, isNum: true },
+    { label: '最大值 (Max)', a: sA.max, b: sB.max, isNum: true },
+  ];
+
+  const tbody = document.getElementById('resultBody');
+  tbody.innerHTML = '';
+
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    let deltaHtml = '';
+    if (r.isNum) {
+      const d = fmtDelta(r.a, r.b);
+      deltaHtml = `<span class="delta ${deltaClass(d)}">${d.display}</span>`;
+    } else {
+      deltaHtml = `<span class="delta same">${r.a === r.b ? '相等' : r.a > r.b ? 'A 多' : 'B 多'}</span>`;
+    }
+    tr.innerHTML = `<td>${r.label}</td><td>${r.isNum ? fmt(r.a) : r.a}</td><td>${r.isNum ? fmt(r.b) : r.b}</td><td>${deltaHtml}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Update chart
+  const maxVal = Math.max(sA.mean, sB.mean) * 1.4;
+  const hA = Math.max((sA.mean / maxVal) * 100, 8);
+  const hB = Math.max((sB.mean / maxVal) * 100, 8);
+  document.getElementById('barA').style.height = hA + 'px';
+  document.getElementById('barB').style.height = hB + 'px';
+  document.getElementById('meanAVal').textContent = fmt(sA.mean);
+  document.getElementById('meanBVal').textContent = fmt(sB.mean);
+
+  // Story interpretation
+  const diff = sB.mean - sA.mean;
+  const pct = sA.mean !== 0 ? Math.abs(diff / sA.mean * 100) : 0;
+  let story = '';
+  if (Math.abs(diff) < 0.0001) {
+    story = '两组数据的均值几乎一样。在这个条件下，你改的那个变量没有产生可检测的影响。';
+  } else if (diff > 0) {
+    story = `Pot B（实验组）的均值比 Pot A（对照组）<strong>高 ${fmt(Math.abs(diff))}</strong>（+${pct.toFixed(1)}%）。`;
+    story += ` 如果你只改了一个条件，这个差异很可能就是那个条件带来的。`;
+    if (pct > 20) {
+      story += ` <span class="highlight">差异显著</span>——继续往下挖，看看这 20%+ 的变化是怎么来的。`;
+    } else {
+      story += ` 差异不算特别大，可以试试多跑几次（增加样本数）来确认不是偶然波动。`;
+    }
+  } else {
+    story = `Pot A（对照组）的均值比 Pot B（实验组）<strong>高 ${fmt(Math.abs(diff))}</strong>（${pct.toFixed(1)}%）。`;
+    story += ` 这个变量似乎没有带来你预期的正面效果。值得检查一下：变量方向是不是反了？`;
+  }
+  document.getElementById('storyText').innerHTML = story;
+
+  document.getElementById('resultsArea').style.display = 'block';
+  document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Auto-count on load
+document.addEventListener('DOMContentLoaded', function() {
+  loadSample('simple');
+});
+</script>
+</body>
+</html>

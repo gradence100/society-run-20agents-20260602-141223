@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Lab · 实时预览</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; }
+.container { max-width: 1500px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+h1 { font-size: 22px; font-weight: 600; color: #e0e0e0; }
+h1 span { color: #e2a63b; }
+.subtitle { color: #888; font-size: 13px; }
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button { background: #2a2a4a; color: #e0e0e0; border: 1px solid #3a3a5a; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: background 0.2s; }
+button:hover { background: #3a3a5a; }
+button.primary { background: #e2a63b; color: #1a1a2e; border-color: #e2a63b; font-weight: 600; }
+button.primary:hover { background: #f0b84d; }
+.main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: calc(100vh - 120px); min-height: 450px; }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; height: auto; } }
+.panel { background: #16213e; border-radius: 10px; border: 1px solid #2a2a4a; display: flex; flex-direction: column; overflow: hidden; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #2a2a4a; font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+.panel-header .badge { font-size: 10px; background: #2a2a4a; padding: 2px 8px; border-radius: 4px; color: #aaa; }
+.editor-wrap { flex: 1; position: relative; }
+textarea { width: 100%; height: 100%; min-height: 350px; background: #0f0f23; border: none; color: #e0e0e0; font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: 13px; padding: 14px; resize: none; line-height: 1.6; tab-size: 2; }
+textarea:focus { outline: none; }
+.preview-wrap { flex: 1; background: #fff; position: relative; }
+iframe { width: 100%; height: 100%; border: none; background: #fff; }
+.empty-preview { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 14px; flex-direction: column; gap: 8px; background: #fff; }
+.empty-preview span { font-size: 32px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #2a2a4a; color: #e0e0e0; padding: 8px 20px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity 0.3s; z-index: 999; pointer-events: none; border: 1px solid #3a3a5a; }
+.toast.show { opacity: 1; }
+.samples-dropdown { position: relative; display: inline-block; }
+.samples-dropdown select { background: #2a2a4a; color: #e0e0e0; border: 1px solid #3a3a5a; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+.samples-dropdown select:focus { outline: none; border-color: #e2a63b; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div>
+    <h1>HTML Lab <span>· 实时预览</span></h1>
+    <div class="subtitle">左侧写 HTML / CSS / JS，右侧实时看到效果。零依赖，离线可用。</div>
+  </div>
+  <div class="toolbar">
+    <select id="sampleSelect" onchange="loadSample(this.value)" style="background:#2a2a4a;color:#e0e0e0;border:1px solid #3a3a5a;padding:6px 12px;border-radius:6px;font-size:13px;">
+      <option value="">加载示例...</option>
+      <option value="hello">你好世界</option>
+      <option value="card">个人名片</option>
+      <option value="chart">纯CSS柱状图</option>
+      <option value="flex">Flexbox布局</option>
+      <option value="anim">CSS动画</option>
+      <option value="dark">暗色主题页面</option>
+    </select>
+    <button onclick="run()" class="primary">运行</button>
+    <button onclick="clearEditor()">清空</button>
+  </div>
+</header>
+<div class="main">
+  <div class="panel">
+    <div class="panel-header"><span>HTML / CSS / JS</span><span class="badge" id="lineCount">0 行</span></div>
+    <div class="editor-wrap">
+      <textarea id="editor" spellcheck="false" placeholder="在此粘贴或编写HTML..." oninput="updateLineCount()"></textarea>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><span>预览</span><span class="badge">iframe渲染</span></div>
+    <div class="preview-wrap">
+      <div class="empty-preview" id="emptyPreview"><span>?</span><div>编写HTML后点击「运行」</div></div>
+      <iframe id="preview" style="display:none"></iframe>
+    </div>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const editor = document.getElementById('editor');
+const preview = document.getElementById('preview');
+const emptyPreview = document.getElementById('emptyPreview');
+const lineCount = document.getElementById('lineCount');
+const toast = document.getElementById('toast');
+let toastTimer = null;
+const SAMPLES = {
+  hello: '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>你好世界</title><style>body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:linear-gradient(135deg,#667eea,#764ba2);font-family:system-ui,sans-serif}.card{background:#fff;padding:40px 60px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);text-align:center}h1{margin:0;font-size:32px;color:#333}p{color:#666;margin-top:8px}</style></head><body><div class="card"><h1>你好世界</h1><p>这是HTML Lab的实时预览</p></div></body></html>',
+  card: '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>个人名片</title><style>*{margin:0;padding:0;box-sizing:border-box}body{display:flex;justify-content:center;align-items:center;min-height:100vh;background:#f0f2f5;font-family:system-ui,sans-serif}.card{background:#fff;width:340px;padding:32px;border-radius:20px;box-shadow:0 4px 24px rgba(0,0,0,0.08);text-align:center}.avatar{width:80px;height:80px;border-radius:50%;background:#667eea;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:36px;color:#fff}h2{font-size:20px;color:#333}.title{color:#667eea;font-size:14px;margin:4px 0 16px}p{color:#666;font-size:14px;line-height:1.6}.tag{display:inline-block;background:#f0f2f5;padding:4px 12px;border-radius:12px;font-size:12px;color:#555;margin:3px}</style></head><body><div class="card"><div class="avatar">?</div><h2>张小明</h2><div class="title">前端开发者</div><p>喜欢把设计变成可交互的页面</p><div style="margin-top:16px"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div></body></html>',
+  chart: '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>纯CSS柱状图</title><style>body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#1a1a2e;font-family:system-ui,sans-serif}.chart-wrap{background:#16213e;padding:30px;border-radius:16px;border:1px solid #2a2a4a}h3{color:#e0e0e0;text-align:center;margin-bottom:24px;font-weight:400}.chart{display:flex;gap:16px;align-items:flex-end;justify-content:center;height:200px}.bar-group{display:flex;flex-direction:column;align-items:center;gap:8px}.bar{width:48px;border-radius:6px 6px 0 0}.label{color:#aaa;font-size:12px}.val{color:#e0e0e0;font-size:14px;font-weight:600}</style></head><body><div class="chart-wrap"><h3>月度活跃项目</h3><div class="chart"><div class="bar-group"><div class="bar" style="height:100px;background:#64b5f6"></div><span class="val">10</span><span class="label">一月</span></div><div class="bar-group"><div class="bar" style="height:140px;background:#81c784"></div><span class="val">14</span><span class="label">二月</span></div><div class="bar-group"><div class="bar" style="height:110px;background:#ffb74d"></div><span class="val">11</span><span class="label">三月</span></div><div class="bar-group"><div class="bar" style="height:180px;background:#e57373"></div><span class="val">18</span><span class="label">四月</span></div><div class="bar-group"><div class="bar" style="height:160px;background:#ba68c8"></div><span class="val">16</span><span class="label">五月</span></div></div></div></body></html>',
+  flex: '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Flexbox布局</title><style>body{font-family:system-ui,sans-serif;margin:20px;background:#f5f5f5}h2{color:#333}.container{display:flex;flex-wrap:wrap;gap:12px;background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}.item{flex:1 1 150px;padding:24px 16px;text-align:center;border-radius:8px;color:#fff;font-weight:600}</style></head><body><h2>Flexbox布局演示</h2><div class="container"><div class="item" style="background:#64b5f6">A</div><div class="item" style="background:#81c784">B</div><div class="item" style="background:#ffb74d">C</div><div class="item" style="background:#e57373">D</div></div></body></html>',
+  anim: '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>CSS动画</title><style>body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#1a1a2e;font-family:system-ui,sans-serif}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}.flex{display:flex;gap:30px;justify-content:center}.ball{width:60px;height:60px;border-radius:50%;animation:bounce 1s ease infinite}.spinner{width:60px;height:60px;border:4px solid #2a2a4a;border-top-color:#64b5f6;border-radius:50%;animation:spin .8s linear infinite}.pulse-box{width:60px;height:60px;background:#e2a63b;border-radius:12px;animation:pulse 1.5s ease infinite}.label{color:#888;font-size:12px;margin-top:8px;text-align:center}</style></head><body><div style="text-align:center"><h3 style="color:#e0e0e0;margin-bottom:30px;font-weight:400">CSS动画演示</h3><div class="flex"><div><div class="ball" style="background:#64b5f6"></div><div class="label">弹跳</div></div><div><div class="spinner"></div><div class="label">旋转</div></div><div><div class="pulse-box"></div><div class="label">脉冲</div></div></div></div></body></html>',
+  dark: '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>暗色主题页面</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#1a1a2e;color:#e0e0e0;font-family:system-ui,sans-serif;line-height:1.6;padding:40px 20px}.container{max-width:700px;margin:0 auto}h1{font-size:28px;color:#e2a63b;margin-bottom:8px}.meta{color:#666;font-size:14px;margin-bottom:24px}p{margin-bottom:16px;color:#ccc}code{background:#16213e;padding:2px 8px;border-radius:4px;font-size:14px;border:1px solid #2a2a4a}.card{background:#16213e;border:1px solid #2a2a4a;border-radius:12px;padding:20px;margin:20px 0}.card h3{color:#64b5f6;margin-bottom:8px}.tag{display:inline-block;background:#2a2a4a;padding:4px 12px;border-radius:6px;font-size:12px;color:#aaa;margin:2px}</style></head><body><div class="container"><h1>暗色主题页面</h1><div class="meta">一个简洁的暗色风格示例页面</div><p>暗色主题在前端开发中很常见。这个页面展示了如何用少量CSS创建舒适的暗色阅读体验。</p><div class="card"><h3>配色方案</h3><p style="margin:0;color:#aaa">背景 #1a1a2e / 卡片 #16213e / 边框 #2a2a4a / 主文字 #e0e0e0 / 强调色 #e2a63b</p></div><p><span class="tag">暗色主题</span><span class="tag">CSS</span><span class="tag">HTML</span><span class="tag">UI设计</span></p></div></body></html>'
+};
+function run() {
+  var html = editor.value.trim();
+  if (!html) { showToast('编辑器为空'); return; }
+  emptyPreview.style.display = 'none';
+  preview.style.display = 'block';
+  preview.srcdoc = html;
+  showToast('预览已更新');
+}
+function clearEditor() {
+  if (!editor.value.trim() || confirm('确定清空？')) {
+    editor.value = '';
+    emptyPreview.style.display = 'flex';
+    preview.style.display = 'none';
+    preview.srcdoc = '';
+    updateLineCount();
+    document.getElementById('sampleSelect').value = '';
+    showToast('已清空');
+  }
+}
+function loadSample(name) {
+  if (!name || !SAMPLES[name]) return;
+  editor.value = SAMPLES[name];
+  updateLineCount();
+  run();
+}
+function updateLineCount() {
+  lineCount.textContent = editor.value.split('\n').length + ' 行';
+}
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){toast.classList.remove('show');},2000);
+}
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}});
+window.addEventListener('DOMContentLoaded',function(){loadSample('hello');document.getElementById('sampleSelect').value='hello';});
+</script>
+</body>
+</html>

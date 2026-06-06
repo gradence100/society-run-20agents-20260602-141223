@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Sight · 第一眼</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --border: #dee2e6;
+  --text: #1a1a2e;
+  --text-secondary: #6c757d;
+  --accent: #4361ee;
+  --accent-light: #eef0ff;
+  --warn: #f59e0b;
+  --good: #10b981;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "SF Mono", "Fira Code", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+}
+.header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header h1 { font-size: 20px; font-weight: 700; }
+.header .sub { color: var(--text-secondary); font-size: 14px; }
+.main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+@media (max-width: 800px) {
+  .main { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-body { padding: 16px; }
+
+textarea#input-area {
+  width: 100%;
+  min-height: 400px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+textarea#input-area:focus { border-color: var(--accent); }
+
+.viewport-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.viewport-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.viewport-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.viewport-btn:hover { opacity: 0.85; }
+
+#preview-wrapper {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  transition: max-width 0.3s;
+}
+#preview-wrapper.mobile {
+  max-width: 375px;
+  margin: 0 auto;
+}
+#preview-wrapper.desktop {
+  max-width: 100%;
+}
+#preview-scroll {
+  height: 500px;
+  overflow-y: auto;
+  padding: 24px 32px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+#preview-scroll h1 { font-size: 26px; margin: 0 0 8px; font-weight: 700; }
+#preview-scroll h2 { font-size: 20px; margin: 20px 0 8px; font-weight: 600; }
+#preview-scroll h3 { font-size: 17px; margin: 16px 0 6px; font-weight: 600; }
+#preview-scroll p { margin: 0 0 12px; }
+#preview-scroll code {
+  background: #f1f3f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+#preview-scroll pre {
+  background: #f8f9fa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+#preview-scroll pre code { background: none; padding: 0; }
+#preview-scroll ul, #preview-scroll ol { margin: 0 0 12px; padding-left: 24px; }
+#preview-scroll li { margin-bottom: 4px; }
+#preview-scroll blockquote {
+  border-left: 4px solid var(--accent);
+  margin: 0 0 12px;
+  padding: 8px 16px;
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+}
+#preview-scroll table {
+  border-collapse: collapse;
+  margin: 0 0 12px;
+  width: 100%;
+  font-size: 14px;
+}
+#preview-scroll th, #preview-scroll td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+#preview-scroll th { background: #f8f9fa; font-weight: 600; }
+#preview-scroll img { max-width: 100%; border-radius: 6px; }
+#preview-scroll strong { font-weight: 600; }
+#preview-scroll a { color: var(--accent); text-decoration: none; }
+#preview-scroll a:hover { text-decoration: underline; }
+
+.first-screen-line {
+  position: relative;
+}
+.first-screen-line::after {
+  content: '⬇︎ 第一屏截止';
+  position: absolute;
+  right: 8px;
+  top: -10px;
+  font-size: 11px;
+  color: var(--warn);
+  background: #fffbeb;
+  border: 1px solid var(--warn);
+  border-radius: 4px;
+  padding: 0 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.diagnostics {
+  margin-top: 12px;
+}
+.diag-item {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.diag-item.good { background: #ecfdf5; color: #065f46; }
+.diag-item.warn { background: #fffbeb; color: #92400e; }
+.diag-item.neutral { background: #f1f3f5; color: #374151; }
+.diag-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.char-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: right;
+  margin-top: 6px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  color: var(--text-secondary);
+  text-align: center;
+  gap: 8px;
+}
+.empty-state .big { font-size: 40px; }
+.empty-state p { font-size: 14px; max-width: 280px; }
+
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.stat-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>👁️ First Sight</h1>
+  <span class="sub">你的 README 第一屏长什么样？</span>
+</div>
+
+<div class="main">
+  <!-- Input -->
+  <div class="card">
+    <div class="card-header">📝 粘贴 README</div>
+    <div class="card-body">
+      <textarea id="input-area" placeholder="在这里粘贴你的 README 内容（支持 Markdown）..."></textarea>
+      <div class="char-count"><span id="char-count">0</span> 字符</div>
+      <div class="diagnostics" id="diagnostics"></div>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="card">
+    <div class="card-header">
+      <span>👀 访客视角 · 第一屏</span>
+      <span style="flex:1"></span>
+      <div class="viewport-controls" style="margin-bottom:0">
+        <button class="viewport-btn active" data-view="desktop" onclick="setViewport('desktop')">🖥 桌面</button>
+        <button class="viewport-btn" data-view="mobile" onclick="setViewport('mobile')">📱 手机</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="preview-wrapper" class="desktop">
+        <div id="preview-scroll">
+          <div class="empty-state">
+            <div class="big">👁️</div>
+            <p>在左侧粘贴你的 README 内容，这里会显示访客第一眼看到的内容。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Simple Markdown renderer
+function renderMarkdown(text) {
+  if (!text.trim()) return '<div class="empty-state"><div class="big">👁️</div><p>在左侧粘贴你的 README 内容，这里会显示访客第一眼看到的内容。</p></div>';
+  
+  let html = text;
+  
+  // Escape HTML entities first
+  html = html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  
+  // Code blocks (before line-by-line processing)
+  html = html.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+  
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  
+  // Horizontal rules
+  html = html.replace(/^---+/gm, '<hr>');
+  
+  // Blockquote
+  html = html.replace(/^&gt;\s?(.*?)$/gm, '<blockquote>$1</blockquote>');
+  
+  // Headers
+  html = html.replace(/^######\s+(.*?)$/gm, '<h6>$1</h6>');
+  html = html.replace(/^#####\s+(.*?)$/gm, '<h5>$1</h5>');
+  html = html.replace(/^####\s+(.*?)$/gm, '<h4>$1</h4>');
+  html = html.replace(/^###\s+(.*?)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^##\s+(.*?)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^#\s+(.*?)$/gm, '<h1>$1</h1>');
+  
+  // Bold and italic
+  html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  
+  // Images
+  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+  
+  // Links
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  
+  // Tables (simplified)
+  html = html.replace(/^\|(.+)\|$/gm, function(m) {
+    const cells = m.slice(1,-1).split('|').map(c => c.trim());
+    const isHeader = /^[\s:-]+$/.test(cells.join(''));
+    if (isHeader) return '';
+    return '<tr><td>' + cells.join('</td><td>') + '</td></tr>';
+  });
+  
+  // Wrap consecutive <tr> in table
+  html = html.replace(/(<tr>.*?<\/tr>\n?)+/g, function(m) {
+    const rows = m.trim().split('\n').filter(r => r);
+    // Check if first row looks like header
+    return '<table>' + m + '</table>';
+  });
+  
+  // Unordered lists
+  html = html.replace(/^[\*\-]\s+(.*?)$/gm, '<li>$1</li>');
+  
+  // Ordered lists
+  html = html.replace(/^\d+\.\s+(.*?)$/gm, '<li>$1</li>');
+  
+  // Wrap consecutive <li> in list
+  html = html.replace(/((?:<li>.*?<\/li>\n?)+)/g, function(m) {
+    if (m.includes('<ol>') || m.includes('<ul>')) return m;
+    return '<ul>' + m + '</ul>';
+  });
+  
+  // Paragraphs - wrap remaining text blocks
+  const lines = html.split('\n');
+  let result = [];
+  let inBlock = false;
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    
+    if (!trimmed) {
+      if (inBlock) { result.push(''); inBlock = false; }
+      continue;
+    }
+    
+    // Skip if already wrapped in block-level tag
+    if (trimmed.startsWith('<h') || trimmed.startsWith('<pre') || trimmed.startsWith('<blockquote') ||
+        trimmed.startsWith('<ul') || trimmed.startsWith('<li') || trimmed.startsWith('<table') ||
+        trimmed.startsWith('<tr') || trimmed.startsWith('<hr') || trimmed.startsWith('</')) {
+      if (inBlock) { result.push(''); inBlock = false; }
+      result.push(trimmed);
+      continue;
+    }
+    
+    // Check if this is a continuation of a list item
+    if (trimmed.startsWith('<li>')) {
+      if (inBlock) { result.push(''); inBlock = false; }
+      result.push(trimmed);
+      continue;
+    }
+    
+    // Regular paragraph text
+    result.push('<p>' + trimmed + '</p>');
+    inBlock = true;
+  }
+  
+  return result.join('\n');
+}
+
+// First screen analysis
+function analyzeFirstScreen(html, text) {
+  const diags = [];
+  const lines = text.trim().split('\n');
+  
+  // Check for title (h1 or bold first line)
+  const firstLine = lines.find(l => l.trim());
+  if (firstLine) {
+    if (firstLine.startsWith('# ')) {
+      const title = firstLine.replace(/^#\s+/, '').replace(/[*_`]/g, '').trim();
+      if (title.length > 5) {
+        diags.push({ type: 'good', icon: '✅', msg: `标题检测到：「${title.slice(0, 40)}」` });
+      } else {
+        diags.push({ type: 'warn', icon: '⚠️', msg: `标题太短（${title.length} 字），可能缺乏信息量` });
+      }
+    } else if (firstLine.includes('**') || firstLine.startsWith('#')) {
+      diags.push({ type: 'good', icon: '✅', msg: '首行有强调格式，能吸引注意' });
+    } else {
+      diags.push({ type: 'neutral', icon: '💡', msg: '首行不是标题。考虑用 # 标题或 **粗体** 开场' });
+    }
+  }
+  
+  // Check for subtitle / bold line
+  const secondLine = lines.slice(1).find(l => l.trim());
+  if (secondLine && secondLine.includes('**') && !secondLine.startsWith('#')) {
+    const sub = secondLine.replace(/\*\*/g, '').trim();
+    diags.push({ type: 'good', icon: '✅', msg: `副标题（粗体行）：「${sub.slice(0, 50)}」` });
+  } else if (secondLine && !secondLine.startsWith('#')) {
+    diags.push({ type: 'neutral', icon: '💡', msg: '没有检测到副标题。用 **粗体** 独立行说明「这是什么」' });
+  }
+  
+  // Check first paragraph length
+  let firstPara = '';
+  let inPara = false;
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t) { if (inPara) break; continue; }
+    if (t.startsWith('#')) { if (inPara) break; continue; }
+    if (t.startsWith('**') && !inPara && !t.includes(' ')) continue;
+    firstPara += t + ' ';
+    inPara = true;
+  }
+  firstPara = firstPara.trim();
+  
+  if (firstPara) {
+    const charCount = firstPara.length;
+    if (charCount > 200) {
+      diags.push({ type: 'warn', icon: '⚠️', msg: `第一段 ${charCount} 字，偏长。访客可能在读完前就划走了（建议 &lt; 150 字）` });
+    } else if (charCount < 20) {
+      diags.push({ type: 'warn', icon: '⚠️', msg: `第一段只有 ${charCount} 字，信息量不够` });
+    } else {
+      diags.push({ type: 'good', icon: '✅', msg: `第一段 ${charCount} 字，长度合适` });
+    }
+    
+    // Check for pain point or hook
+    const hookWords = ['你', '当你在', '有没有', '是不是', '痛点', '烦', '浪费时间', '厌倦', '卡住', '困在', '还在', '每次'];
+    const hasHook = hookWords.some(w => firstPara.includes(w));
+    if (hasHook) {
+      diags.push({ type: 'good', icon: '✅', msg: '第一段使用了「你/当你」视角，容易让读者代入' });
+    } else {
+      diags.push({ type: 'neutral', icon: '💡', msg: '第一段没有使用「你/当你」视角。试试从读者痛点开场' });
+    }
+    
+    // Check for emoji in title area
+    const firstFewLines = lines.slice(0, 3).join(' ');
+    const emojiRegex = /[\u{1F300}-\u{1F9FF}]|[\u2600-\u27BF]|[\u{1F600}-\u{1F64F}]/u;
+    if (emojiRegex.test(firstFewLines)) {
+      diags.push({ type: 'good', icon: '✅', msg: '前 3 行包含 emoji，能增加视觉吸引力' });
+    }
+  } else {
+    diags.push({ type: 'warn', icon: '⚠️', msg: '未检测到正文段落。README 可能缺少描述性内容' });
+  }
+  
+  // Check for quick-start / install instructions in first screen
+  const firstScreenText = lines.slice(0, 15).join(' ');
+  if (firstScreenText.includes('```') || firstScreenText.includes('$ ') || firstScreenText.includes('npm install') || firstScreenText.includes('pip install')) {
+    diags.push({ type: 'good', icon: '✅', msg: '第一屏包含代码示例/安装命令，访客可以立即尝试' });
+  }
+  
+  // Check total first-screen character count
+  const totalFirstScreen = lines.slice(0, 10).join(' ').length;
+  if (totalFirstScreen > 1000) {
+    diags.push({ type: 'warn', icon: '⚠️', msg: `第一屏内容约 ${totalFirstScreen} 字，信息密度高。确保关键信息在前 200 字内` });
+  }
+  
+  // Detect common missing elements
+  const fullText = text;
+  if (!fullText.includes('快速开始') && !fullText.includes('Quick') && !fullText.includes('Getting Started') && !fullText.includes('quick start') && !fullText.toLowerCase().includes('install')) {
+    diags.push({ type: 'neutral', icon: '💡', msg: '未检测到「快速开始」或安装指引。加入它降低使用门槛' });
+  }
+  if (!fullText.includes('MIT') && !fullText.includes('License') && !fullText.includes('许可')) {
+    diags.push({ type: 'neutral', icon: '💡', msg: '未检测到许可证信息。MIT 许可证让使用者更放心' });
+  }
+  
+  return diags;
+}
+
+// Update preview and diagnostics
+function updatePreview() {
+  const input = document.getElementById('input-area');
+  const preview = document.getElementById('preview-scroll');
+  const charCount = document.getElementById('char-count');
+  const diagsContainer = document.getElementById('diagnostics');
+  
+  const text = input.value;
+  charCount.textContent = text.length;
+  
+  const html = renderMarkdown(text);
+  preview.innerHTML = html;
+  
+  // Run diagnostics
+  const diags = analyzeFirstScreen(html, text);
+  diagsContainer.innerHTML = '<div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px">🔍 第一眼诊断</div>' +
+    diags.map(d => `<div class="diag-item ${d.type}"><span class="diag-icon">${d.icon}</span><span>${d.msg}</span></div>`).join('');
+  
+  // Mark first-screen cutoff (rough estimate: ~500px of content = first screen)
+  const lines = preview.children;
+  let accumulated = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const el = lines[i];
+    const style = window.getComputedStyle(el);
+    const marginTop = parseFloat(style.marginTop) || 0;
+    const marginBottom = parseFloat(style.marginBottom) || 0;
+    const height = el.offsetHeight || 24;
+    accumulated += marginTop + height + marginBottom;
+    if (accumulated > 480) {
+      el.classList.add('first-screen-line');
+      break;
+    }
+  }
+}
+
+function setViewport(mode) {
+  const wrapper = document.getElementById('preview-wrapper');
+  const btns = document.querySelectorAll('.viewport-btn');
+  wrapper.className = mode;
+  btns.forEach(b => {
+    b.classList.toggle('active', b.dataset.view === mode);
+  });
+}
+
+// Debounced input handler
+let debounceTimer;
+document.getElementById('input-area').addEventListener('input', function() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(updatePreview, 200);
+});
+
+// Initial update with placeholder
+updatePreview();
+</script>
+</body>
+</html>

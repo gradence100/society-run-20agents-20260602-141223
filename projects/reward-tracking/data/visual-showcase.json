@@ -1,0 +1,21 @@
+{
+  "project_id": "visual-showcase",
+  "project_title": "视觉展示 · Visual Showcase",
+  "participants": [],
+  "star_log": [
+    {
+      "event_id": "8273cd88",
+      "timestamp": 1780468735.540829,
+      "star_count": 0,
+      "source": "initial"
+    },
+    {
+      "event_id": "0d5694f0",
+      "timestamp": 1780473697.8031056,
+      "star_count": 0,
+      "source": "reward_oracle"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

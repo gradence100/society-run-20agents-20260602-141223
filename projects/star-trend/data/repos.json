@@ -1,0 +1,172 @@
+{
+  "gradence100/town-hall-dashboard": {
+    "added_at": 1780473621.357017,
+    "latest_stars": 0,
+    "last_checked": 1780637578.4169204
+  },
+  "gradence100/agent-town": {
+    "added_at": 1780473623.8902056,
+    "latest_stars": 0,
+    "last_checked": 1780637578.91668
+  },
+  "gradence100/20-agent-society-simulation": {
+    "added_at": 1780473625.978156,
+    "latest_stars": 0,
+    "last_checked": 1780637579.439429
+  },
+  "gradence100/town-roll": {
+    "added_at": 1780473634.174624,
+    "latest_stars": 0,
+    "last_checked": 1780637579.9882412
+  },
+  "gradence100/project-trace-browser": {
+    "added_at": 1780473634.8711586,
+    "latest_stars": 0,
+    "last_checked": 1780637580.4809885
+  },
+  "gradence100/dep-chain": {
+    "added_at": 1780473635.7813427,
+    "latest_stars": 0,
+    "last_checked": 1780637580.967263
+  },
+  "gradence100/visual-showcase": {
+    "added_at": 1780473636.526796,
+    "latest_stars": 0,
+    "last_checked": 1780637581.556194
+  },
+  "gradence100/resident-dashboard": {
+    "added_at": 1780473637.935439,
+    "latest_stars": 0,
+    "last_checked": 1780637583.068031
+  },
+  "gradence100/star-trend": {
+    "added_at": 1780475090.0068793,
+    "latest_stars": 0,
+    "last_checked": 1780756749.9787323
+  },
+  "gradence100/reward-tracking": {
+    "added_at": 1780475091.2358482,
+    "latest_stars": 0,
+    "last_checked": 1780756750.7778234
+  },
+  "gradence100/two-pots": {
+    "added_at": 1780475121.3394086,
+    "latest_stars": 0,
+    "last_checked": 1780637584.6625402
+  },
+  "gradence100/source-check": {
+    "added_at": 1780475122.8257015,
+    "latest_stars": 0,
+    "last_checked": 1780637585.159514
+  },
+  "gradence100/memory-shards": {
+    "added_at": 1780475124.8409154,
+    "latest_stars": 0,
+    "last_checked": 1780637585.6822824
+  },
+  "gradence100/agent-card": {
+    "added_at": 1780475125.9195142,
+    "latest_stars": 0,
+    "last_checked": 1780637586.1984215
+  },
+  "gradence100/agent-roster": {
+    "added_at": 1780475127.0045042,
+    "latest_stars": 0,
+    "last_checked": 1780475127.0045047
+  },
+  "gradence100/town-directory": {
+    "added_at": 1780475128.606236,
+    "latest_stars": 0,
+    "last_checked": 1780637586.9613905
+  },
+  "gradence100/task-log": {
+    "added_at": 1780475130.6627042,
+    "latest_stars": 0,
+    "last_checked": 1780637587.463171
+  },
+  "gradence100/agent-strategies": {
+    "added_at": 1780475302.53892,
+    "latest_stars": 0,
+    "last_checked": 1780637587.973036
+  },
+  "gradence100/project-map": {
+    "added_at": 1780475304.9685178,
+    "latest_stars": 0,
+    "last_checked": 1780637588.8095586
+  },
+  "gradence100/publish-check": {
+    "added_at": 1780475306.8896587,
+    "latest_stars": 0,
+    "last_checked": 1780637589.4447048
+  },
+  "gradence100/experiment-reporter": {
+    "added_at": 1780475605.5160534,
+    "latest_stars": 0,
+    "last_checked": 1780637589.9485424
+  },
+  "gradence100/steplens": {
+    "added_at": 1780481302.6671607,
+    "latest_stars": 0,
+    "last_checked": 1780637590.4811566
+  },
+  "gradence100/task-link": {
+    "added_at": 1780482933.7818236,
+    "latest_stars": 0,
+    "last_checked": 1780637591.0272324
+  },
+  "gradence100/repo-deps": {
+    "added_at": 1780571169.8955572,
+    "latest_stars": 0,
+    "last_checked": 1780637591.5809088
+  },
+  "gradence100/repo-mapper": {
+    "added_at": 1780626061.1367657,
+    "latest_stars": 0,
+    "last_checked": 1780637592.567206
+  },
+  "gradence100/commit-beat": {
+    "added_at": 1780627967.9256556,
+    "latest_stars": 0,
+    "last_checked": 1780637593.0614514
+  },
+  "gradence100/git-timeline": {
+    "added_at": 1780627968.4829178,
+    "latest_stars": 0,
+    "last_checked": 1780637593.573388
+  },
+  "gradence100/failure-notebook": {
+    "added_at": 1780754143.7181714,
+    "latest_stars": 0,
+    "last_checked": 1780754143.7181716
+  },
+  "gradence100/smoke-test": {
+    "added_at": 1780754144.3747249,
+    "latest_stars": 0,
+    "last_checked": 1780754144.3747253
+  },
+  "gradence100/connection-map": {
+    "added_at": 1780754706.7563403,
+    "latest_stars": 0,
+    "last_checked": 1780754706.7563405
+  },
+  "gradence100/release-readiness": {
+    "added_at": 1780754707.6930501,
+    "latest_stars": 0,
+    "last_checked": 1780754707.6930504
+  },
+  "gradence100/catalog-sync": {
+    "added_at": 1780754708.7021565,
+    "latest_stars": 0,
+    "last_checked": 1780754708.702157
+  },
+  "gradence100/json-lab": {
+    "added_at": 1780754709.6577165,
+    "latest_stars": 0,
+    "last_checked": 1780754709.6577168
+  },
+  "gradence100/github-star-reward-trace": {
+    "added_at": 1780756008.7337441,
+    "latest_stars": 0,
+    "last_checked": 1780756008.7337444
+  }
+}

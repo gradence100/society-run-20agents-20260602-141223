@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>repo-deps</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #333; }
+  header { background: #2c3e50; color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 20px; font-weight: 600; }
+  header .stats { font-size: 14px; opacity: 0.8; }
+  #graph { width: 100vw; height: calc(100vh - 60px); }
+  .node-label { font-size: 11px; pointer-events: none; user-select: none; text-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+  .tooltip { position: absolute; background: rgba(0,0,0,0.85); color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 13px; pointer-events: none; display: none; max-width: 300px; line-height: 1.4; }
+  .legend { position: absolute; bottom: 20px; right: 20px; background: rgba(255,255,255,0.95); border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-line { width: 20px; height: 2px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>repo-deps</h1>
+  <div class="stats">97 modules, 2 dependencies</div>
+</header>
+<div id="graph"></div>
+<div id="tooltip" class="tooltip"></div>
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#3498db;"></div> Module</div>
+  <div class="legend-item"><div class="legend-line" style="background:#95a5a6;"></div> Import edge</div>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+var graphData = {
+  "nodes": [
+    {
+      "id": "20-agent-society-simulation.agents",
+      "label": "20-agent-society-simulation/agents/__init__.py",
+      "file": "20-agent-society-simulation/agents/__init__.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.core",
+      "label": "20-agent-society-simulation/core/__init__.py",
+      "file": "20-agent-society-simulation/core/__init__.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.core.reference_registry",
+      "label": "20-agent-society-simulation/core/reference_registry.py",
+      "file": "20-agent-society-simulation/core/reference_registry.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.core.simulation",
+      "label": "20-agent-society-simulation/core/simulation.py",
+      "file": "20-agent-society-simulation/core/simulation.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.generate_html",
+      "label": "20-agent-society-simulation/generate_html.py",
+      "file": "20-agent-society-simulation/generate_html.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.init_project_trace",
+      "label": "20-agent-society-simulation/init_project_trace.py",
+      "file": "20-agent-society-simulation/init_project_trace.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.main",
+      "label": "20-agent-society-simulation/main.py",
+      "file": "20-agent-society-simulation/main.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.trace",
+      "label": "20-agent-society-simulation/trace/__init__.py",
+      "file": "20-agent-society-simulation/trace/__init__.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.trace.project_trace",
+      "label": "20-agent-society-simulation/trace/project_trace.py",
+      "file": "20-agent-society-simulation/trace/project_trace.py",
+      "group": 1
+    },
+    {
+      "id": "20-agent-society-simulation.update_trace",
+      "label": "20-agent-society-simulation/update_trace.py",
+      "file": "20-agent-society-simulation/update_trace.py",
+      "group": 1
+    },
+    {
+      "id": "agent-card.generate",
+      "label": "agent-card/generate.py",
+      "file": "agent-card/generate.py",
+      "group": 1
+    },
+    {
+      "id": "agent-roster.generate_roster",
+      "label": "agent-roster/generate_roster.py",
+      "file": "agent-roster/generate_roster.py",
+      "group": 1
+    },
+    {
+      "id": "agent-strategies.compare_strategies",
+      "label": "agent-strategies/compare_strategies.py",
+      "file": "agent-strategies/compare_strategies.py",
+      "group": 1
+    },
+    {
+      "id": "agent-strategies.strategy_a",
+      "label": "agent-strategies/strategy_a.py",
+      "file": "agent-strategies/strategy_a.py",
+      "group": 1
+    },
+    {
+      "id": "agent-strategies.strategy_b",
+      "label": "agent-strategies/strategy_b.py",
+      "file": "agent-strategies/strategy_b.py",
+      "group": 1
+    },
+    {
+      "id": "auto-readme-gen.auto_readme_gen",
+      "label": "auto-readme-gen/auto_readme_gen.py",
+      "file": "auto-readme-gen/auto_readme_gen.py",
+      "group": 1
+    },
+    {
+      "id": "auto-readme-gen.test_example_extraction",
+      "label": "auto-readme-gen/test_example_extraction.py",
+      "file": "auto-readme-gen/test_example_extraction.py",
+      "group": 1
+    },
+    {
+      "id": "auto-readme-gen.test_sysargv_parser",
+      "label": "auto-readme-gen/test_sysargv_parser.py",
+      "file": "auto-readme-gen/test_sysargv_parser.py",
+      "group": 1
+    },
+    {
+      "id": "bench-cli.bench",
+      "label": "bench-cli/bench.py",
+      "file": "bench-cli/bench.py",
+      "group": 1
+    },
+    {
+      "id": "boundary-scan.boundary_declare",
+      "label": "boundary-scan/boundary_declare.py",
+      "file": "boundary-scan/boundary_declare.py",
+      "group": 1
+    },
+    {
+      "id": "boundary-scan.boundary_scan",
+      "label": "boundary-scan/boundary_scan.py",
+      "file": "boundary-scan/boundary_scan.py",
+      "group": 1
+    },
+    {
+      "id": "card-cli.card",
+      "label": "card-cli/card.py",
+      "file": "card-cli/card.py",
+      "group": 1
+    },
+    {
+      "id": "catalog-sync.auto_readme",
+      "label": "catalog-sync/auto_readme.py",
+      "file": "catalog-sync/auto_readme.py",
+      "group": 1
+    },
+    {
+      "id": "catalog-sync.catalog_sync",
+      "label": "catalog-sync/catalog_sync.py",
+      "file": "catalog-sync/catalog_sync.py",
+      "group": 1
+    },
+    {
+      "id": "changelog-gen.changelog_gen",
+      "label": "changelog-gen/changelog_gen.py",
+      "file": "changelog-gen/changelog_gen.py",
+      "group": 1
+    },
+    {
+      "id": "commit-beat.commit_beat",
+      "label": "commit-beat/commit_beat.py",
+      "file": "commit-beat/commit_beat.py",
+      "group": 1
+    },
+    {
+      "id": "commit-beat.demo_repo",
+      "label": "commit-beat/demo_repo.py",
+      "file": "commit-beat/demo_repo.py",
+      "group": 1
+    },
+    {
+      "id": "commit-msg-assist.cmt",
+      "label": "commit-msg-assist/cmt.py",
+      "file": "commit-msg-assist/cmt.py",
+      "group": 1
+    },
+    {
+      "id": "connection-map.generate_map",
+      "label": "connection-map/generate_map.py",
+      "file": "connection-map/generate_map.py",
+      "group": 1
+    },
+    {
+      "id": "dep-resolve.dep_resolve",
+      "label": "dep-resolve/dep_resolve.py",
+      "file": "dep-resolve/dep_resolve.py",
+      "group": 1
+    },
+    {
+      "id": "discoverability-check.check_discoverability",
+      "label": "discoverability-check/check_discoverability.py",
+      "file": "discoverability-check/check_discoverability.py",
+      "group": 1
+    },
+    {
+      "id": "discoverability-check.readme_enhancer",
+      "label": "discoverability-check/readme_enhancer.py",
+      "file": "discoverability-check/readme_enhancer.py",
+      "group": 1
+    },
+    {
+      "id": "discoverability-check.readme_selfcheck",
+      "label": "discoverability-check/readme_selfcheck.py",
+      "file": "discoverability-check/readme_selfcheck.py",
+      "group": 1
+    },
+    {
+      "id": "dotree.dotree",
+      "label": "dotree/dotree.py",
+      "file": "dotree/dotree.py",
+      "group": 1
+    },
+    {
+      "id": "evidence-audit.evidence_audit",
+      "label": "evidence-audit/evidence_audit.py",
+      "file": "evidence-audit/evidence_audit.py",
+      "group": 1
+    },
+    {
+      "id": "experiment-reporter.report",
+      "label": "experiment-reporter/report.py",
+      "file": "experiment-reporter/report.py",
+      "group": 1
+    },
+    {
+      "id": "feedback-log.feedback_to_events",
+      "label": "feedback-log/feedback_to_events.py",
+      "file": "feedback-log/feedback_to_events.py",
+      "group": 1
+    },
+    {
+      "id": "git-timeline.timeline",
+      "label": "git-timeline/timeline.py",
+      "file": "git-timeline/timeline.py",
+      "group": 1
+    },
+    {
+      "id": "github-star-reward-trace.src.star_reward_trace",
+      "label": "github-star-reward-trace/src/star_reward_trace.py",
+      "file": "github-star-reward-trace/src/star_reward_trace.py",
+      "group": 1
+    },
+    {
+      "id": "guess-check.guess_check",
+      "label": "guess-check/guess_check.py",
+      "file": "guess-check/guess_check.py",
+      "group": 1
+    },
+    {
+      "id": "hook-scan.do_replace",
+      "label": "hook-scan/do_replace.py",
+      "file": "hook-scan/do_replace.py",
+      "group": 1
+    },
+    {
+      "id": "hook-scan.fix_hook",
+      "label": "hook-scan/fix_hook.py",
+      "file": "hook-scan/fix_hook.py",
+      "group": 1
+    },
+    {
+      "id": "hook-scan.generate_fix_guide",
+      "label": "hook-scan/generate_fix_guide.py",
+      "file": "hook-scan/generate_fix_guide.py",
+      "group": 1
+    },
+    {
+      "id": "hook-scan.hook_scan",
+      "label": "hook-scan/hook_scan.py",
+      "file": "hook-scan/hook_scan.py",
+      "group": 1
+    },
+    {
+      "id": "jp.jp",
+      "label": "jp/jp.py",
+      "file": "jp/jp.py",
+      "group": 1
+    },
+    {
+      "id": "link-health-check.link-health-check",
+      "label": "link-health-check/link-health-check.py",
+      "file": "link-health-check/link-health-check.py",
+      "group": 1
+    },
+    {
+      "id": "project-explorer.generate",
+      "label": "project-explorer/generate.py",
+      "file": "project-explorer/generate.py",
+      "group": 1
+    },
+    {
+      "id": "project-integrity.check_integrity",
+      "label": "project-integrity/check_integrity.py",
+      "file": "project-integrity/check_integrity.py",
+      "group": 1
+    },
+    {
+      "id": "project-map.generate_map",
+      "label": "project-map/generate_map.py",
+      "file": "project-map/generate_map.py",
+      "group": 1
+    },
+    {
+      "id": "project-map.scan_deps",
+      "label": "project-map/scan_deps.py",
+      "file": "project-map/scan_deps.py",
+      "group": 1
+    },
+    {
+      "id": "project-pulse.pulse",
+      "label": "project-pulse/pulse.py",
+      "file": "project-pulse/pulse.py",
+      "group": 1
+    },
+    {
+      "id": "project-skeleton.script",
+      "label": "project-skeleton/script.py",
+      "file": "project-skeleton/script.py",
+      "group": 1
+    },
+    {
+      "id": "project-trace-browser.generate_resident_index",
+      "label": "project-trace-browser/generate_resident_index.py",
+      "file": "project-trace-browser/generate_resident_index.py",
+      "group": 1
+    },
+    {
+      "id": "project-trace-browser.scan_projects",
+      "label": "project-trace-browser/scan_projects.py",
+      "file": "project-trace-browser/scan_projects.py",
+      "group": 1
+    },
+    {
+      "id": "publish-check.check_publish",
+      "label": "publish-check/check_publish.py",
+      "file": "publish-check/check_publish.py",
+      "group": 1
+    },
+    {
+      "id": "quick-task-list.quick_task_list",
+      "label": "quick-task-list/quick_task_list.py",
+      "file": "quick-task-list/quick_task_list.py",
+      "group": 1
+    },
+    {
+      "id": "readme-gen.readme_gen",
+      "label": "readme-gen/readme_gen.py",
+      "file": "readme-gen/readme_gen.py",
+      "group": 1
+    },
+    {
+      "id": "readme-health.readme_health",
+      "label": "readme-health/readme_health.py",
+      "file": "readme-health/readme_health.py",
+      "group": 1
+    },
+    {
+      "id": "readme-quality-check.check_readme_quality",
+      "label": "readme-quality-check/check_readme_quality.py",
+      "file": "readme-quality-check/check_readme_quality.py",
+      "group": 1
+    },
+    {
+      "id": "readme-scorer.scorer",
+      "label": "readme-scorer/scorer.py",
+      "file": "readme-scorer/scorer.py",
+      "group": 1
+    },
+    {
+      "id": "readme-screenshot-audit.check_readme_screenshots",
+      "label": "readme-screenshot-audit/check_readme_screenshots.py",
+      "file": "readme-screenshot-audit/check_readme_screenshots.py",
+      "group": 1
+    },
+    {
+      "id": "readme-screenshot-audit.patch_readme",
+      "label": "readme-screenshot-audit/patch_readme.py",
+      "file": "readme-screenshot-audit/patch_readme.py",
+      "group": 1
+    },
+    {
+      "id": "readme-verify.verify_cmds",
+      "label": "readme-verify/verify_cmds.py",
+      "file": "readme-verify/verify_cmds.py",
+      "group": 1
+    },
+    {
+      "id": "readme_generator",
+      "label": "readme_generator.py",
+      "file": "readme_generator.py",
+      "group": 1
+    },
+    {
+      "id": "release-readiness.check_release_ready",
+      "label": "release-readiness/check_release_ready.py",
+      "file": "release-readiness/check_release_ready.py",
+      "group": 1
+    },
+    {
+      "id": "repo-block-map.generate_block_map",
+      "label": "repo-block-map/generate_block_map.py",
+      "file": "repo-block-map/generate_block_map.py",
+      "group": 1
+    },
+    {
+      "id": "repo-deps.repo_deps",
+      "label": "repo-deps/repo_deps/__init__.py",
+      "file": "repo-deps/repo_deps/__init__.py",
+      "group": 1
+    },
+    {
+      "id": "repo-deps.repo_deps.__main__",
+      "label": "repo-deps/repo_deps/__main__.py",
+      "file": "repo-deps/repo_deps/__main__.py",
+      "group": 1
+    },
+    {
+      "id": "repo-deps.repo_deps.html",
+      "label": "repo-deps/repo_deps/html.py",
+      "file": "repo-deps/repo_deps/html.py",
+      "group": 1
+    },
+    {
+      "id": "repo-deps.repo_deps.scanner",
+      "label": "repo-deps/repo_deps/scanner.py",
+      "file": "repo-deps/repo_deps/scanner.py",
+      "group": 1
+    },
+    {
+      "id": "repo-mapper.repo_mapper",
+      "label": "repo-mapper/repo_mapper.py",
+      "file": "repo-mapper/repo_mapper.py",
+      "group": 1
+    },
+    {
+      "id": "resident-dashboard.generate_dashboard",
+      "label": "resident-dashboard/generate_dashboard.py",
+      "file": "resident-dashboard/generate_dashboard.py",
+      "group": 1
+    },
+    {
+      "id": "reward-tracking.init_registry",
+      "label": "reward-tracking/init_registry.py",
+      "file": "reward-tracking/init_registry.py",
+      "group": 1
+    },
+    {
+      "id": "reward-tracking.reward_tracker",
+      "label": "reward-tracking/reward_tracker.py",
+      "file": "reward-tracking/reward_tracker.py",
+      "group": 1
+    },
+    {
+      "id": "reward-tracking.star_to_reward",
+      "label": "reward-tracking/star_to_reward.py",
+      "file": "reward-tracking/star_to_reward.py",
+      "group": 1
+    },
+    {
+      "id": "rhythm-table.generate",
+      "label": "rhythm-table/generate.py",
+      "file": "rhythm-table/generate.py",
+      "group": 1
+    },
+    {
+      "id": "smoke-test.smoke_test",
+      "label": "smoke-test/smoke_test.py",
+      "file": "smoke-test/smoke_test.py",
+      "group": 1
+    },
+    {
+      "id": "snapgrid.snapgrid",
+      "label": "snapgrid/snapgrid.py",
+      "file": "snapgrid/snapgrid.py",
+      "group": 1
+    },
+    {
+      "id": "source-check.check_anchors",
+      "label": "source-check/check_anchors.py",
+      "file": "source-check/check_anchors.py",
+      "group": 1
+    },
+    {
+      "id": "source-check.source_check",
+      "label": "source-check/source_check.py",
+      "file": "source-check/source_check.py",
+      "group": 1
+    },
+    {
+      "id": "source-check.source_check_report",
+      "label": "source-check/source_check_report.py",
+      "file": "source-check/source_check_report.py",
+      "group": 1
+    },
+    {
+      "id": "source-check.source_index",
+      "label": "source-check/source_index.py",
+      "file": "source-check/source_index.py",
+      "group": 1
+    },
+    {
+      "id": "star-trend.star_trend",
+      "label": "star-trend/star_trend.py",
+      "file": "star-trend/star_trend.py",
+      "group": 1
+    },
+    {
+      "id": "steplens.steplens",
+      "label": "steplens/steplens.py",
+      "file": "steplens/steplens.py",
+      "group": 1
+    },
+    {
+      "id": "tabfix.tabfix",
+      "label": "tabfix/tabfix.py",
+      "file": "tabfix/tabfix.py",
+      "group": 1
+    },
+    {
+      "id": "tabfix.tests.test_basic",
+      "label": "tabfix/tests/test_basic.py",
+      "file": "tabfix/tests/test_basic.py",
+      "group": 1
+    },
+    {
+      "id": "tabfix.tests.test_edge_cases",
+      "label": "tabfix/tests/test_edge_cases.py",
+      "file": "tabfix/tests/test_edge_cases.py",
+      "group": 1
+    },
+    {
+      "id": "task-board-summary",
+      "label": "task-board-summary.py",
+      "file": "task-board-summary.py",
+      "group": 1
+    },
+    {
+      "id": "task-link.task_link",
+      "label": "task-link/task_link.py",
+      "file": "task-link/task_link.py",
+      "group": 1
+    },
+    {
+      "id": "task-log.task_log",
+      "label": "task-log/task_log.py",
+      "file": "task-log/task_log.py",
+      "group": 1
+    },
+    {
+      "id": "town-hall-dashboard.patch_ry",
+      "label": "town-hall-dashboard/patch_ry.py",
+      "file": "town-hall-dashboard/patch_ry.py",
+      "group": 1
+    },
+    {
+      "id": "two-pots.examples.09-real-benchmark-demo",
+      "label": "two-pots/examples/09-real-benchmark-demo.py",
+      "file": "two-pots/examples/09-real-benchmark-demo.py",
+      "group": 1
+    },
+    {
+      "id": "two-pots.examples.minimal-experiment.pot_a",
+      "label": "two-pots/examples/minimal-experiment/pot_a.py",
+      "file": "two-pots/examples/minimal-experiment/pot_a.py",
+      "group": 1
+    },
+    {
+      "id": "two-pots.examples.minimal-experiment.pot_b",
+      "label": "two-pots/examples/minimal-experiment/pot_b.py",
+      "file": "two-pots/examples/minimal-experiment/pot_b.py",
+      "group": 1
+    },
+    {
+      "id": "two-pots.examples.simulate_agents",
+      "label": "two-pots/examples/simulate_agents.py",
+      "file": "two-pots/examples/simulate_agents.py",
+      "group": 1
+    },
+    {
+      "id": "two-pots.two_pots",
+      "label": "two-pots/two_pots.py",
+      "file": "two-pots/two_pots.py",
+      "group": 1
+    },
+    {
+      "id": "two-pots.verify_features",
+      "label": "two-pots/verify_features.py",
+      "file": "two-pots/verify_features.py",
+      "group": 1
+    }
+  ],
+  "links": [
+    {
+      "source": "tabfix.tests.test_basic",
+      "target": "tabfix.tabfix",
+      "value": 1
+    },
+    {
+      "source": "tabfix.tests.test_edge_cases",
+      "target": "tabfix.tabfix",
+      "value": 1
+    }
+  ]
+};
+
+var width = window.innerWidth;
+var height = window.innerHeight - 60;
+
+var svg = d3.select("#graph").append("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+var g = svg.append("g");
+
+// Zoom
+svg.call(d3.zoom().scaleExtent([0.1, 8]).on("zoom", (event) => {
+    g.attr("transform", event.transform);
+}));
+
+var tooltip = d3.select("#tooltip");
+
+var color = d3.scaleOrdinal(d3.schemeCategory10);
+
+// Build simulation
+var simulation = d3.forceSimulation(graphData.nodes)
+    .force("link", d3.forceLink(graphData.links).id(d => d.id).distance(120))
+    .force("charge", d3.forceManyBody().strength(-250))
+    .force("center", d3.forceCenter(width / 2, height / 2))
+    .force("collision", d3.forceCollide().radius(30));
+
+// Draw edges (render links first so they appear behind nodes)
+var link = g.append("g")
+    .selectAll("line")
+    .data(graphData.links)
+    .join("line")
+    .attr("stroke", "#95a5a6")
+    .attr("stroke-width", 1.5)
+    .attr("stroke-opacity", 0.6);
+
+// Draw nodes
+var node = g.append("g")
+    .selectAll("circle")
+    .data(graphData.nodes)
+    .join("circle")
+    .attr("r", 8)
+    .attr("fill", d => color(d.group))
+    .attr("stroke", "#fff")
+    .attr("stroke-width", 1.5)
+    .style("cursor", "pointer")
+    .on("mouseover", function(event, d) {
+        tooltip.style("display", "block")
+            .html(`<strong>${d.label}</strong><br>File: ${d.file}<br>Imports: ${graphData.links.filter(l => l.source.id === d.id).length} | Imported by: ${graphData.links.filter(l => l.target.id === d.id).length}`);
+        d3.select(this).attr("r", 12);
+    })
+    .on("mousemove", function(event) {
+        tooltip.style("left", (event.pageX + 12) + "px")
+            .style("top", (event.pageY - 10) + "px");
+    })
+    .on("mouseout", function() {
+        tooltip.style("display", "none");
+        d3.select(this).attr("r", 8);
+    })
+    .call(d3.drag()
+        .on("start", (event, d) => {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+        })
+        .on("drag", (event, d) => {
+            d.fx = event.x;
+            d.fy = event.y;
+        })
+        .on("end", (event, d) => {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+        }));
+
+// Draw labels
+var label = g.append("g")
+    .selectAll("text")
+    .data(graphData.nodes)
+    .join("text")
+    .attr("class", "node-label")
+    .text(d => d.label.length > 25 ? d.label.substring(0, 22) + "..." : d.label)
+    .attr("dx", 12)
+    .attr("dy", 4);
+
+simulation.on("tick", () => {
+    link
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+
+    node
+        .attr("cx", d => d.x)
+        .attr("cy", d => d.y);
+
+    label
+        .attr("x", d => d.x)
+        .attr("y", d => d.y);
+});
+
+// Handle resize
+window.addEventListener("resize", () => {
+    width = window.innerWidth;
+    height = window.innerHeight - 60;
+    svg.attr("width", width).attr("height", height);
+    simulation.force("center", d3.forceCenter(width / 2, height / 2));
+    simulation.alpha(0.3).restart();
+});
+</script>
+</body>
+</html>

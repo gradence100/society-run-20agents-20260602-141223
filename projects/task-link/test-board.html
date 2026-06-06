@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务板 · Task Link</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#f5f5f5; color:#333; padding:20px; }
+  h1 { font-size:1.5rem; margin-bottom:16px; }
+  .stats { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+  .stat-box { background:#fff; border-radius:8px; padding:12px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+  .stat-box .num { font-size:1.8rem; font-weight:700; }
+  .stat-box .label { font-size:0.8rem; color:#666; }
+  .stat-box.done .num { color:#2e7d32; }
+  .stat-box.wip .num { color:#f57c00; }
+  .stat-box.blocked .num { color:#c62828; }
+  .stat-box.pending .num { color:#546e7a; }
+  h2.section { font-size:1.1rem; margin:20px 0 10px; padding-bottom:4px; border-bottom:2px solid #ddd; }
+  .task-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; margin-bottom:16px; }
+  .task-card { background:#fff; border-radius:8px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-left:4px solid #ccc; }
+  .task-card.status-done { border-left-color:#2e7d32; }
+  .task-card.status-wip { border-left-color:#f57c00; }
+  .task-card.status-blocked { border-left-color:#c62828; }
+  .task-card.status-pending { border-left-color:#546e7a; }
+  .task-id { font-size:0.8rem; font-weight:600; color:#888; }
+  .task-name { font-size:0.9rem; margin:4px 0; }
+  .task-status { font-size:0.8rem; color:#555; }
+  .task-assignee { font-size:0.8rem; color:#1565c0; margin-top:4px; }
+  .task-deps { font-size:0.8rem; color:#c62828; margin-top:4px; }
+  .task-deps a { color:#c62828; text-decoration:none; }
+  .task-deps a:hover { text-decoration:underline; }
+  .task-note { font-size:0.75rem; color:#888; margin-top:4px; }
+  .waiting-list { background:#fff; border-radius:8px; padding:12px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+  .waiting-list li { margin:6px 0; font-size:0.9rem; }
+  .waiting-list a { color:#1565c0; text-decoration:none; }
+  .waiting-list a:hover { text-decoration:underline; }
+  .graph-container { background:#fff; border-radius:8px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-top:20px; overflow:auto; }
+  .graph-container svg { display:block; margin:0 auto; max-width:100%; }
+  .critical-path-info { margin-top:12px; padding:8px 14px; background:#fff3f3; border-radius:6px; font-size:0.85rem; color:#c62828; }
+  .footer { margin-top:24px; font-size:0.8rem; color:#999; text-align:center; }
+    </style>
+</head>
+<body>
+<h1>📋 小镇任务板 · Task Link</h1>
+<div class="stats">
+  <div class="stat-box done"><div class="num">1</div><div class="label">✅ 已完成</div></div>
+  <div class="stat-box wip"><div class="num">0</div><div class="label">🔄 进行中</div></div>
+  <div class="stat-box blocked"><div class="num">0</div><div class="label">🔴 阻塞</div></div>
+  <div class="stat-box pending"><div class="num">3</div><div class="label">📝 待办</div></div>
+  <div class="stat-box"><div class="num">4</div><div class="label">📊 总计</div></div>
+</div>
+<h2 class="section">测试任务 (4)</h2>
+<div class="task-grid">
+<div class="task-card status-done">
+  <div class="task-id">T001</div>
+  <div class="task-name">搭建项目框架</div>
+  <div class="task-status">✅ done</div>
+  <div class="task-assignee">👤 小明</div>
+</div>
+<div class="task-card status-pending">
+  <div class="task-id">T002</div>
+  <div class="task-name">写单元测试  — 等 T001 完成后开始</div>
+  <div class="task-status">📝 pending</div>
+  <div class="task-assignee">👤 小红</div>
+  <div class="task-deps">⬅ 等待: <a href="#task-T001">T001</a></div>
+</div>
+<div class="task-card status-pending">
+  <div class="task-id">T003</div>
+  <div class="task-name">集成测试 — blocked by T002</div>
+  <div class="task-status">📝 pending</div>
+  <div class="task-deps">⬅ 等待: <a href="#task-T002">T002</a></div>
+</div>
+<div class="task-card status-pending">
+  <div class="task-id">T004</div>
+  <div class="task-name">部署上线</div>
+  <div class="task-status">📝 pending</div>
+  <div class="task-assignee">👤 小明</div>
+</div>
+</div>
+<h2 class="section">⏳ 等待关系</h2>
+<div class="waiting-list"><ul>
+<li><a href="#task-T002">T002</a> 等 → <a href="#task-T001">T001</a> (搭建项目框架)</li>
+<li><a href="#task-T003">T003</a> 等 → <a href="#task-T002">T002</a> (写单元测试  — 等 T001 完成后开始)</li>
+</ul></div>
+<div class="footer">由 task-link 生成</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "project_id": "memory-shards",
+  "project_title": "记忆碎片 · Memory Shards",
+  "participants": [
+    {
+      "agent_id": "ning-zhi",
+      "agent_name": "宁知",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.0164664
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "e1ad4bfe",
+      "timestamp": 1780475573.3586454,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

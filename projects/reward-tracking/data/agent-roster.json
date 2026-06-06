@@ -1,0 +1,22 @@
+{
+  "project_id": "agent-roster",
+  "project_title": "名册生成器 · Agent Roster",
+  "participants": [
+    {
+      "agent_id": "qiao-nan",
+      "agent_name": "乔南",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.0150583
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "dbed2237",
+      "timestamp": 1780475573.3581297,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

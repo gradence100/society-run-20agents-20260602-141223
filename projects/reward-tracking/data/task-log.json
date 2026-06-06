@@ -1,0 +1,22 @@
+{
+  "project_id": "task-log",
+  "project_title": "任务记录 · Task Log",
+  "participants": [
+    {
+      "agent_id": "he-xu",
+      "agent_name": "何煦",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.018211
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "c03f68de",
+      "timestamp": 1780475573.3598049,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

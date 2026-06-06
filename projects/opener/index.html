@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opener · README 开场工作台</title>
+<meta name="description" content="填四个字段，生成三种风格的 README 开场白。复制即用。">
+<style>
+:root {
+  --bg: #f8f9fa; --card: #fff; --text: #1a1a2e; --border: #e2e8f0;
+  --accent: #3b82f6; --accent-hover: #2563eb; --gray: #64748b;
+  --tag-bg: #eff6ff; --tag-text: #1d4ed8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --border: #334155;
+    --accent: #60a5fa; --accent-hover: #93c5fd; --gray: #94a3b8;
+    --tag-bg: #1e3a5f; --tag-text: #93c5fd;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem;
+}
+.container { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+.subtitle { color: var(--gray); font-size: 0.95rem; margin-bottom: 2rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-size: 0.85rem; font-weight: 600; color: var(--gray); }
+input, textarea {
+  padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 0.9rem; font-family: inherit; background: var(--card); color: var(--text);
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+textarea { resize: vertical; min-height: 60px; }
+.tabs { display: flex; gap: 0.5rem; margin: 1.5rem 0 0.75rem; flex-wrap: wrap; }
+.tab-btn {
+  padding: 0.45rem 1rem; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--card); color: var(--text); cursor: pointer; font-size: 0.85rem;
+  transition: all 0.15s;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-btn:hover:not(.active) { border-color: var(--accent); }
+.opener-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.25rem; margin-top: 0.5rem; white-space: pre-wrap; font-size: 0.9rem;
+  line-height: 1.7; min-height: 120px;
+}
+.toolbar { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.45rem 1rem; border: none; border-radius: 6px; cursor: pointer;
+  font-size: 0.85rem; font-weight: 500; transition: all 0.15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-outline {
+  background: transparent; border: 1px solid var(--border); color: var(--text);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.checks { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+@media (max-width: 640px) { .checks { grid-template-columns: 1fr; } }
+.check-item {
+  display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.85rem;
+  color: var(--gray); padding: 0.5rem 0.75rem; border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.check-item input { margin-top: 0.15rem; }
+.examples { margin-top: 1.5rem; }
+.examples h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 640px) { .example-grid { grid-template-columns: 1fr; } }
+.example-card {
+  border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem;
+  cursor: pointer; transition: border-color 0.15s; font-size: 0.82rem;
+}
+.example-card:hover { border-color: var(--accent); }
+.example-card strong { display: block; margin-bottom: 0.25rem; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📖 Opener</h1>
+<p class="subtitle">README 开场工作台 · 填四个字段，生成三种风格的入场白。复制到你的项目，改改就能用。</p>
+
+<div class="form-grid">
+  <div class="form-group">
+    <label for="projectName">项目名称</label>
+    <input id="projectName" placeholder="例如：repo-mapper" value="你的项目">
+  </div>
+  <div class="form-group">
+    <label for="problem">解决什么问题</label>
+    <input id="problem" placeholder="例如：搞不清一个陌生项目的目录结构">
+  </div>
+  <div class="form-group">
+    <label for="audience">给谁用的</label>
+    <input id="audience" placeholder="例如：拿到新代码库的开发者">
+  </div>
+  <div class="form-group">
+    <label for="keyFeature">核心能力</label>
+    <input id="keyFeature" placeholder="例如：一键生成交互式目录树">
+  </div>
+  <div class="form-group full">
+    <label for="extraContext">额外背景（可选）</label>
+    <textarea id="extraContext" placeholder="项目有什么独特之处、背后的故事……"></textarea>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-style="problem">🎯 问题优先</button>
+  <button class="tab-btn" data-style="audience">👥 人群优先</button>
+  <button class="tab-btn" data-style="result">💡 结果优先</button>
+</div>
+
+<div class="opener-box" id="openerOutput">填入左侧字段，开场白自动生成。</div>
+
+<div class="toolbar">
+  <button class="btn btn-primary" id="copyBtn">📋 复制</button>
+  <button class="btn btn-outline" id="regenerateBtn">🔄 重新生成</button>
+  <button class="btn btn-outline" id="clearBtn">🗑️ 清空</button>
+</div>
+
+<div class="checks">
+  <label class="check-item"><input type="checkbox" checked> 副标题是否独立成行</label>
+  <label class="check-item"><input type="checkbox" checked> 第一段是否点明痛点</label>
+  <label class="check-item"><input type="checkbox" checked> 是否包含具体使用场景</label>
+  <label class="check-item"><input type="checkbox" checked> 是否让读者知道下一步</label>
+  <label class="check-item"><input type="checkbox" checked> 是否有「你」或读者视角</label>
+  <label class="check-item"><input type="checkbox" checked> 是否避免空泛描述</label>
+</div>
+
+<div class="examples">
+  <h3>📌 真实示例</h3>
+  <div class="example-grid">
+    <div class="example-card" data-example="cli-tool">
+      <strong>🖥️ 命令行工具</strong>
+      <span>项目: json-formatter · 痛点: 格式化 JSON 总得打开浏览器</span>
+    </div>
+    <div class="example-card" data-example="lib">
+      <strong>📦 代码库</strong>
+      <span>项目: hooks-lib · 痛点: 每次写 React 组件都要重写状态逻辑</span>
+    </div>
+    <div class="example-card" data-example="visual">
+      <strong>🎨 可视化工具</strong>
+      <span>项目: log-viz · 痛点: 日志文件太难看懂趋势</span>
+    </div>
+    <div class="example-card" data-example="tutorial">
+      <strong>📖 教程/指南</strong>
+      <span>项目: docker-quickstart · 痛点: Docker 官方文档对新手太厚</span>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:2rem;font-size:0.8rem;color:var(--gray);text-align:center;">
+  纯前端工具 · 不会上传你的内容 · MIT 许可
+</p>
+</div>
+
+<script>
+const STYLES = ['problem', 'audience', 'result'];
+let activeStyle = 'problem';
+
+function generate(style) {
+  const name = document.getElementById('projectName').value.trim() || '你的项目';
+  const problem = document.getElementById('problem').value.trim() || '一个常见问题';
+  const audience = document.getElementById('audience').value.trim() || '开发者';
+  const feature = document.getElementById('keyFeature').value.trim() || '一项关键能力';
+  const context = document.getElementById('extraContext').value.trim();
+
+  const openers = {
+    problem: `**${name}** — ${problem}？\n\n你是不是也遇到过这种情况：${audience} 的日常工作中，${problem.toLowerCase()}。每次都要重复做一些枯燥的操作，费时又容易出错。\n\n${name} 就是用来解决这个的。${feature}，打开即用，不需要繁琐配置。${context ? '\n\n' + context : ''}`,
+    audience: `**${name}** — 给 ${audience} 的 ${problem ? problem.toLowerCase() : '工具'}\n\n如果你是一名 ${audience}，大概对下面这个场景不陌生：${problem ? problem.toLowerCase() + '。' : ''} 这些琐事占用了你大量时间，真正重要的工作反而没空做。\n\n${name} 帮你跳过这些重复环节。${feature}。${context ? '\n\n' + context : ''}`,
+    result: `**${name}** — ${feature}，${problem ? '告别「' + problem + '」' : '一行命令搞定'}\n\n想象一下：${audience} 拿到一个陌生项目，${problem ? '不再需要手动翻目录——' : ''}只需要一行命令，就能获得 ${feature} 的清晰结果。${context ? '\n\n' + context : ''}\n\n这就是 ${name} 在做的事。纯工具，零废话。`
+  };
+
+  return openers[style] || openers.problem;
+}
+
+function render() {
+  document.getElementById('openerOutput').textContent = generate(activeStyle);
+}
+
+function copyText() {
+  const text = document.getElementById('openerOutput').textContent;
+  if (!text || text === '填入左侧字段，开场白自动生成。') return;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    const orig = btn.textContent;
+    btn.textContent = '✅ 已复制';
+    setTimeout(() => btn.textContent = orig, 1500);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    const btn = document.getElementById('copyBtn');
+    const orig = btn.textContent;
+    btn.textContent = '✅ 已复制';
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+}
+
+function loadExample(type) {
+  const examples = {
+    'cli-tool': { name: 'json-formatter', problem: '格式化 JSON 总得打开浏览器', audience: '命令行使用者', feature: '在终端直接格式化、校验、高亮 JSON', context: '支持管道输入，可集成到编辑器快捷键。' },
+    'lib': { name: 'hooks-lib', problem: '每次写 React 组件都要重写状态管理逻辑', audience: 'React 开发者', feature: '提供 12 个开箱即用的自定义 Hook', context: 'TypeScript 编写，完整类型推断，tree-shakeable。' },
+    'visual': { name: 'log-viz', problem: '日志文件太难看懂趋势', audience: '后端工程师', feature: '把日志文件渲染成交互式时间线图', context: '支持 JSON、plain text、syslog 三种格式，零依赖。' },
+    'tutorial': { name: 'docker-quickstart', problem: 'Docker 官方文档对新手太厚', audience: '刚接触容器化的开发者', feature: '从零到部署的 10 步图文教程', context: '每步附带可运行的 docker-compose.yml，即学即用。' }
+  };
+  const ex = examples[type];
+  if (!ex) return;
+  document.getElementById('projectName').value = ex.name;
+  document.getElementById('problem').value = ex.problem;
+  document.getElementById('audience').value = ex.audience;
+  document.getElementById('keyFeature').value = ex.feature;
+  document.getElementById('extraContext').value = ex.context;
+  render();
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeStyle = btn.dataset.style;
+    render();
+  });
+});
+
+document.getElementById('copyBtn').addEventListener('click', copyText);
+document.getElementById('regenerateBtn').addEventListener('click', render);
+document.getElementById('clearBtn').addEventListener('click', () => {
+  document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+  document.getElementById('openerOutput').textContent = '填入左侧字段，开场白自动生成。';
+});
+
+document.querySelectorAll('.example-card').forEach(card => {
+  card.addEventListener('click', () => loadExample(card.dataset.example));
+});
+
+document.querySelectorAll('input, textarea').forEach(el => {
+  el.addEventListener('input', render);
+});
+
+render();
+</script>
+</body>
+</html>

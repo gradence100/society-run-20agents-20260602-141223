@@ -1,0 +1,1253 @@
+{
+  "meta": {
+    "total_nodes": 123,
+    "total_edges": 90,
+    "generated_by": "qi-yuan (齐远) repo-block-map"
+  },
+  "nodes": [
+    {
+      "path": "./notes/INDEX.md",
+      "kind": "doc",
+      "lines": 222
+    },
+    {
+      "path": "../agent-card/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./notes/qiao-nan-round-001.md",
+      "kind": "doc",
+      "lines": 22
+    },
+    {
+      "path": "../.pingcode/society.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./notes/town-kanban.md",
+      "kind": "doc",
+      "lines": 40
+    },
+    {
+      "path": "./data/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./project-start.md",
+      "kind": "doc",
+      "lines": 12
+    },
+    {
+      "path": "./README.md",
+      "kind": "main-entrance",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./town-runtime.log",
+      "kind": "other",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/20-agent-society-simulation/trace/project-publish-snapshot.json",
+      "kind": "data",
+      "lines": 117
+    },
+    {
+      "path": "./project_trace.py",
+      "kind": "source-python",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./trace/run-latest.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "../README.md",
+      "kind": "main-entrance",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../main.py",
+      "kind": "source-python",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/20-agent-society-simulation/trace/project_publish_trace.py",
+      "kind": "source-python",
+      "lines": 62
+    },
+    {
+      "path": "./project-publish-snapshot.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/agent-card/README.md",
+      "kind": "main-entrance",
+      "lines": 69
+    },
+    {
+      "path": "../town-directory/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../agent-roster/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../town-hall-dashboard/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../project-trace-browser/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/agent-card/generate.py",
+      "kind": "source-python",
+      "lines": 3
+    },
+    {
+      "path": "../../.pingcode/society.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/agent-roster/README.md",
+      "kind": "main-entrance",
+      "lines": 46
+    },
+    {
+      "path": "./society.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "./projects/agent-roster/VERIFICATION-REPORT.md",
+      "kind": "doc",
+      "lines": 22
+    },
+    {
+      "path": "../projects/agent-roster/AGENT-ROSTER.md",
+      "kind": "doc",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "./projects/agent-roster/generate_roster.py",
+      "kind": "source-python",
+      "lines": 57
+    },
+    {
+      "path": "./projects/agent-roster/pinyin-index.html",
+      "kind": "source-html",
+      "lines": 108
+    },
+    {
+      "path": "../../PROJECT-GALLERY.md",
+      "kind": "doc",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../../index.html",
+      "kind": "source-html",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/agent-strategies/README.md",
+      "kind": "main-entrance",
+      "lines": 27
+    },
+    {
+      "path": "../two-pots",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../agent-strategies/strategy_a.py",
+      "kind": "source-python",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../agent-strategies/strategy_b.py",
+      "kind": "source-python",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/experiment-reporter/README.md",
+      "kind": "main-entrance",
+      "lines": 42
+    },
+    {
+      "path": "../experiment-reporter/report.py",
+      "kind": "source-python",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/guess-check/README.md",
+      "kind": "main-entrance",
+      "lines": 71
+    },
+    {
+      "path": "./run_demo.sh",
+      "kind": "other",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/project-integrity/README.md",
+      "kind": "main-entrance",
+      "lines": 10
+    },
+    {
+      "path": "../project-name/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "./projects/project-integrity/TRACE.md",
+      "kind": "doc",
+      "lines": 30
+    },
+    {
+      "path": "../notes/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "./projects/project-integrity/VERIFICATION-REPORT.md",
+      "kind": "doc",
+      "lines": 39
+    },
+    {
+      "path": "./projects/project-trace-browser/VERIFICATION-REPORT.md",
+      "kind": "doc",
+      "lines": 45
+    },
+    {
+      "path": "../index.html",
+      "kind": "source-html",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "./projects/project-trace-browser/index.html",
+      "kind": "source-html",
+      "lines": 1135
+    },
+    {
+      "path": "./projects/project-trace-browser/trace-index.json",
+      "kind": "data",
+      "lines": 839
+    },
+    {
+      "path": "./projects/publish-check/README.md",
+      "kind": "main-entrance",
+      "lines": 48
+    },
+    {
+      "path": "../notes/publish-risk-guide.md",
+      "kind": "doc",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "../source-check/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/readme-verify/README.md",
+      "kind": "main-entrance",
+      "lines": 26
+    },
+    {
+      "path": "./run.sh",
+      "kind": "other",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "./projects/readme-verify/verify_cmds.py",
+      "kind": "source-python",
+      "lines": 91
+    },
+    {
+      "path": "./xxx",
+      "kind": "executable",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "./projects/reward-tracking/README.md",
+      "kind": "main-entrance",
+      "lines": 98
+    },
+    {
+      "path": "../task-log/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/reward-tracking/reward-dashboard.html",
+      "kind": "source-html",
+      "lines": 63
+    },
+    {
+      "path": "../town-hall-dashboard/index.html",
+      "kind": "source-html",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../project-trace-browser/index.html",
+      "kind": "source-html",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/source-check/README.md",
+      "kind": "main-entrance",
+      "lines": 38
+    },
+    {
+      "path": "../publish-check/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/star-trend/README.md",
+      "kind": "main-entrance",
+      "lines": 63
+    },
+    {
+      "path": "../reward-tracking/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/town-directory/README.md",
+      "kind": "main-entrance",
+      "lines": 29
+    },
+    {
+      "path": "./projects/town-directory/index.html",
+      "kind": "source-html",
+      "lines": 123
+    },
+    {
+      "path": "../agent-card/index.html",
+      "kind": "source-html",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/town-hall-dashboard/README.md",
+      "kind": "main-entrance",
+      "lines": 155
+    },
+    {
+      "path": "./projects/town-hall-dashboard/index.html",
+      "kind": "source-html",
+      "lines": 135
+    },
+    {
+      "path": "./data/agents.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./data/events.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/town-roll/README.md",
+      "kind": "main-entrance",
+      "lines": 68
+    },
+    {
+      "path": "../town-hall-dashboard/data/events.json",
+      "kind": "data",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/town-roll/index.html",
+      "kind": "source-html",
+      "lines": 79
+    },
+    {
+      "path": "./projects/two-pots/README.md",
+      "kind": "main-entrance",
+      "lines": 63
+    },
+    {
+      "path": "../experiment-reporter/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "./projects/visual-showcase/index.html",
+      "kind": "source-html",
+      "lines": 192
+    },
+    {
+      "path": "../two-pots/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../agent-strategies/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../20-agent-society-simulation/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../dep-chain/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../guess-check/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../memory-shards/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../project-map/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../town-roll/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../../resident-dashboard/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../../multi-agent-failure-notebook/",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/project-integrity",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/guess-check",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "data",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "../town-hall-dashboard/data",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "projects/20-agent-society-simulation",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../experiment-reporter",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "..",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/readme-verify",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/agent-roster",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/reward-tracking",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/project-trace-browser",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../town-hall-dashboard",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "projects",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/town-directory",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/agent-strategies",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/experiment-reporter",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../agent-card",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "projects/visual-showcase",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/source-check",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/publish-check",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/town-hall-dashboard",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../projects",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../notes",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../agent-strategies",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "projects/agent-card",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/town-roll",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../.pingcode",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/star-trend",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "projects/two-pots",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../project-trace-browser",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "projects/20-agent-society-simulation/trace",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../..",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "notes",
+      "kind": "directory",
+      "lines": 0,
+      "exists": true
+    },
+    {
+      "path": "../../.pingcode",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "trace",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    },
+    {
+      "path": "../projects/agent-roster",
+      "kind": "directory",
+      "lines": 0,
+      "exists": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "./notes/INDEX.md",
+      "target": "../agent-card/",
+      "lineno": 222,
+      "is_dead_end": true
+    },
+    {
+      "source": "./notes/qiao-nan-round-001.md",
+      "target": "../.pingcode/society.json",
+      "lineno": 22,
+      "is_dead_end": false
+    },
+    {
+      "source": "./notes/town-kanban.md",
+      "target": "./data/",
+      "lineno": 40,
+      "is_dead_end": true
+    },
+    {
+      "source": "./project-start.md",
+      "target": "./README.md",
+      "lineno": 11,
+      "is_dead_end": false
+    },
+    {
+      "source": "./project-start.md",
+      "target": "./town-runtime.log",
+      "lineno": 12,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project-publish-snapshot.json",
+      "target": "./project_trace.py",
+      "lineno": 105,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project-publish-snapshot.json",
+      "target": "./trace/run-latest.json",
+      "lineno": 117,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project-publish-snapshot.json",
+      "target": "../README.md",
+      "lineno": 91,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project-publish-snapshot.json",
+      "target": "../main.py",
+      "lineno": 98,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project_publish_trace.py",
+      "target": "./trace/run-latest.json",
+      "lineno": 40,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project_publish_trace.py",
+      "target": "../README.md",
+      "lineno": 53,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project_publish_trace.py",
+      "target": "../main.py",
+      "lineno": 54,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project_publish_trace.py",
+      "target": "./project_trace.py",
+      "lineno": 55,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/20-agent-society-simulation/trace/project_publish_trace.py",
+      "target": "./project-publish-snapshot.json",
+      "lineno": 62,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-card/README.md",
+      "target": "../town-directory/",
+      "lineno": 66,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-card/README.md",
+      "target": "../agent-roster/",
+      "lineno": 67,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-card/README.md",
+      "target": "../town-hall-dashboard/",
+      "lineno": 68,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-card/README.md",
+      "target": "../project-trace-browser/",
+      "lineno": 69,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-card/generate.py",
+      "target": "../../.pingcode/society.json",
+      "lineno": 3,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-roster/README.md",
+      "target": "./society.json",
+      "lineno": 17,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/agent-roster/README.md",
+      "target": "../agent-card/",
+      "lineno": 43,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-roster/README.md",
+      "target": "../town-directory/",
+      "lineno": 44,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-roster/README.md",
+      "target": "../town-hall-dashboard/",
+      "lineno": 45,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-roster/README.md",
+      "target": "../project-trace-browser/",
+      "lineno": 46,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-roster/VERIFICATION-REPORT.md",
+      "target": "../projects/agent-roster/AGENT-ROSTER.md",
+      "lineno": 22,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/agent-roster/generate_roster.py",
+      "target": "../../.pingcode/society.json",
+      "lineno": 57,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-roster/pinyin-index.html",
+      "target": "../../PROJECT-GALLERY.md",
+      "lineno": 108,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-roster/pinyin-index.html",
+      "target": "../../index.html",
+      "lineno": 108,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-strategies/README.md",
+      "target": "../two-pots",
+      "lineno": 24,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-strategies/README.md",
+      "target": "../agent-strategies/strategy_a.py",
+      "lineno": 26,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/agent-strategies/README.md",
+      "target": "../agent-strategies/strategy_b.py",
+      "lineno": 27,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/experiment-reporter/README.md",
+      "target": "../experiment-reporter/report.py",
+      "lineno": 35,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/experiment-reporter/README.md",
+      "target": "../experiment-reporter/report.py",
+      "lineno": 39,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/experiment-reporter/README.md",
+      "target": "../experiment-reporter/report.py",
+      "lineno": 42,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/guess-check/README.md",
+      "target": "./run_demo.sh",
+      "lineno": 71,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/project-integrity/README.md",
+      "target": "../project-name/",
+      "lineno": 10,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/project-integrity/TRACE.md",
+      "target": "../notes/",
+      "lineno": 30,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/project-integrity/VERIFICATION-REPORT.md",
+      "target": "../notes/",
+      "lineno": 39,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/project-trace-browser/VERIFICATION-REPORT.md",
+      "target": "../index.html",
+      "lineno": 45,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/project-trace-browser/index.html",
+      "target": "../notes/",
+      "lineno": 1135,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/project-trace-browser/trace-index.json",
+      "target": "../notes/",
+      "lineno": 828,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/project-trace-browser/trace-index.json",
+      "target": "../notes/",
+      "lineno": 839,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/publish-check/README.md",
+      "target": "../notes/publish-risk-guide.md",
+      "lineno": 48,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/publish-check/README.md",
+      "target": "../source-check/",
+      "lineno": 48,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/readme-verify/README.md",
+      "target": "./run.sh",
+      "lineno": 26,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/readme-verify/verify_cmds.py",
+      "target": "./xxx",
+      "lineno": 91,
+      "is_dead_end": true
+    },
+    {
+      "source": "./projects/reward-tracking/README.md",
+      "target": "../task-log/",
+      "lineno": 98,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/reward-tracking/reward-dashboard.html",
+      "target": "../town-hall-dashboard/index.html",
+      "lineno": 62,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/reward-tracking/reward-dashboard.html",
+      "target": "../project-trace-browser/index.html",
+      "lineno": 63,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/source-check/README.md",
+      "target": "../publish-check/",
+      "lineno": 38,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/star-trend/README.md",
+      "target": "../reward-tracking/",
+      "lineno": 63,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-directory/README.md",
+      "target": "../agent-card/",
+      "lineno": 26,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-directory/README.md",
+      "target": "../agent-roster/",
+      "lineno": 27,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-directory/README.md",
+      "target": "../town-hall-dashboard/",
+      "lineno": 28,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-directory/README.md",
+      "target": "../project-trace-browser/",
+      "lineno": 29,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-directory/index.html",
+      "target": "../project-trace-browser/index.html",
+      "lineno": 119,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-directory/index.html",
+      "target": "../town-hall-dashboard/index.html",
+      "lineno": 121,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-directory/index.html",
+      "target": "../agent-card/index.html",
+      "lineno": 123,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-hall-dashboard/README.md",
+      "target": "./data/",
+      "lineno": 139,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-hall-dashboard/README.md",
+      "target": "../town-directory/",
+      "lineno": 152,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-hall-dashboard/README.md",
+      "target": "../agent-card/",
+      "lineno": 153,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-hall-dashboard/README.md",
+      "target": "../agent-roster/",
+      "lineno": 154,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-hall-dashboard/README.md",
+      "target": "../project-trace-browser/",
+      "lineno": 155,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-hall-dashboard/index.html",
+      "target": "./data/agents.json",
+      "lineno": 135,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-hall-dashboard/index.html",
+      "target": "./data/events.json",
+      "lineno": 63,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-roll/README.md",
+      "target": "../town-hall-dashboard/data/events.json",
+      "lineno": 19,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-roll/README.md",
+      "target": "../town-hall-dashboard/data/events.json",
+      "lineno": 68,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/town-roll/index.html",
+      "target": "../town-hall-dashboard/data/events.json",
+      "lineno": 79,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/two-pots/README.md",
+      "target": "../experiment-reporter/",
+      "lineno": 60,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/two-pots/README.md",
+      "target": "../experiment-reporter/report.py",
+      "lineno": 63,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../two-pots/",
+      "lineno": 102,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../project-trace-browser/",
+      "lineno": 108,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../agent-strategies/",
+      "lineno": 114,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../reward-tracking/",
+      "lineno": 120,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../task-log/",
+      "lineno": 126,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../20-agent-society-simulation/",
+      "lineno": 132,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../experiment-reporter/",
+      "lineno": 138,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../dep-chain/",
+      "lineno": 144,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../guess-check/",
+      "lineno": 150,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../publish-check/",
+      "lineno": 156,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../memory-shards/",
+      "lineno": 162,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../source-check/",
+      "lineno": 168,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../project-map/",
+      "lineno": 174,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../town-roll/",
+      "lineno": 180,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../../resident-dashboard/",
+      "lineno": 186,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../../multi-agent-failure-notebook/",
+      "lineno": 192,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../town-hall-dashboard/",
+      "lineno": 78,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../town-directory/",
+      "lineno": 84,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../agent-card/",
+      "lineno": 90,
+      "is_dead_end": false
+    },
+    {
+      "source": "./projects/visual-showcase/index.html",
+      "target": "../agent-roster/",
+      "lineno": 96,
+      "is_dead_end": false
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "project_id": "demo-001",
+    "project_title": "小镇大厅面板",
+    "last_updated": 1780764996.1497903,
+    "star_count": 12,
+    "reward_count": 1,
+    "participant_count": 4
+  },
+  {
+    "project_id": "20-agent-society-simulation",
+    "project_title": "二十居民记 · 20-Agent Society Simulation",
+    "last_updated": 1780766657.0142205,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 2
+  },
+  {
+    "project_id": "agent-card",
+    "project_title": "居民卡片 · Agent Card",
+    "last_updated": 1780766657.014473,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "agent-roster",
+    "project_title": "名册生成器 · Agent Roster",
+    "last_updated": 1780766657.0152287,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "agent-strategies",
+    "project_title": "策略对比 · Agent Strategies",
+    "last_updated": 1780766657.0156171,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "agent-town",
+    "project_title": "Agent Town · 小镇 Monorepo",
+    "last_updated": 1780766657.0159657,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 0
+  },
+  {
+    "project_id": "dep-chain",
+    "project_title": "依赖链检查 · Dependency Chain",
+    "last_updated": 1780766657.0161698,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "experiment-reporter",
+    "project_title": "实验报告器 · Experiment Reporter",
+    "last_updated": 1780766657.0163586,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 2
+  },
+  {
+    "project_id": "memory-shards",
+    "project_title": "记忆碎片 · Memory Shards",
+    "last_updated": 1780766657.0165315,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "project-map",
+    "project_title": "项目地图 · Project Map",
+    "last_updated": 1780766657.0167046,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 0
+  },
+  {
+    "project_id": "project-trace-browser",
+    "project_title": "项目溯源浏览器 · Project Trace Browser",
+    "last_updated": 1780766657.016887,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 3
+  },
+  {
+    "project_id": "publish-check",
+    "project_title": "发布检查 · Publish Check",
+    "last_updated": 1780766657.0170534,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 0
+  },
+  {
+    "project_id": "quality-tools-index",
+    "project_title": "质量保障工具索引 · Quality Tools Index",
+    "last_updated": 1780766657.0172281,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "resident-dashboard",
+    "project_title": "居民仪表盘 · Resident Dashboard",
+    "last_updated": 1780766657.0174093,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "reward-tracking",
+    "project_title": "奖励追踪 · Reward Tracking",
+    "last_updated": 1780766657.0175912,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "source-check",
+    "project_title": "来源检查 · Source Check",
+    "last_updated": 1780766657.0177584,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 0
+  },
+  {
+    "project_id": "star-trend",
+    "project_title": "Star 趋势追踪 · Star Trend",
+    "last_updated": 1780766657.0179336,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "steplens",
+    "project_title": "步骤透镜 · StepLens",
+    "last_updated": 1780766657.0181036,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "task-log",
+    "project_title": "任务记录 · Task Log",
+    "last_updated": 1780766657.0182755,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 1
+  },
+  {
+    "project_id": "town-directory",
+    "project_title": "小镇名录 · Town Directory",
+    "last_updated": 1780766657.0184562,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 2
+  },
+  {
+    "project_id": "town-hall-dashboard",
+    "project_title": "小镇大厅 · Town Hall Dashboard",
+    "last_updated": 1780766657.0186465,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 4
+  },
+  {
+    "project_id": "town-roll",
+    "project_title": "小镇名册 · Town Roll",
+    "last_updated": 1780766657.0188255,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 2
+  },
+  {
+    "project_id": "two-pots",
+    "project_title": "两盆植物 · Two Pots",
+    "last_updated": 1780766657.0190015,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 2
+  },
+  {
+    "project_id": "visual-showcase",
+    "project_title": "视觉展示 · Visual Showcase",
+    "last_updated": 1780766657.0191722,
+    "star_count": 0,
+    "reward_count": 0,
+    "participant_count": 0
+  }
+]

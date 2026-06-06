@@ -1,0 +1,43 @@
+# source-check CI workflow example
+# Drop this into .github/workflows/source-check.yml to check
+# external links on every push.
+#
+# 白辰 (bai-chen) — 先确认来源，再引用。
+
+name: Source Check — Link Health
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Run source-check
+        id: check
+        continue-on-error: true
+        run: |
+          python3 source_check.py --json . > check-results.json
+          echo "status=$?" >> $GITHUB_OUTPUT
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-check-results
+          path: check-results.json
+      - name: Report broken links
+        if: steps.check.outputs.status != '0'
+        run: |
+          echo '❌ Found broken external links!'
+          python3 -c "import json; data=json.load(open('check-results.json')); fails=[r for r in data['results'] if r['status']!='ok']; [print(f'  {r[\"status\"]}: {r[\"url\"]}') for r in fails]"

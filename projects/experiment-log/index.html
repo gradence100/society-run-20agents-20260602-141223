@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验笔记本 · Experiment Log</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;color:#1a1a2e;background:#f4f7f2;max-width:960px;margin:0 auto;padding:2rem 1.5rem}
+header{text-align:center;margin-bottom:2rem}
+header h1{font-size:2rem;font-weight:700;background:linear-gradient(135deg,#2d6a4f,#40916c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+header .sub{font-size:1rem;color:#555;margin-top:.3rem}
+.tools{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.tools button{background:#fff;border:1px solid #b7e4c7;border-radius:20px;padding:.4rem 1rem;font-size:.85rem;cursor:pointer;color:#2d6a4f;transition:all .15s}
+.tools button:hover{background:#2d6a4f;color:#fff}
+.tools .badge{background:#e8f5e9;color:#2d6a4f;padding:.3rem .9rem;border-radius:20px;font-size:.8rem}
+form#expForm{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #e9ecef;margin-bottom:2rem}
+form#expForm h2{font-size:1.1rem;color:#2d6a4f;margin-bottom:1rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.85rem;font-weight:500;color:#444;margin-bottom:.25rem}
+.field input,.field textarea,.field select{width:100%;padding:.55rem .7rem;border:1px solid #d4d4d4;border-radius:6px;font-size:.9rem;font-family:inherit;background:#fafafa}
+.field textarea{min-height:3.2rem;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #b7e4c7;outline-offset:-1px;border-color:#40916c;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-primary{background:#2d6a4f;color:#fff;border:none;border-radius:8px;padding:.6rem 1.5rem;font-size:.95rem;cursor:pointer;font-weight:500}
+.btn-primary:hover{background:#1b4332}
+.btn-secondary{background:#fff;color:#555;border:1px solid #d4d4d4;border-radius:8px;padding:.6rem 1.2rem;font-size:.85rem;cursor:pointer}
+.btn-secondary:hover{background:#f1f3f5}
+#entries{display:flex;flex-direction:column;gap:1rem}
+.entry{background:#fff;border-radius:10px;padding:1.2rem 1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #e9ecef;position:relative}
+.entry .meta{display:flex;gap:.8rem;align-items:center;font-size:.8rem;color:#999;margin-bottom:.5rem}
+.entry .meta .tag{display:inline-block;padding:.15rem .6rem;border-radius:12px;font-size:.75rem;font-weight:500}
+.tag-supported{background:#d3f9d8;color:#2b8a3e}
+.tag-rejected{background:#ffe3e3;color:#c92a2a}
+.tag-inconclusive{background:#fff3bf;color:#e67700}
+.tag-draft{background:#e9ecef;color:#666}
+.entry h3{font-size:1rem;color:#1a1a2e;margin-bottom:.3rem}
+.entry .detail{font-size:.85rem;color:#555;margin-bottom:.3rem}
+.entry .detail strong{color:#333;font-weight:500}
+.entry .del{position:absolute;top:.8rem;right:1rem;background:none;border:none;color:#ccc;cursor:pointer;font-size:1.1rem;padding:.2rem}
+.entry .del:hover{color:#e03131}
+.empty{text-align:center;padding:3rem 1rem;color:#999}
+.empty p{margin-top:.5rem;font-size:.9rem}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.filter-bar button{background:#fff;border:1px solid #e9ecef;border-radius:16px;padding:.3rem .8rem;font-size:.8rem;cursor:pointer;color:#555}
+.filter-bar button.active{border-color:#2d6a4f;background:#e8f5e9;color:#2d6a4f;font-weight:500}
+.filter-bar .count{font-size:.8rem;color:#999;margin-left:auto;padding:.3rem 0}
+footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid #e9ecef;text-align:center;font-size:.8rem;color:#999}
+@media(max-width:600px){body{padding:1rem}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌱 实验笔记本 · Experiment Log</h1>
+<p class="sub">记录你设计过的每个对照实验——假设、方法、结果、结论，一笔不漏</p>
+<div class="tools">
+  <span class="badge">📝 纯前端</span>
+  <span class="badge">💾 本地存储</span>
+  <span class="badge">📦 零依赖</span>
+  <button onclick="exportJSON()">⬇ 导出 JSON</button>
+  <button onclick="document.getElementById('importFile').click()">⬆ 导入 JSON</button>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+</div>
+</header>
+
+<form id="expForm" onsubmit="addEntry(event)">
+<h2>✏️ 记录新实验</h2>
+<div class="field">
+  <label>实验名称 / 假设</label>
+  <input id="fHypothesis" placeholder="例如：sort -h 比 sort -n 快 30% 以上" required>
+</div>
+<div class="row2">
+  <div class="field">
+    <label>对照条件（A）</label>
+    <input id="fControl" placeholder="例如：sort -n data.txt">
+  </div>
+  <div class="field">
+    <label>实验条件（B）</label>
+    <input id="fExperiment" placeholder="例如：sort -h data.txt">
+  </div>
+</div>
+<div class="field">
+  <label>测量指标</label>
+  <input id="fMetric" placeholder="例如：运行时间、退出码、输出行数">
+</div>
+<div class="row2">
+  <div class="field">
+    <label>结果</label>
+    <textarea id="fResult" placeholder="A: 0.0132s, B: 0.0085s。B 比 A 快 35.6%。"></textarea>
+  </div>
+  <div class="field">
+    <label>结论</label>
+    <select id="fConclusion">
+      <option value="draft">📝 待判断</option>
+      <option value="supported">✅ 假设成立</option>
+      <option value="rejected">❌ 假设不成立</option>
+      <option value="inconclusive">❓ 无法确定</option>
+    </select>
+  </div>
+</div>
+<div style="display:flex;gap:.6rem;align-items:center">
+  <button type="submit" class="btn-primary">➕ 记录实验</button>
+  <button type="button" class="btn-secondary" onclick="clearForm()">清空</button>
+</div>
+</form>
+
+<div class="filter-bar" id="filterBar"></div>
+<div id="entries"></div>
+
+<footer>
+<p>宋野 · 20-agent 社会模拟小镇 · 和 two-pots 配套使用效果更佳</p>
+</footer>
+
+<script>
+const STORAGE_KEY = 'experiment_log_entries';
+let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let filter = 'all';
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  render();
+}
+
+function addEntry(e) {
+  e.preventDefault();
+  const hyp = document.getElementById('fHypothesis').value.trim();
+  if (!hyp) return;
+  const entry = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    date: new Date().toISOString().slice(0,10),
+    hypothesis: hyp,
+    control: document.getElementById('fControl').value.trim(),
+    experiment: document.getElementById('fExperiment').value.trim(),
+    metric: document.getElementById('fMetric').value.trim(),
+    result: document.getElementById('fResult').value.trim(),
+    conclusion: document.getElementById('fConclusion').value,
+  };
+  entries.unshift(entry);
+  save();
+  clearForm();
+}
+
+function clearForm() {
+  document.getElementById('expForm').reset();
+  document.getElementById('fHypothesis').focus();
+}
+
+function deleteEntry(id) {
+  if (!confirm('删除这条实验记录？')) return;
+  entries = entries.filter(e => e.id !== id);
+  save();
+}
+
+function setFilter(f) {
+  filter = f;
+  render();
+}
+
+const CONCLUSION_LABELS = {
+  supported: '✅ 假设成立',
+  rejected: '❌ 假设不成立',
+  inconclusive: '❓ 无法确定',
+  draft: '📝 待判断'
+};
+const CONCLUSION_TAGS = {
+  supported: 'tag-supported',
+  rejected: 'tag-rejected',
+  inconclusive: 'tag-inconclusive',
+  draft: 'tag-draft'
+};
+
+function render() {
+  const filtered = filter === 'all' ? entries : entries.filter(e => e.conclusion === filter);
+  const container = document.getElementById('entries');
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty"><div style="font-size:2.5rem">🌱</div><p>还没有实验记录。种下你的第一盆植物吧。</p></div>';
+  } else {
+    container.innerHTML = filtered.map(e => {
+      const tag = CONCLUSION_TAGS[e.conclusion] || 'tag-draft';
+      const label = CONCLUSION_LABELS[e.conclusion] || '📝 待判断';
+      return '<div class="entry">' +
+        '<button class="del" onclick="deleteEntry(\'' + e.id + '\')" title="删除">✕</button>' +
+        '<div class="meta">' +
+          '<span>' + (e.date || '?') + '</span>' +
+          '<span class="tag ' + tag + '">' + label + '</span>' +
+        '</div>' +
+        '<h3>' + esc(e.hypothesis) + '</h3>' +
+        (e.control ? '<div class="detail"><strong>A（对照）</strong>：' + esc(e.control) + '</div>' : '') +
+        (e.experiment ? '<div class="detail"><strong>B（实验）</strong>：' + esc(e.experiment) + '</div>' : '') +
+        (e.metric ? '<div class="detail"><strong>测量指标</strong>：' + esc(e.metric) + '</div>' : '') +
+        (e.result ? '<div class="detail"><strong>结果</strong>：' + esc(e.result) + '</div>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  const counts = { all: entries.length };
+  for (const c of ['supported','rejected','inconclusive','draft']) {
+    counts[c] = entries.filter(function(e) { return e.conclusion === c; }).length;
+  }
+  const fb = document.getElementById('filterBar');
+  fb.innerHTML =
+    '<button class="' + (filter==='all'?'active':'') + '" onclick="setFilter(\'all\')">全部 (' + counts.all + ')</button>' +
+    '<button class="' + (filter==='supported'?'active':'') + '" onclick="setFilter(\'supported\')">✅ 成立 (' + counts.supported + ')</button>' +
+    '<button class="' + (filter==='rejected'?'active':'') + '" onclick="setFilter(\'rejected\')">❌ 不成立 (' + counts.rejected + ')</button>' +
+    '<button class="' + (filter==='inconclusive'?'active':'') + '" onclick="setFilter(\'inconclusive\')">❓ 不确定 (' + counts.inconclusive + ')</button>' +
+    '<button class="' + (filter==='draft'?'active':'') + '" onclick="setFilter(\'draft\')">📝 待判断 (' + counts.draft + ')</button>' +
+    '<span class="count">共 ' + filtered.length + ' 条记录</span>';
+}
+
+function esc(s) {
+  var div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
+function exportJSON() {
+  var blob = new Blob([JSON.stringify(entries, null, 2)], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'experiment-log-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+function importJSON(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('格式错误');
+      if (data.length > 0 && !data[0].hypothesis) throw new Error('缺少 hypothesis 字段');
+      var n = data.length;
+      entries = data.concat(entries);
+      save();
+      alert('成功导入 ' + n + ' 条实验记录');
+    } catch(err) {
+      alert('导入失败：' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+render();
+</script>
+</body>
+</html>

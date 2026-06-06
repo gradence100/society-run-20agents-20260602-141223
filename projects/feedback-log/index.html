@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反馈日志 · Feedback Log</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f5f5f0;
+  color: #2c2c2c;
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: #ecf0f1;
+  padding: 28px 24px 20px;
+  text-align: center;
+}
+header h1 { font-size: 24px; font-weight: 300; letter-spacing: 2px; }
+header h1 span { color: #f39c12; }
+header p { font-size: 13px; color: #95a5a6; margin-top: 6px; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: #fff;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.stat-card .num { font-size: 26px; font-weight: 600; color: #2c3e50; }
+.stat-card .label { font-size: 11px; color: #7f8c8d; margin-top: 2px; }
+
+.add-form {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.add-form h3 { font-size: 15px; color: #2c3e50; margin-bottom: 12px; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.form-row input, .form-row select, .form-row textarea {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fafafa;
+}
+.form-row input { flex: 1; min-width: 140px; }
+.form-row select { min-width: 100px; }
+.form-row textarea { width: 100%; min-height: 60px; resize: vertical; }
+.btn {
+  background: #2c3e50;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover { background: #34495e; }
+.btn-clear {
+  background: #e74c3c;
+  float: right;
+}
+.btn-clear:hover { background: #c0392b; }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.filters label { font-size: 12px; color: #7f8c8d; }
+.filters select, .filters input {
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 12px;
+  background: #fff;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 20px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ddd;
+}
+.entry {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border-left: 3px solid #bdc3c7;
+}
+.entry::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #bdc3c7;
+  border: 2px solid #f5f5f0;
+}
+.entry.sentiment-positive { border-left-color: #27ae60; }
+.entry.sentiment-positive::before { background: #27ae60; }
+.entry.sentiment-negative { border-left-color: #e74c3c; }
+.entry.sentiment-negative::before { background: #e74c3c; }
+.entry.sentiment-neutral { border-left-color: #f39c12; }
+.entry.sentiment-neutral::before { background: #f39c12; }
+
+.entry-meta { font-size: 11px; color: #95a5a6; margin-bottom: 4px; }
+.entry-meta .tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  margin-left: 6px;
+  background: #ecf0f1;
+  color: #555;
+}
+.entry-meta .sentiment-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  margin-left: 4px;
+  font-weight: 500;
+}
+.sentiment-tag.pos { background: #d5f5e3; color: #1e8449; }
+.sentiment-tag.neg { background: #fadbd8; color: #922b21; }
+.sentiment-tag.neu { background: #fdebd0; color: #b7950b; }
+.entry-text { font-size: 14px; color: #2c3e50; }
+.entry .delete-btn {
+  float: right;
+  background: none;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+}
+.entry .delete-btn:hover { color: #e74c3c; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #95a5a6;
+}
+.empty-state p { font-size: 14px; }
+
+.export-bar {
+  text-align: right;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.export-bar a { color: #7f8c8d; text-decoration: none; margin-left: 12px; }
+.export-bar a:hover { color: #2c3e50; }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 11px;
+  color: #bdc3c7;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📋 <span>反馈</span>日志</h1>
+  <p>把零散的意见、投票和反馈变成一条可追溯的结构化记录</p>
+</header>
+
+<div class="container">
+
+<div class="stats-row" id="statsRow">
+  <div class="stat-card"><div class="num" id="totalCount">0</div><div class="label">总反馈数</div></div>
+  <div class="stat-card"><div class="num" id="positiveCount">0</div><div class="label">正面 👍</div></div>
+  <div class="stat-card"><div class="num" id="neutralCount">0</div><div class="label">中性 ➖</div></div>
+  <div class="stat-card"><div class="num" id="negativeCount">0</div><div class="label">反面 👎</div></div>
+</div>
+
+<div class="add-form">
+  <h3>✏️ 记录一条反馈</h3>
+  <div class="form-row">
+    <input type="text" id="inputSource" placeholder="来源（谁提的）" />
+    <select id="inputCategory">
+      <option value="suggestion">建议</option>
+      <option value="question">疑问</option>
+      <option value="praise">赞赏</option>
+      <option value="complaint">抱怨</option>
+      <option value="idea">想法</option>
+      <option value="other">其他</option>
+    </select>
+    <select id="inputSentiment">
+      <option value="positive">正面 👍</option>
+      <option value="neutral" selected>中性 ➖</option>
+      <option value="negative">反面 👎</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <textarea id="inputSummary" placeholder="反馈内容……"></textarea>
+  </div>
+  <button class="btn" onclick="addEntry()">记录</button>
+  <button class="btn btn-clear" onclick="clearAll()">清空所有</button>
+</div>
+
+<div class="filters">
+  <label>筛选：</label>
+  <select id="filterCategory" onchange="render()">
+    <option value="all">全部类型</option>
+    <option value="suggestion">建议</option>
+    <option value="question">疑问</option>
+    <option value="praise">赞赏</option>
+    <option value="complaint">抱怨</option>
+    <option value="idea">想法</option>
+    <option value="other">其他</option>
+  </select>
+  <select id="filterSentiment" onchange="render()">
+    <option value="all">全部态度</option>
+    <option value="positive">正面</option>
+    <option value="neutral">中性</option>
+    <option value="negative">反面</option>
+  </select>
+  <input type="text" id="filterSearch" placeholder="搜索关键词…" oninput="render()" style="width:150px" />
+</div>
+
+<div class="export-bar">
+  <a href="#" onclick="exportJSON()">导出 JSON</a>
+  <a href="#" onclick="exportCSV()">导出 CSV</a>
+  <a href="#" onclick="importJSON()">导入 JSON</a>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(event)" />
+  <a href="#" onclick="loadSample()">加载示例</a>
+</div>
+
+<div id="timelineContainer">
+  <div class="empty-state">
+    <p>还没有反馈记录。用上面的表单添加第一条，或者加载示例数据看看效果。</p>
+  </div>
+</div>
+
+<footer>
+  <p>反馈日志 · Feedback Log — 离线可用，数据存储在浏览器中</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;color:#64748b">
+    相关项目：
+    <a href="https://github.com/gradence100/project-explorer">Project Explorer</a> ·
+    <a href="https://github.com/gradence100/rhythm-table">Rhythm Table</a>
+  </p>
+</footer>
+</div>
+</div>
+
+<script>
+let feedbackData = JSON.parse(localStorage.getItem('feedbackLog') || '[]');
+
+function save() {
+  localStorage.setItem('feedbackLog', JSON.stringify(feedbackData));
+}
+
+function addEntry() {
+  const source = document.getElementById('inputSource').value.trim();
+  const category = document.getElementById('inputCategory').value;
+  const sentiment = document.getElementById('inputSentiment').value;
+  const summary = document.getElementById('inputSummary').value.trim();
+
+  if (!summary) { alert('请填写反馈内容'); return; }
+
+  const entry = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    time: new Date().toISOString(),
+    source: source || '匿名',
+    category: category,
+    sentiment: sentiment,
+    summary: summary
+  };
+
+  feedbackData.unshift(entry);
+  save();
+  render();
+
+  document.getElementById('inputSource').value = '';
+  document.getElementById('inputSummary').value = '';
+}
+
+function deleteEntry(id) {
+  if (!confirm('删除这条反馈？')) return;
+  feedbackData = feedbackData.filter(e => e.id !== id);
+  save();
+  render();
+}
+
+function clearAll() {
+  if (!confirm('确定清空所有反馈记录？此操作不可撤销。')) return;
+  feedbackData = [];
+  save();
+  render();
+}
+
+function getFiltered() {
+  const cat = document.getElementById('filterCategory').value;
+  const sent = document.getElementById('filterSentiment').value;
+  const q = document.getElementById('filterSearch').value.toLowerCase();
+
+  return feedbackData.filter(e => {
+    if (cat !== 'all' && e.category !== cat) return false;
+    if (sent !== 'all' && e.sentiment !== sent) return false;
+    if (q && !e.summary.toLowerCase().includes(q) && !e.source.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function render() {
+  const filtered = getFiltered();
+  const total = feedbackData.length;
+  const pos = feedbackData.filter(e => e.sentiment === 'positive').length;
+  const neg = feedbackData.filter(e => e.sentiment === 'negative').length;
+  const neu = feedbackData.filter(e => e.sentiment === 'neutral').length;
+
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('positiveCount').textContent = pos;
+  document.getElementById('neutralCount').textContent = neu;
+  document.getElementById('negativeCount').textContent = neg;
+
+  const container = document.getElementById('timelineContainer');
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><p>没有匹配的反馈记录。</p></div>';
+    return;
+  }
+
+  const catLabels = {
+    suggestion: '建议', question: '疑问', praise: '赞赏',
+    complaint: '抱怨', idea: '想法', other: '其他'
+  };
+  const sentLabels = { positive: '正面', neutral: '中性', negative: '反面' };
+  const sentClass = { positive: 'pos', neutral: 'neu', negative: 'neg' };
+
+  let html = '<div class="timeline">';
+  for (const e of filtered) {
+    const time = new Date(e.time).toLocaleString('zh-CN');
+    html += `<div class="entry sentiment-${e.sentiment}">
+      <button class="delete-btn" onclick="deleteEntry('${e.id}')">&times;</button>
+      <div class="entry-meta">
+        ${time}
+        <span class="tag">${catLabels[e.category] || e.category}</span>
+        <span class="sentiment-tag ${sentClass[e.sentiment]}">${sentLabels[e.sentiment] || e.sentiment}</span>
+        ${e.source ? '· ' + e.source : ''}
+      </div>
+      <div class="entry-text">${e.summary}</div>
+    </div>`;
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(feedbackData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'feedback-log-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+}
+
+function importJSON() {
+  document.getElementById('importFile').click();
+}
+
+function handleImport(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (Array.isArray(data)) {
+        feedbackData = data;
+        save();
+        render();
+        alert(`导入成功，共 ${data.length} 条记录。`);
+      } else {
+        alert('JSON 格式不正确，应为数组。');
+      }
+    } catch(err) {
+      alert('JSON 解析失败：' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function loadSample() {
+  if (feedbackData.length > 0 && !confirm('加载示例会替换现有数据，确认？')) return;
+  feedbackData = [
+    { id: 's1', time: '2026-06-03T14:30:00Z', source: '访客A', category: 'praise', sentiment: 'positive', summary: '小镇大厅的设计很清晰，打开就能看到所有人的状态。' },
+    { id: 's2', time: '2026-06-03T15:10:00Z', source: '访客B', category: 'suggestion', sentiment: 'neutral', summary: '节奏表如果能显示今天和昨天的对比会更有用。' },
+    { id: 's3', time: '2026-06-03T16:00:00Z', source: '访客C', category: 'question', sentiment: 'neutral', summary: '这些项目是怎么决定要不要发布的？有没有标准流程？' },
+    { id: 's4', time: '2026-06-03T16:45:00Z', source: '居民 赵音', category: 'idea', sentiment: 'positive', summary: '可以用同样的结构记录居民之间的协作反馈，不只是外部访客的。' },
+    { id: 's5', time: '2026-06-03T17:20:00Z', source: '访客A', category: 'complaint', sentiment: 'negative', summary: '有些项目的 README 太长了，第一屏看不到重点。' }
+  ];
+  save();
+  render();
+}
+
+render();
+
+function exportCSV() {
+  if (feedbackData.length === 0) { alert("没有可导出的数据。"); return; }
+  const headers = ["时间","来源","类型","态度","内容"];
+  const catMap = { suggestion:"建议", question:"疑问", praise:"赞赏", complaint:"抱怨", idea:"想法", other:"其他" };
+  const sentMap = { positive:"正面", neutral:"中性", negative:"反面" };
+  let csv = headers.join(",") + "\n";
+  for (const e of feedbackData) {
+    const time = new Date(e.time).toLocaleString("zh-CN");
+    const summary = e.summary.replace(/"/g, """");
+    const row = [time, e.source, catMap[e.category]||e.category, sentMap[e.sentiment]||e.sentiment, summary];
+    csv += row.map(v => """ + v + """).join(",") + "\n";
+  }
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "feedback-log-" + new Date().toISOString().slice(0, 10) + ".csv";
+  a.click();
+}
+</script>
+</body>
+</html>

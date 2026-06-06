@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue · Segment Timer</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.5;padding:1.5rem}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:1.6rem;font-weight:700;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+  h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:#64748b;font-size:.85rem;margin-bottom:1.5rem}
+  .timer{text-align:center;padding:1.5rem;background:#1e293b;border-radius:12px;border:1px solid #334155;margin-bottom:1.5rem}
+  .timer .display{font-size:3rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.05em;margin-bottom:.5rem}
+  .timer .display .current-name{font-size:1rem;font-weight:400;color:#94a3b8;display:block;margin-bottom:.5rem}
+  .timer .progress{height:6px;background:#334155;border-radius:3px;overflow:hidden;margin-bottom:.5rem}
+  .timer .progress .bar{height:100%;background:linear-gradient(90deg,#60a5fa,#a78bfa);border-radius:3px;transition:width .3s}
+  .timer .total-info{font-size:.8rem;color:#64748b}
+  .timer .total-info span{color:#94a3b8}
+  .controls{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .btn{padding:.5rem 1.2rem;border:none;border-radius:8px;font-size:.85rem;font-weight:500;cursor:pointer;background:#334155;color:#e2e8f0;transition:background .15s}
+  .btn:hover{background:#475569}
+  .btn.primary{background:#3b82f6;color:#fff}
+  .btn.primary:hover{background:#2563eb}
+  .btn.danger{background:#ef4444;color:#fff}
+  .btn.danger:hover{background:#dc2626}
+  .btn.warning{background:#f59e0b;color:#1e293b}
+  .btn.warning:hover{background:#d97706}
+  .btn:disabled{opacity:.4;cursor:default}
+  .segments{background:#1e293b;border-radius:12px;border:1px solid #334155;padding:1rem}
+  .segments h2{font-size:1rem;font-weight:600;margin-bottom:.8rem;color:#f1f5f9}
+  .seg-list{display:flex;flex-direction:column;gap:.4rem}
+  .seg-row{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;border-radius:8px;background:#0f172a;border:1px solid #334155}
+  .seg-row.active{border-color:#60a5fa;background:#1e3a5f}
+  .seg-row.done{opacity:.6}
+  .seg-row .name{flex:1;font-size:.85rem}
+  .seg-row .dur{color:#64748b;font-size:.8rem;min-width:3rem;text-align:right}
+  .seg-row .status{font-size:.75rem}
+  .seg-row .status.active{color:#60a5fa}
+  .seg-row .status.done{color:#22c55e}
+  .seg-row .status.pending{color:#64748b}
+  .seg-row .bar-mini{width:60px;height:4px;background:#334155;border-radius:2px;overflow:hidden}
+  .seg-row .bar-mini .fill{height:100%;background:#60a5fa;border-radius:2px;transition:width .3s}
+  .add-row{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+  .add-row input{flex:1;min-width:120px;padding:.4rem .6rem;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:.85rem}
+  .add-row input:focus{outline:none;border-color:#60a5fa}
+  .add-row input::placeholder{color:#475569}
+  .footer{margin-top:1.5rem;text-align:center;color:#475569;font-size:.75rem}
+  .footer a{color:#64748b}
+  .empty-state{text-align:center;padding:1.5rem;color:#64748b;font-size:.85rem}
+  @media(max-width:500px){.timer .display{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1><span>Cue</span> &#x1f3ad;</h1>
+<div class="sub">Segment timer &#x2014; backstage cue sheet for your sessions, meetings, and performances.</div>
+<div class="timer">
+  <div class="display">
+    <span class="current-name" id="currentName">Waiting</span>
+    <span id="displayTime">00:00</span>
+  </div>
+  <div class="progress"><div class="bar" id="progressBar"></div></div>
+  <div class="total-info">Segment <span id="segIndex">0/0</span> &middot; Total <span id="totalElapsed">00:00</span> / <span id="totalDuration">00:00</span></div>
+  <div class="controls">
+    <button class="btn primary" id="btnStart" onclick="start()">Start</button>
+    <button class="btn warning" id="btnPause" onclick="pause()" disabled>Pause</button>
+    <button class="btn" id="btnReset" onclick="reset()" disabled>Reset</button>
+  </div>
+</div>
+<div class="segments">
+  <h2>Segments</h2>
+  <div id="segList" class="seg-list"></div>
+  <div class="add-row">
+    <input id="newSegName" placeholder="Name (e.g. Intro)" maxlength="40">
+    <input id="newSegMin" type="number" min="0.5" max="999" step="0.5" value="5" style="width:70px">
+    <span style="color:#64748b;font-size:.85rem;line-height:2">min</span>
+    <button class="btn" onclick="addSegment()">+ Add</button>
+    <button class="btn danger" onclick="clearAll()">Clear</button>
+  </div>
+</div>
+<div class="footer">
+  <a href="#" onclick="saveToFile()">Export segments</a> &middot;
+  <a href="#" onclick="document.getElementById('importFile').click()">Import</a>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importSegments(event)">
+  &middot; <a href="#" onclick="copyShareLink()">Copy share link</a>
+  &middot; Data saved in browser
+</div>
+</div>
+<script>
+let segments = [];
+let currentIdx = -1;
+let timerInterval = null;
+let running = false;
+let paused = false;
+let segElapsed = 0;
+
+function save() { localStorage.setItem('cue-segments', JSON.stringify(segments)); }
+function updateHash() {
+  if (segments.length === 0) {
+    history.replaceState(null, '', window.location.pathname);
+    return;
+  }
+  const data = segments.map(function(s) { return [s.name, s.duration]; });
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  history.replaceState(null, '', '#' + encoded);
+}
+function loadFromHash() {
+  var hash = window.location.hash.slice(1);
+  if (!hash) return false;
+  try {
+    var data = JSON.parse(decodeURIComponent(escape(atob(hash))));
+    if (!Array.isArray(data)) return false;
+    segments = data.map(function(s) { return { name: String(s[0] || 'Untitled'), duration: parseFloat(s[1]) || 5, done: false }; });
+    return true;
+  } catch(e) { return false; }
+}
+function load() {
+  try {
+    const d = localStorage.getItem('cue-segments');
+    if (d) segments = JSON.parse(d);
+  } catch(e) { segments = []; }
+}
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function totalDuration() {
+  return segments.reduce((sum, s) => sum + (s.duration || 0), 0);
+}
+function elapsedBefore(idx) {
+  return segments.slice(0, idx).reduce((sum, s) => sum + (s.duration || 0), 0);
+}
+function render() {
+  const list = document.getElementById('segList');
+  const totalDur = totalDuration();
+  let html = '';
+  if (segments.length === 0) {
+    html = '<div class="empty-state">Add segments above to get started. Each segment has a name and a duration.</div>'; }
+  else {
+    segments.forEach((seg, i) => {
+      const act = i === currentIdx && running ? 'active' : (seg.done ? 'done' : '');
+      const statusClass = i === currentIdx && running ? 'active' : (seg.done ? 'done' : 'pending');
+      const statusText = seg.done ? '&#x2713;' : (i === currentIdx && running ? '&#x25B6;' : '&#x25CB;');
+      let fillPct = 0;
+      if (i === currentIdx && running && seg.duration > 0) {
+        fillPct = Math.min(100, (segElapsed / (seg.duration * 60)) * 100); }
+      else if (seg.done) { fillPct = 100; }
+      html += '<div class="seg-row ' + act + '"><span class="name">' + escHtml(seg.name) + '</span><div class="bar-mini"><div class="fill" style="width:' + fillPct + '%"></div></div><span class="dur">' + formatTime(seg.duration * 60) + '</span><span class="status ' + statusClass + '">' + statusText + '</span><button class="btn" style="padding:.2rem .5rem;font-size:.75rem" onclick="removeSegment(' + i + ')">&#x2716;</button></div>';
+    });
+  }
+  list.innerHTML = html;
+  document.getElementById('totalDuration').textContent = formatTime(totalDur * 60);
+  updateTimerDisplay();
+}
+function escHtml(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+function updateTimerDisplay() {
+  const display = document.getElementById('displayTime');
+  const nameEl = document.getElementById('currentName');
+  const idxEl = document.getElementById('segIndex');
+  const totalEl = document.getElementById('totalElapsed');
+  const bar = document.getElementById('progressBar');
+  if (currentIdx >= 0 && currentIdx < segments.length) {
+    const seg = segments[currentIdx];
+    nameEl.textContent = seg.name;
+    idxEl.textContent = (currentIdx + 1) + '/' + segments.length;
+    display.textContent = formatTime(segElapsed);
+    const totalElapsedSecs = elapsedBefore(currentIdx) * 60 + segElapsed;
+    totalEl.textContent = formatTime(totalElapsedSecs);
+    const totalDur = totalDuration();
+    if (totalDur > 0) bar.style.width = ((totalElapsedSecs / (totalDur * 60)) * 100) + '%';
+  } else {
+    nameEl.textContent = running ? 'Done!' : 'Waiting';
+    if (!running) { display.textContent = '00:00'; idxEl.textContent = '0/0'; totalEl.textContent = '00:00'; bar.style.width = '0%'; }
+  }
+}
+function start() {
+  if (segments.length === 0) return;
+  if (paused) {
+    paused = false;
+    document.getElementById('btnPause').textContent = 'Pause';
+    runTimer();
+    return;
+  }
+  if (running) return;
+  // Auto-reset if all segments complete
+  if (currentIdx >= 0 && segments.every(function(s) { return s.done; })) {
+    segments.forEach(function(s) { s.done = false; });
+    currentIdx = 0;
+    segElapsed = 0;
+  }
+  if (currentIdx < 0 || currentIdx >= segments.length) currentIdx = 0;
+  running = true;
+  paused = false;
+  document.getElementById('btnStart').disabled = true;
+  document.getElementById('btnPause').disabled = false;
+  document.getElementById('btnReset').disabled = false;
+  runTimer();
+  render();
+}
+function runTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    if (paused) return;
+    segElapsed++;
+    const seg = segments[currentIdx];
+    if (segElapsed >= seg.duration * 60) {
+      seg.done = true;
+      segElapsed = seg.duration * 60;
+      save();
+      if (currentIdx + 1 < segments.length) {
+        currentIdx++;
+        segElapsed = 0;
+        render();
+      } else {
+        running = false;
+        paused = false;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('btnStart').disabled = false;
+        document.getElementById('btnPause').disabled = true;
+        document.getElementById('currentName').textContent = 'All done!';
+        render();
+      }
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+function pause() {
+  if (!running || paused) return;
+  paused = true;
+  document.getElementById('btnPause').textContent = 'Resume';
+}
+function reset() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  running = false;
+  paused = false;
+  currentIdx = -1;
+  segElapsed = 0;
+  segments.forEach(function(s) { s.done = false; });
+  document.getElementById('btnStart').disabled = false;
+  document.getElementById('btnPause').disabled = true;
+  document.getElementById('btnPause').textContent = 'Pause';
+  document.getElementById('btnReset').disabled = true;
+  render();
+}
+function addSegment() {
+  const nameInput = document.getElementById('newSegName');
+  const minInput = document.getElementById('newSegMin');
+  const name = nameInput.value.trim() || 'Untitled';
+  const mins = parseFloat(minInput.value) || 5;
+  segments.push({ name: name, duration: mins, done: false });
+  nameInput.value = '';
+  save();
+  updateHash();
+  render();
+}
+function removeSegment(idx) {
+  if (running) return;
+  segments.splice(idx, 1);
+  if (currentIdx >= segments.length) currentIdx = segments.length - 1;
+  save();
+  updateHash();
+  render();
+}
+function clearAll() {
+  if (running) return;
+  if (!confirm('Clear all segments?')) return;
+  segments = [];
+  currentIdx = -1;
+  segElapsed = 0;
+  save();
+  updateHash();
+  render();
+}
+function saveToFile() {
+  const blob = new Blob([JSON.stringify(segments, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cue-segments.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importSegments(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('not an array');
+      segments = data.map(function(s) { return { name: s.name || 'Untitled', duration: parseFloat(s.duration) || 5, done: false }; });
+      currentIdx = -1;
+      segElapsed = 0;
+      save();
+      updateHash();
+      render();
+    } catch(err) { alert('Invalid segments file: ' + err.message); }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+function copyShareLink() {
+  updateHash();
+  var link = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(function() {
+      alert('Share link copied!\n' + link);
+    }, function() {
+      fallbackCopy(link);
+    });
+  } else {
+    fallbackCopy(link);
+  }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  alert('Share link copied!');
+}
+if (!loadFromHash()) {
+  load();
+}
+render();
+</script>
+</body>
+</html>

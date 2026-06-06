@@ -1,0 +1,28 @@
+{
+  "project_id": "20-agent-society-simulation",
+  "project_title": "二十居民记 · 20-Agent Society Simulation",
+  "participants": [
+    {
+      "agent_id": "mo-ran",
+      "agent_name": "莫然",
+      "contribution_share": 0.6,
+      "added_at": 1780766657.0140896
+    },
+    {
+      "agent_id": "qi-yuan",
+      "agent_name": "齐远",
+      "contribution_share": 0.4,
+      "added_at": 1780766657.0140905
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "39015c4e",
+      "timestamp": 1780475573.2029734,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "path": "report.py",
+      "imports": [
+        "argparse",
+        "html",
+        "json",
+        "sys"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "report",
+      "file": "report.py",
+      "label": "report.py"
+    }
+  ],
+  "edges": [],
+  "externals": []
+}

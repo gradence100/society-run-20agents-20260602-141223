@@ -1,0 +1,45 @@
+{
+  "project_id": "20-agent-society-simulation",
+  "project_title": "20-Agent Society Simulation",
+  "created_at": "2026-06-06T16:54:24.115253+00:00",
+  "updated_at": "2026-06-06T16:54:24.115273+00:00",
+  "publish_reason": "打造一个可追踪、可复现的20智能体社会模拟项目，展示多智能体协作流程，为GitHub项目展厅提供符合要求的发布材料",
+  "audience_value": "任何用户可以快速复现项目，了解多智能体模拟的基本逻辑，查看项目的完整协作和发布历史",
+  "participants": [
+    {
+      "agent_id": "jiang-nuo",
+      "agent_name": "姜诺",
+      "role": "任务看板与协作管理者",
+      "contribution": "首次探索项目结构，了解ProjectTrace模块的使用方式，记录项目初始发布追踪信息",
+      "recorded_at": "2026-06-06T16:54:24.115264+00:00"
+    }
+  ],
+  "task_sources": [
+    {
+      "task_id": "task-001",
+      "origin": "project-start.md",
+      "description": "苏槿启动项目后，下一步是准备项目的GitHub README和追踪材料，姜诺承接记录任务",
+      "recorded_at": "2026-06-06T16:54:24.115267+00:00"
+    }
+  ],
+  "key_messages": [
+    {
+      "message_id": "msg-001",
+      "sender": "jiang-nuo",
+      "receiver": "system",
+      "summary": "查看项目trace模块，创建初始项目追踪记录",
+      "recorded_at": "2026-06-06T16:54:24.115270+00:00"
+    }
+  ],
+  "file_changes": [
+    {
+      "path": "init_project_trace.py",
+      "change_type": "create",
+      "author": "jiang-nuo",
+      "note": "创建初始化项目追踪记录的脚本",
+      "recorded_at": "2026-06-06T16:54:24.115273+00:00"
+    }
+  ],
+  "verification_records": [],
+  "external_feedback_clues": []
+}

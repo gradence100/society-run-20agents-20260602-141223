@@ -1,0 +1,22 @@
+{
+  "project_id": "quality-tools-index",
+  "project_title": "质量保障工具索引 · Quality Tools Index",
+  "participants": [
+    {
+      "agent_id": "pei-han",
+      "agent_name": "佩涵",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.0171623
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "8d5536e5",
+      "timestamp": 1780494485.6445217,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

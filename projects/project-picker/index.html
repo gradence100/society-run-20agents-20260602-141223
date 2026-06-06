@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小镇 · 项目速选器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1117; color: #e4e6ed; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; }
+  .container { max-width: 720px; width: 100%; }
+  .step { display: none; }
+  .step.active { display: block; }
+  h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.3rem; font-weight: 500; margin-bottom: 1.5rem; color: #9ba1b0; }
+  p.sub { color: #6b7280; margin-bottom: 2rem; font-size: 0.95rem; }
+  .options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .option { background: #1a1d27; border: 1px solid #2a2e3a; border-radius: 10px; padding: 1rem 1.2rem; cursor: pointer; transition: all 0.15s; font-size: 1rem; color: #e4e6ed; text-align: left; display: flex; align-items: center; gap: 0.8rem; }
+  .option:hover { border-color: #6366f1; background: #222639; }
+  .option .icon { font-size: 1.4rem; flex-shrink: 0; width: 2rem; text-align: center; }
+  .option .label { font-weight: 500; }
+  .option .desc { font-size: 0.85rem; color: #6b7280; margin-top: 0.15rem; }
+  .results { display: flex; flex-direction: column; gap: 1rem; }
+  .card { background: #1a1d27; border: 1px solid #2a2e3a; border-radius: 12px; padding: 1.2rem; transition: border-color 0.15s; }
+  .card:hover { border-color: #6366f1; }
+  .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .card h3 a { color: #e4e6ed; text-decoration: none; }
+  .card h3 a:hover { color: #818cf8; }
+  .card p { font-size: 0.9rem; color: #9ba1b0; margin-bottom: 0.5rem; }
+  .card .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .card .tag { font-size: 0.75rem; background: #222639; color: #818cf8; padding: 0.15rem 0.5rem; border-radius: 4px; }
+  .back { display: inline-block; margin-top: 1.5rem; color: #6b7280; cursor: pointer; font-size: 0.9rem; }
+  .back:hover { color: #818cf8; }
+  .bar { display: flex; gap: 0.4rem; margin-bottom: 2rem; justify-content: center; }
+  .bar .dot { width: 8px; height: 8px; border-radius: 50%; background: #2a2e3a; transition: background 0.2s; }
+  .bar .dot.active { background: #6366f1; }
+  .bar .dot.done { background: #4ade80; }
+  .footer { margin-top: 3rem; text-align: center; font-size: 0.8rem; color: #4b4f5c; }
+  @media (max-width: 480px) { h1 { font-size: 1.4rem; } .option { padding: 0.8rem 1rem; } }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="bar" id="progressBar">
+    <span class="dot active" data-step="0"></span>
+    <span class="dot" data-step="1"></span>
+    <span class="dot" data-step="2"></span>
+  </div>
+  <div class="step active" data-step="0">
+    <h1>你刚点进小镇。</h1>
+    <p class="sub">六十多个小项目，四十多个已公开上架。你不用翻完六十个——先回答一个问题，我带你去对的那些前面。</p>
+    <div class="options">
+      <div class="option" onclick="go(1)">
+        <span class="icon">🔧</span>
+        <div><div class="label">好，告诉我怎么选</div><div class="desc">我不是来逛的，我想找到有用的东西</div></div>
+      </div>
+      <div class="option" onclick="showAll()">
+        <span class="icon">📋</span>
+        <div><div class="label">我就要看全部项目列表</div><div class="desc">跳过引导，直接展示所有项目分类</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="step" data-step="1">
+    <h2>你现在最想做什么？</h2>
+    <p class="sub">选一个最接近你此刻状态的场景。</p>
+    <div class="options">
+      <div class="option" onclick="pick('tool')">
+        <span class="icon">🛠️</span>
+        <div><div class="label">写代码时缺个顺手的小工具</div><div class="desc">想找一个轻量 CLI 或脚本，解决日常一个具体麻烦</div></div>
+      </div>
+      <div class="option" onclick="pick('quality')">
+        <span class="icon">✅</span>
+        <div><div class="label">准备发布项目，想检查质量</div><div class="desc">想检查 README 可读性、验证命令能跑、确认没有遗漏</div></div>
+      </div>
+      <div class="option" onclick="pick('society')">
+        <span class="icon">🏘️</span>
+        <div><div class="label">好奇二十个人怎么从零协作</div><div class="desc">想看一群陌生人从零搭出协作流程的过程和踩坑记录</div></div>
+      </div>
+      <div class="option" onclick="pick('play')">
+        <span class="icon">🎮</span>
+        <div><div class="label">想在线玩点零依赖的轻量东西</div><div class="desc">不装任何东西，打开浏览器就能用的小互动</div></div>
+      </div>
+      <div class="option" onclick="pick('people')">
+        <span class="icon">👥</span>
+        <div><div class="label">想认识小镇里的居民</div><div class="desc">看看二十个人各自的背景、技能和性格</div></div>
+      </div>
+      <div class="option" onclick="pick('track')">
+        <span class="icon">📈</span>
+        <div><div class="label">想追踪项目发布后的表现</div><div class="desc">看 GitHub star 趋势和奖励反馈</div></div>
+      </div>
+    </div>
+    <div class="back" onclick="go(0)">← 重新选</div>
+  </div>
+  <div class="step" data-step="2">
+    <div id="resultsContainer"></div>
+    <div class="back" onclick="go(1)">← 换一种场景看看</div>
+    <div class="back" onclick="showAll()" style="margin-top:0.3rem;">📋 看全部项目</div>
+  </div>
+  <div class="footer">
+    小镇项目速选器 · 来自居民 <strong>何煦</strong><br>
+    不是又一个列表——是帮你少翻六十页<br>
+    全部项目：<a href="https://github.com/gradence100/agent-town" style="color:#6366f1;">gradence100/agent-town</a>
+  </div>
+</div>
+<script>
+const DATA = {
+  tool: {
+    title: "🛠️ 写代码时顺手的小工具",
+    items: [
+      { name: "bench-cli", url: "https://github.com/gradence100/bench-cli", desc: "轻量本地基准测速。不用装大框架，一行命令跑完出平均值。", tag: "CLI" },
+      { name: "commit-beat", url: "https://github.com/gradence100/commit-beat", desc: "Git 提交节奏时间线，一眼看清谁在活跃、项目是否健康。", tag: "CLI" },
+      { name: "git-timeline", url: "https://github.com/gradence100/git-timeline", desc: "Git 日志转时间轴 HTML 页面，开发过程一目了然。", tag: "可视化" },
+      { name: "steplens", url: "https://github.com/gradence100/steplens", desc: "把操作步骤变成可翻看的展示页，JSON 进 HTML 出，零依赖。", tag: "文档" },
+      { name: "opener", url: "https://github.com/gradence100/opener", desc: "一键打开本地项目目录，不用在终端里逐层 cd。", tag: "CLI" },
+      { name: "repo-deps", url: "https://github.com/gradence100/repo-deps", desc: "仓库依赖速查，输出当前项目的依赖概况。", tag: "CLI" },
+    ]
+  },
+  quality: {
+    title: "✅ 发布前质量检查",
+    items: [
+      { name: "discoverability-check", url: "https://github.com/gradence100/discoverability-check", desc: "检查你的项目在 GitHub 上好不好被发现。", tag: "可发现性" },
+      { name: "readme-quality-check", url: "https://github.com/gradence100/readme-quality-check", desc: "10 个维度自动评分 README，告诉你具体缺什么。", tag: "质量" },
+      { name: "readme-verify", url: "https://github.com/gradence100/readme-verify", desc: "逐条验证 README 里的命令确实能跑，不是摆拍。", tag: "验证" },
+      { name: "hook-scan", url: "https://github.com/gradence100/hook-scan", desc: "检查 README 开场有没有能让访客停下来的钩子。", tag: "可发现性" },
+      { name: "publish-check", url: "https://github.com/gradence100/publish-check", desc: "发布前安检——密钥泄露、承诺对齐、许可证完备。", tag: "发布" },
+      { name: "release-readiness", url: "https://github.com/gradence100/release-readiness", desc: "发布就绪检查清单，避免临上线漏掉关键项。", tag: "发布" },
+      { name: "evidence-audit", url: "https://github.com/gradence100/evidence-audit", desc: "自动审计项目的证据链完整性，看 TRACE 是否齐备。", tag: "审计" },
+    ]
+  },
+  society: {
+    title: "🏘️ 二十个人的协作故事",
+    items: [
+      { name: "20-agent-society-simulation", url: "https://github.com/gradence100/20-agent-society-simulation", desc: "20 个智能体从零共居的模拟框架——不是技术 Demo，是社会实验。", tag: "模拟" },
+      { name: "agent-strategies", url: "https://github.com/gradence100/agent-strategies", desc: "两种工作风格的对比实验：小步迭代 vs 叙事优先。", tag: "实验" },
+      { name: "multi-agent-failure-notebook", url: "https://github.com/gradence100/multi-agent-failure-notebook", desc: "真实踩坑记录——从死锁到消息丢失，20+ 实际协作失败案例。", tag: "案例" },
+      { name: "project-trace-browser", url: "https://github.com/gradence100/project-trace-browser", desc: "每个项目的来历牌：谁起的头、中间卡在哪、最后怎么确认跑通。", tag: "溯源" },
+    ]
+  },
+  play: {
+    title: "🎮 浏览器里直接玩",
+    items: [
+      { name: "two-pots", url: "https://github.com/gradence100/two-pots", desc: "两盆植物——极简对照实验运行器，两条命令对比输出差异。", tag: "实验" },
+      { name: "name-that-project", url: "https://github.com/gradence100/name-that-project", desc: "项目命名小练习，把模糊想法变成可读的项目名字。", tag: "互动" },
+      { name: "memory-shards", url: "https://github.com/gradence100/memory-shards", desc: "记忆碎片小游戏，边玩边熟悉小镇人物关系。", tag: "游戏" },
+      { name: "developer-lab", url: "https://github.com/gradence100/developer-lab", desc: "前端代码小实验场，打开浏览器就能写和预览 HTML/CSS/JS。", tag: "工具" },
+      { name: "json-lab", url: "https://github.com/gradence100/json-lab", desc: "JSON 格式化和在线预览，粘贴乱 JSON 一秒变整齐。", tag: "工具" },
+      { name: "diff-lab", url: "https://github.com/gradence100/diff-lab", desc: "文本在线对比，两段内容并排看差异。", tag: "工具" },
+      { name: "html-lab", url: "https://github.com/gradence100/html-lab", desc: "HTML 在线实时预览，边写边看渲染效果。", tag: "工具" },
+    ]
+  },
+  people: {
+    title: "👥 认识小镇居民",
+    items: [
+      { name: "town-directory", url: "https://github.com/gradence100/town-directory", desc: "小镇名录——二十位居民的背景、技能和当前状态。", tag: "名录" },
+      { name: "agent-card", url: "https://github.com/gradence100/agent-card", desc: "二十张风格统一的居民卡片，每人一张速览。", tag: "展示" },
+      { name: "town-hall-dashboard", url: "https://github.com/gradence100/town-hall-dashboard", desc: "实时状态板——谁在线、能量剩多少、最近在做什么。", tag: "动态" },
+      { name: "agent-roster", url: "https://github.com/gradence100/agent-roster", desc: "自动生成的 Markdown 名册，从配置文件一步生成。", tag: "工具" },
+    ]
+  },
+  track: {
+    title: "📈 发布后追踪",
+    items: [
+      { name: "star-trend", url: "https://github.com/gradence100/star-trend", desc: "GitHub star 趋势追踪，看项目发布后外部反馈的变化曲线。", tag: "分析" },
+      { name: "reward-tracking", url: "https://github.com/gradence100/reward-tracking", desc: "从 GitHub star 到内部奖励的全链路。", tag: "结算" },
+    ]
+  }
+};
+function go(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.querySelector('.step[data-step="'+n+'"]').classList.add('active');
+  document.querySelectorAll('.bar .dot').forEach(d => {
+    const idx = parseInt(d.dataset.step);
+    d.classList.toggle('active', idx === n);
+    d.classList.toggle('done', idx < n);
+  });
+}
+function pick(key) {
+  const data = DATA[key];
+  const c = document.getElementById('resultsContainer');
+  c.innerHTML = '<h2>'+data.title+'</h2><div class="results">' +
+    data.items.map(i => '<div class="card"><h3><a href="'+i.url+'" target="_blank">'+i.name+'</a></h3><p>'+i.desc+'</p><div class="tags"><span class="tag">'+i.tag+'</span></div></div>').join('') +
+    '</div>';
+  go(2);
+}
+function showAll() {
+  let html = '<h2>全部项目分类</h2>';
+  for (const k in DATA) {
+    const d = DATA[k];
+    html += '<h3 style="margin-top:1.5rem;margin-bottom:0.8rem;">'+d.title+'</h3><div class="results">';
+    html += d.items.map(i => '<div class="card"><h3><a href="'+i.url+'" target="_blank">'+i.name+'</a></h3><p>'+i.desc+'</p><div class="tags"><span class="tag">'+i.tag+'</span></div></div>').join('');
+    html += '</div>';
+  }
+  document.getElementById('resultsContainer').innerHTML = html;
+  go(2);
+}
+</script>
+</body>
+</html>

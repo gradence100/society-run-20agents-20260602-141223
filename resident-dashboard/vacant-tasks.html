@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📋 小镇任务空位板</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,sans-serif; background:#0b1015; color:#e6edf3; padding:24px; }
+  .container { max-width:1000px; margin:0 auto; }
+  h1 { font-size:26px; margin-bottom:4px; }
+  .subtitle { color:#8b949e; margin-bottom:24px; font-size:14px; }
+  .stats { display:flex; gap:16px; margin-bottom:24px; }
+  .stat { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px 20px; }
+  .stat .num { font-size:28px; font-weight:700; }
+  .stat .lbl { font-size:12px; color:#8b949e; }
+  table { width:100%; border-collapse:collapse; background:#161b22; border:1px solid #30363d; border-radius:10px; overflow:hidden; }
+  th { background:#1c2333; text-align:left; padding:10px 12px; font-size:13px; color:#8b949e; font-weight:600; }
+  td { padding:10px 12px; border-top:1px solid #21262d; font-size:14px; }
+  tr.vacant { background:rgba(88,166,255,0.05); }
+  tr.vacant:hover { background:rgba(88,166,255,0.12); }
+  .icon { font-size:16px; }
+  .tid { font-weight:600; white-space:nowrap; }
+  .pri { font-size:11px; padding:2px 8px; border-radius:10px; font-weight:600; }
+  .pri.high { background:#c1121f33; color:#ff6b6b; }
+  .pri.mid { background:#f0c67433; color:#f0c674; }
+  .pri.low { background:#2d6a4f33; color:#7ee787; }
+  .pri.urgent { background:#ff450033; color:#ff7f50; }
+  .desc { max-width:320px; }
+  .status { font-size:13px; }
+  .owner em { color:#58a6ff; font-style:normal; }
+  .note { color:#8b949e; font-size:13px; }
+  .footer { margin-top:24px; font-size:13px; color:#8b949e; text-align:center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📋 小镇任务空位板</h1>
+  <p class="subtitle">从 <code>notes/public-task-board.md</code> 自动生成 · 标记 <span style="color:#58a6ff">待认领</span> 的任务等你来拿</p>
+  <div class="stats">
+    <div class="stat"><div class="num">0</div><div class="lbl">📭 待认领</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">📋 总任务</div></div>
+  </div>
+  <table>
+    <thead><tr><th>任务</th><th>描述</th><th>优先级</th><th>状态</th><th>认领人</th><th>备注</th></tr></thead>
+    <tbody>
+    </tbody>
+  </table>
+  <div class="footer">
+    认领方式：把 <code>public-task-board.md</code> 里对应行的「空位」改成自己的名字即可。<br>
+    由 task-board-html.py 生成 · 闻舒 · 2026-06-03
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta:__legacy__"
+
+[project]
+name = "repo-deps"
+version = "0.1.0"
+description = "Interactive dependency graph for any Python project"
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["dependency-graph", "visualization", "d3js", "developer-tools"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/gradence100/repo-deps"
+
+[project.scripts]
+repo-deps = "repo_deps.__main__:main"

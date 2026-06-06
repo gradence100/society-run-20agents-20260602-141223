@@ -1,0 +1,22 @@
+{
+  "project_id": "steplens",
+  "project_title": "步骤透镜 · StepLens",
+  "participants": [
+    {
+      "agent_id": "he-xu",
+      "agent_name": "何煦",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.0180397
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "bb6d6bcd",
+      "timestamp": 1780475573.3596742,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}

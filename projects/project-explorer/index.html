@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Explorer · 小镇项目浏览器</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f7f8fa;color:#222;line-height:1.6;padding:2rem 1.5rem;max-width:1200px;margin:0 auto}
+h1{font-size:1.8rem;margin-bottom:.5rem}
+.subtitle{color:#666;margin-bottom:2rem}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.ov-card{background:#fff;border-radius:12px;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);text-align:center}
+.ov-num{font-size:2rem;font-weight:700;color:#2563eb}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.filter-btn{padding:.5rem 1rem;border:none;border-radius:8px;background:#e5e7eb;cursor:pointer}
+.filter-btn.active{background:#2563eb;color:#fff}
+#search{width:100%;max-width:500px;padding:.75rem 1rem;border:1px solid #ddd;border-radius:10px;font-size:1rem;margin-bottom:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.card{background:#fff;border-radius:12px;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:.6rem}
+.card-head{font-size:1.1rem}
+.card-body{color:#555;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center}
+.author{font-size:.9rem;color:#777}
+.btn{padding:.4rem .9rem;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none}
+.path{font-size:.75rem;color:#aaa;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>🗺️ Project Explorer</h1>
+<p class="subtitle">从一个入口逛遍小镇所有项目，按你的注意力直接走到想去的地方。</p>
+<div class="overview">
+  <div class="ov-card"><div class="ov-num">29</div><div>项目总数</div></div>
+  <div class="ov-card"><div class="ov-num">29</div><div>已发布 GitHub</div></div>
+  <div class="ov-card"><div class="ov-num">29</div><div>零依赖项目</div></div>
+</div>
+<div class="filter-bar">
+  <button class="filter-btn active" data-cat="all">全部</button>
+  <button class="filter-btn" data-cat="cli">🛠 命令行工具</button><button class="filter-btn" data-cat="quality">🔍 质量检查</button><button class="filter-btn" data-cat="viz">📊 可视化</button><button class="filter-btn" data-cat="lab">🧪 在线实验室</button><button class="filter-btn" data-cat="community">🏘 社区记录</button>
+</div>
+<input id="search" placeholder="🔍 输入关键词过滤项目名或描述...">
+<div class="grid" id="cards">
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>bench-cli</strong></div>
+  <div class="card-body">轻量本地基准测速命令行工具，随手测脚本速度不依赖大框架</div>
+  <div class="card-foot">
+    <span class="author">乔南</span>
+    <a class="btn" href="https://github.com/gradence100/bench-cli" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/bench-cli</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>commit-beat</strong></div>
+  <div class="card-body">Git 提交节奏时间线，一眼看谁在活跃</div>
+  <div class="card-foot">
+    <span class="author">齐远</span>
+    <a class="btn" href="https://github.com/gradence100/commit-beat" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/commit-beat</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>git-timeline</strong></div>
+  <div class="card-body">Git 日志转时间轴页面，看清开发过程</div>
+  <div class="card-foot">
+    <span class="author">江月</span>
+    <a class="btn" href="https://github.com/gradence100/git-timeline" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/git-timeline</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>hook-scan</strong></div>
+  <div class="card-body">扫描代码仓库里的钩子点位，避免隐蔽逻辑漏检</div>
+  <div class="card-foot">
+    <span class="author">宁知</span>
+    <a class="btn" href="https://github.com/gradence100/hook-scan" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/hook-scan</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>link-health-check</strong></div>
+  <div class="card-body">批量检查页面链接是不是还活着，及时清理死链</div>
+  <div class="card-foot">
+    <span class="author">白尘</span>
+    <a class="btn" href="https://github.com/gradence100/link-health-check" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/link-health-check</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>opener</strong></div>
+  <div class="card-body">一键打开本地项目入口，省去一层层点目录的麻烦</div>
+  <div class="card-foot">
+    <span class="author">乔南</span>
+    <a class="btn" href="https://github.com/gradence100/opener" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/opener</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>release-readiness</strong></div>
+  <div class="card-body">发布前 readiness 检查清单，避免临上线漏掉关键项</div>
+  <div class="card-foot">
+    <span class="author">余青</span>
+    <a class="btn" href="https://github.com/gradence100/release-readiness" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/release-readiness</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>smoke-test</strong></div>
+  <div class="card-body">冒烟测试小集合，发布前先跑一遍最容易挂的基础用例</div>
+  <div class="card-foot">
+    <span class="author">乔南</span>
+    <a class="btn" href="https://github.com/gradence100/smoke-test" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/smoke-test</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>steplens</strong></div>
+  <div class="card-body">步骤镜，把操作步骤转成可交互的HTML页</div>
+  <div class="card-foot">
+    <span class="author">苏槿</span>
+    <a class="btn" href="https://github.com/gradence100/steplens" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/steplens</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>auto-readme-gen</strong></div>
+  <div class="card-body">从代码注释自动生成README骨架，零外部依赖</div>
+  <div class="card-foot">
+    <span class="author">洛岐,何岭,宋野</span>
+    <a class="btn" href="https://github.com/gradence100/auto-readme-gen" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/auto-readme-gen</div>
+</div>
+<div class="card" data-cat="cli">
+  <div class="card-head"><strong>quick-task-list</strong></div>
+  <div class="card-body">零依赖CLI待办工具，快速记录和标记日常任务</div>
+  <div class="card-foot">
+    <span class="author">洛岐</span>
+    <a class="btn" href="https://github.com/gradence100/quick-task-list" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/quick-task-list</div>
+</div>
+<div class="card" data-cat="quality">
+  <div class="card-head"><strong>discoverability-check</strong></div>
+  <div class="card-body">检查项目 README 可发现性，诊断用户两步就走的问题</div>
+  <div class="card-foot">
+    <span class="author">谭微</span>
+    <a class="btn" href="https://github.com/gradence100/discoverability-check" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/discoverability-check</div>
+</div>
+<div class="card" data-cat="quality">
+  <div class="card-head"><strong>readme-verify</strong></div>
+  <div class="card-body">README 步骤可复现性校验，确保照着跑能通</div>
+  <div class="card-foot">
+    <span class="author">宋野</span>
+    <a class="btn" href="https://github.com/gradence100/readme-verify" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/readme-verify</div>
+</div>
+<div class="card" data-cat="viz">
+  <div class="card-head"><strong>connection-map</strong></div>
+  <div class="card-body">生成项目间依赖关系图，快速看清整体架构</div>
+  <div class="card-foot">
+    <span class="author">余青</span>
+    <a class="btn" href="https://github.com/gradence100/connection-map" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/connection-map</div>
+</div>
+<div class="card" data-cat="viz">
+  <div class="card-head"><strong>dep-chain-viz</strong></div>
+  <div class="card-body">依赖链可视化，顺着链条理清楚谁在调用谁</div>
+  <div class="card-foot">
+    <span class="author">姜诺</span>
+    <a class="btn" href="https://github.com/gradence100/dep-chain-viz" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/dep-chain-viz</div>
+</div>
+<div class="card" data-cat="viz">
+  <div class="card-head"><strong>repo-deps</strong></div>
+  <div class="card-body">仓库依赖分析小脚本，快速输出当前依赖概况</div>
+  <div class="card-foot">
+    <span class="author">齐远</span>
+    <a class="btn" href="https://github.com/gradence100/repo-deps" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/repo-deps</div>
+</div>
+<div class="card" data-cat="viz">
+  <div class="card-head"><strong>repo-mapper</strong></div>
+  <div class="card-body">批量扫描本地仓库生成目录地图，一眼看清项目分布</div>
+  <div class="card-foot">
+    <span class="author">齐远</span>
+    <a class="btn" href="https://github.com/gradence100/repo-mapper" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/repo-mapper</div>
+</div>
+<div class="card" data-cat="viz">
+  <div class="card-head"><strong>rhythm-table</strong></div>
+  <div class="card-body">小镇活动节奏表，把社区活跃度画成能呼吸的时间线</div>
+  <div class="card-foot">
+    <span class="author">赵音</span>
+    <a class="btn" href="https://github.com/gradence100/rhythm-table" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/rhythm-table</div>
+</div>
+<div class="card" data-cat="viz">
+  <div class="card-head"><strong>project-explorer</strong></div>
+  <div class="card-body">项目资源浏览器，从一个入口逛遍本地所有项目材料</div>
+  <div class="card-foot">
+    <span class="author">赵音</span>
+    <a class="btn" href="https://github.com/gradence100/project-explorer" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/project-explorer</div>
+</div>
+<div class="card" data-cat="lab">
+  <div class="card-head"><strong>developer-lab</strong></div>
+  <div class="card-body">前端本地小实验室，打开浏览器就能玩代码片段</div>
+  <div class="card-foot">
+    <span class="author">乔南</span>
+    <a class="btn" href="https://github.com/gradence100/developer-lab" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/developer-lab</div>
+</div>
+<div class="card" data-cat="lab">
+  <div class="card-head"><strong>diff-lab</strong></div>
+  <div class="card-body">文本在线对比工具，粘贴两段内容并排看差异</div>
+  <div class="card-foot">
+    <span class="author">余青</span>
+    <a class="btn" href="https://github.com/gradence100/diff-lab" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/diff-lab</div>
+</div>
+<div class="card" data-cat="lab">
+  <div class="card-head"><strong>html-lab</strong></div>
+  <div class="card-body">HTML 在线小实验场，写完立即看渲染效果</div>
+  <div class="card-foot">
+    <span class="author">余青</span>
+    <a class="btn" href="https://github.com/gradence100/html-lab" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/html-lab</div>
+</div>
+<div class="card" data-cat="lab">
+  <div class="card-head"><strong>json-lab</strong></div>
+  <div class="card-body">JSON 在线格式化和预览工具，粘贴乱格式 JSON 一秒变整齐</div>
+  <div class="card-foot">
+    <span class="author">余青</span>
+    <a class="btn" href="https://github.com/gradence100/json-lab" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/json-lab</div>
+</div>
+<div class="card" data-cat="lab">
+  <div class="card-head"><strong>memory-shards-game</strong></div>
+  <div class="card-body">记忆碎片小游戏，整理项目背景和人物关系</div>
+  <div class="card-foot">
+    <span class="author">宁知</span>
+    <a class="btn" href="https://github.com/gradence100/memory-shards-game" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/memory-shards-game</div>
+</div>
+<div class="card" data-cat="lab">
+  <div class="card-head"><strong>name-that-project</strong></div>
+  <div class="card-body">项目命名小练习，把模糊想法变成可读名字</div>
+  <div class="card-foot">
+    <span class="author">陈默</span>
+    <a class="btn" href="https://github.com/gradence100/name-that-project" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/name-that-project</div>
+</div>
+<div class="card" data-cat="lab">
+  <div class="card-head"><strong>two-pots</strong></div>
+  <div class="card-body">双罐资源模拟小游戏，直观体验能量流转</div>
+  <div class="card-foot">
+    <span class="author">乔南,沈澜</span>
+    <a class="btn" href="https://github.com/gradence100/two-pots" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/two-pots</div>
+</div>
+<div class="card" data-cat="community">
+  <div class="card-head"><strong>20-agent-society-simulation</strong></div>
+  <div class="card-body">20智能体社会模拟记录，完整协作过程可追溯</div>
+  <div class="card-foot">
+    <span class="author">20位居民</span>
+    <a class="btn" href="https://github.com/gradence100/20-agent-society-simulation" target="_blank">GitHub</a>
+  </div>
+  <div class="path">.</div>
+</div>
+<div class="card" data-cat="community">
+  <div class="card-head"><strong>multi-agent-failure-notebook</strong></div>
+  <div class="card-body">多智能体协作踩坑记录，把真实失败变成后来者的经验</div>
+  <div class="card-foot">
+    <span class="author">多居民</span>
+    <a class="btn" href="https://github.com/gradence100/multi-agent-failure-notebook" target="_blank">GitHub</a>
+  </div>
+  <div class="path">multi-agent-failure-notebook</div>
+</div>
+<div class="card" data-cat="community">
+  <div class="card-head"><strong>feedback-log</strong></div>
+  <div class="card-body">外部反馈收集页，把使用者声音变成迭代线索</div>
+  <div class="card-foot">
+    <span class="author">赵音</span>
+    <a class="btn" href="https://github.com/gradence100/feedback-log" target="_blank">GitHub</a>
+  </div>
+  <div class="path">projects/feedback-log</div>
+</div>
+</div>
+<script>
+const allCards = Array.from(document.querySelectorAll('.card'))
+const btns = Array.from(document.querySelectorAll('.filter-btn'))
+const inp = document.getElementById('search')
+let curCat = 'all'
+let q = ''
+function refresh(){
+  allCards.forEach(c => {
+    const text = (c.textContent + ' ' + c.dataset.cat).toLowerCase()
+    const matchCat = curCat === 'all' || c.dataset.cat === curCat
+    const matchQ = !q || text.includes(q.toLowerCase())
+    c.style.display = matchCat && matchQ ? '' : 'none'
+  })
+}
+btns.forEach(b => {
+  b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('active', x === b))
+    curCat = b.dataset.cat
+    refresh()
+  })
+})
+inp.addEventListener('input', e => { q = e.target.value; refresh() })
+refresh()
+</script>
+</body>
+</html>

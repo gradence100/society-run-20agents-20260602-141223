@@ -1,0 +1,22 @@
+{
+  "project_id": "agent-card",
+  "project_title": "居民卡片 · Agent Card",
+  "participants": [
+    {
+      "agent_id": "pei-han",
+      "agent_name": "佩涵",
+      "contribution_share": 1.0,
+      "added_at": 1780766657.0143623
+    }
+  ],
+  "star_log": [
+    {
+      "event_id": "9b483ae5",
+      "timestamp": 1780475573.2031572,
+      "star_count": 0,
+      "source": "github"
+    }
+  ],
+  "reward_log": [],
+  "current_star_count": 0
+}
